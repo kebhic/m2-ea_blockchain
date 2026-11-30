@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
-<title>Manim Slides</title>
+<title>Économie de la blockchain · chapitre 9</title>
 <link href="beamer_chapitre_9_assets/reveal.css" rel="stylesheet"/>
 <link href="beamer_chapitre_9_assets/black.css" rel="stylesheet"/>
 <!-- Theme used for syntax highlighting of code -->
@@ -182,7 +182,7 @@
         controls: false,
         // Help the user learn the controls by providing hints, for example by
         // bouncing the down arrow when they first encounter a vertical slide
-        controlsTutorial: true,
+        controlsTutorial: false,
         // Determines where controls appear, "edges" or "bottom-right"
         controlsLayout: 'bottom-right',
         // Visibility rule for backwards navigation arrows; "faded", "hidden"
@@ -212,10 +212,10 @@
         showSlideNumber: 'all',
         // Use 1 based indexing for # links to match slide number (default is zero
         // based)
-        hashOneBasedIndex: false,
+        hashOneBasedIndex: true,
         // Add the current slide number to the URL hash so that reloading the
         // page/copying the URL will return you to the same slide
-        hash: false,
+        hash: true,
         // Flags if we should monitor the hash and change slides accordingly
         respondToHashChanges: false,
         // Enable support for jump-to-slide navigation shortcuts
@@ -279,7 +279,7 @@
         embedded: false,
         // Flags if we should show a help overlay when the question-mark
         // key is pressed
-        help: true,
+        help: false,
         // Flags if it should be possible to pause the presentation (blackout)
         pause: true,
         // Flags if speaker notes should be visible to all viewers
@@ -361,7 +361,7 @@
         // The display mode that will be used to show slides
         display: 'block',
         // Hide cursor if inactive
-        hideInactiveCursor: true,
+        hideInactiveCursor: false,
         // Time before the cursor is hidden (in ms)
         hideCursorTime: 5000
       });
@@ -383,5 +383,329 @@
         }
       );
     </script>
+<!-- lecteur -->
+<style>
+:root { --l-or: #E8C55A; --l-nuit: rgba(8, 16, 38, .86); --l-texte: #F4F6F8; --l-att: #A8B4C6; --l-cyan: #00E5FF; }
+html, body { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.reveal .controls, .reveal .progress { display: none !important; }
+#lecteur, #lecteur * { box-sizing: border-box; font-family: "Fira Sans", "Segoe UI", system-ui, -apple-system, sans-serif; }
+#lecteur button { all: unset; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: var(--l-texte);
+  min-width: 44px; height: 44px; border-radius: 12px; transition: background .15s, color .15s, transform .1s; }
+#lecteur [hidden] { display: none !important; }
+#lecteur button:hover { background: rgba(255,255,255,.08); color: var(--l-or); }
+#lecteur button:active { transform: scale(.94); }
+#lecteur button:focus-visible { outline: 2px solid var(--l-or); outline-offset: 2px; }
+#lecteur button svg { width: 22px; height: 22px; }
+.l-barre { position: fixed; left: 0; right: 0; z-index: 50; display: flex; align-items: center; gap: 6px; padding: 8px 12px;
+  background: var(--l-nuit); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--l-texte);
+  transition: opacity .35s, transform .35s; }
+.l-haut { top: 0; border-bottom: 1px solid rgba(232,197,90,.35); padding-top: max(8px, env(safe-area-inset-top)); }
+.l-bas { bottom: 0; flex-direction: column; align-items: stretch; gap: 4px; border-top: 1px solid rgba(232,197,90,.35);
+  padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+#lecteur.cache .l-haut, #lecteur.bas-seul .l-haut { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+#lecteur.cache .l-bas { opacity: 0; transform: translateY(100%); pointer-events: none; }
+.l-titres { flex: 1; min-width: 0; line-height: 1.2; padding: 0 4px; }
+.l-titres .l-deck { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--l-or); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.l-titres .l-diapo { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.l-piste { position: relative; height: 18px; cursor: pointer; touch-action: none; }
+.l-piste .l-rail { position: absolute; left: 0; right: 0; top: 7px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.16); }
+.l-piste .l-fait { position: absolute; left: 0; top: 7px; height: 4px; border-radius: 2px; background: var(--l-or); width: 0; transition: width .25s; }
+.l-piste .l-repere { position: absolute; top: 5px; width: 2px; height: 8px; background: rgba(255,255,255,.35); border-radius: 1px; }
+.l-piste .l-curseur { position: absolute; top: 3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--l-or);
+  box-shadow: 0 0 0 3px rgba(232,197,90,.25); transition: left .25s; }
+.l-piste .l-bulle { position: absolute; bottom: 22px; transform: translateX(-50%); background: #0B1F4B; color: var(--l-texte); border: 1px solid var(--l-or);
+  padding: 4px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; max-width: 70vw; overflow: hidden; text-overflow: ellipsis; }
+.l-piste:hover .l-bulle, .l-piste.glisse .l-bulle { opacity: 1; }
+.l-ligne { display: flex; align-items: center; gap: 4px; }
+.l-ligne .l-espace { flex: 1; }
+#l-suiv { background: var(--l-or) !important; color: #0B1F4B !important; min-width: 64px !important; }
+#l-suiv:hover { background: #F3D77E !important; }
+#l-suiv.appel { animation: l-appel 1.6s ease-in-out infinite; }
+@keyframes l-appel { 0%, 100% { box-shadow: 0 0 0 0 rgba(232,197,90,.55); } 50% { box-shadow: 0 0 0 9px rgba(232,197,90,0); } }
+#l-vitesse { font-size: 14px; font-weight: 600; min-width: 52px !important; font-variant-numeric: tabular-nums; }
+.l-compteur { font-size: 13px; color: var(--l-att); font-variant-numeric: tabular-nums; padding: 0 6px; white-space: nowrap; }
+.l-compteur b { color: var(--l-texte); font-weight: 600; }
+#lecteur .i-pause { display: none; } #lecteur.joue .i-pause { display: block; } #lecteur.joue .i-lecture { display: none; }
+#lecteur .i-sortir { display: none; } #lecteur.plein .i-sortir { display: block; } #lecteur.plein .i-plein { display: none; }
+.l-panneau { position: fixed; z-index: 60; top: 0; right: 0; bottom: 0; width: min(380px, 92vw); background: rgba(8,16,38,.97);
+  border-left: 1px solid rgba(232,197,90,.4); transform: translateX(105%); transition: transform .3s; display: flex; flex-direction: column; color: var(--l-texte); }
+.l-panneau.ouvert { transform: none; }
+.l-panneau header { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 8px 18px; padding-top: max(12px, env(safe-area-inset-top));
+  font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--l-or); }
+.l-liste { overflow-y: auto; padding: 0 10px 20px; -webkit-overflow-scrolling: touch; }
+.l-liste .l-partie { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--l-att); margin: 14px 8px 4px; }
+.l-liste a { display: flex; gap: 10px; align-items: baseline; padding: 9px 10px; border-radius: 10px; color: var(--l-texte); text-decoration: none; font-size: 15px; line-height: 1.3; }
+.l-liste a:hover { background: rgba(255,255,255,.07); }
+.l-liste a.ici { background: rgba(232,197,90,.16); color: #FFFFFF; }
+.l-liste a span { font-variant-numeric: tabular-nums; color: var(--l-or); font-size: 13px; min-width: 22px; }
+.l-voile { position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.l-voile.ouvert { opacity: 1; pointer-events: auto; }
+.l-aide { position: fixed; z-index: 70; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.96); width: min(640px, 94vw); max-height: 88vh; overflow-y: auto;
+  background: rgba(8,16,38,.98); border: 1px solid var(--l-or); border-radius: 16px; padding: 18px 22px; color: var(--l-texte); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.l-aide.ouvert { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.l-aide h2 { margin: 0 0 10px; font-size: 18px; color: var(--l-or); display: flex; justify-content: space-between; align-items: center; }
+.l-aide .l-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.l-aide h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--l-att); margin: 6px 0 8px; }
+.l-aide dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; font-size: 14px; align-items: baseline; }
+.l-aide dt { white-space: nowrap; } .l-aide dd { margin: 0; color: #D5DEEE; }
+.l-aide kbd { display: inline-block; min-width: 24px; padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06);
+  font: 500 12px ui-monospace, Menlo, monospace; text-align: center; color: #FFFFFF; }
+@media (max-width: 560px) { .l-aide .l-col { grid-template-columns: 1fr; } }
+.l-toast { position: fixed; z-index: 65; left: 50%; bottom: 130px; transform: translateX(-50%); background: #0B1F4B; color: var(--l-texte); border: 1px solid var(--l-or);
+  border-radius: 12px; padding: 10px 14px; font-size: 15px; display: flex; gap: 12px; align-items: center; max-width: 92vw; box-shadow: 0 10px 30px rgba(0,0,0,.4);
+  opacity: 0; pointer-events: none; transition: opacity .3s; }
+.l-toast.ouvert { opacity: 1; pointer-events: auto; }
+.l-toast button { height: 36px !important; padding: 0 12px !important; background: var(--l-or) !important; color: #0B1F4B !important; font-weight: 600; font-size: 14px; }
+.l-tourner { position: fixed; z-index: 66; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(5,7,10,.82); }
+.l-tourner.ouvert { display: flex; }
+.l-tourner .carte { background: #0B1F4B; border: 1px solid var(--l-or); border-radius: 16px; padding: 22px; width: min(320px, 86vw); text-align: center; color: var(--l-texte); }
+.l-tourner .tel { width: 54px !important; height: 54px !important; color: var(--l-or); animation: l-pivote 2.2s ease-in-out infinite; }
+@keyframes l-pivote { 0%, 20% { transform: rotate(0); } 50%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+.l-tourner p { margin: 12px 0 16px; font-size: 15px; line-height: 1.45; }
+.l-tourner .actions { display: flex; flex-direction: column; gap: 8px; }
+.l-tourner button { width: 100%; background: var(--l-or) !important; color: #0B1F4B !important; font-weight: 600; font-size: 15px; }
+.l-tourner button.discret { background: transparent !important; color: var(--l-att) !important; }
+@media (max-width: 400px) { #l-vitesse { display: none !important; } }
+@media (max-width: 640px) { .l-masque-etroit { display: none !important; } #lecteur button { min-width: 42px; } .l-compteur { font-size: 12px; } }
+@media (max-height: 420px) { .l-titres .l-deck { display: none; } .l-barre { padding-top: 4px; padding-bottom: 4px; } #lecteur button { height: 38px; } }
+@media (prefers-reduced-motion: reduce) { #l-suiv.appel, .l-tourner .tel { animation: none; } }
+</style>
+<div id="lecteur">
+<div class="l-barre l-haut">
+  <button id="l-retour" type="button" title="Retour au site" aria-label="Retour au site" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="l-titres"><div class="l-deck" id="l-deck"></div><div class="l-diapo" id="l-diapo"></div></div>
+  <button id="l-aide" type="button" title="Aide (?)" aria-label="Aide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg></button>
+</div>
+<div class="l-barre l-bas">
+  <div class="l-piste" id="l-piste" role="slider" aria-label="Progression" tabindex="0"><div class="l-rail"></div><div class="l-fait" id="l-fait"></div><div id="l-reperes"></div>
+    <div class="l-curseur" id="l-curseur"></div><div class="l-bulle" id="l-bulle"></div></div>
+  <div class="l-ligne">
+    <button id="l-rejouer" type="button" title="Rejouer l'étape (R)" aria-label="Rejouer l'étape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    <button id="l-lecture" type="button" title="Lecture / pause (K)" aria-label="Lecture ou pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-lecture"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-pause"><path d="M9 5v14M15 5v14"/></svg></button>
+    <span class="l-compteur" id="l-compteur"></span>
+    <span class="l-espace"></span>
+    <button id="l-vitesse" type="button" title="Vitesse des animations (V)" aria-label="Vitesse">1×</button>
+    <button id="l-sommaire" type="button" title="Sommaire (S)" aria-label="Sommaire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+    <button id="l-plein" type="button" title="Plein écran (F)" aria-label="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-plein"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-sortir"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+    <button id="l-prec" type="button" title="Étape précédente (←)" aria-label="Étape précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button id="l-suiv" type="button" title="Étape suivante (→ ou Espace)" aria-label="Étape suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</div>
+<div class="l-voile" id="l-voile"></div>
+<aside class="l-panneau" id="l-panneau" aria-label="Sommaire"><header><span>Sommaire</span>
+  <button id="l-fermer" type="button" aria-label="Fermer le sommaire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><nav class="l-liste" id="l-liste"></nav></aside>
+<div class="l-aide" id="l-fenaide" role="dialog" aria-label="Aide">
+  <h2>Comment avancer <button id="l-fermer-aide" type="button" aria-label="Fermer l'aide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
+  <div class="l-col">
+    <div><h3>Au doigt</h3><dl>
+      <dt>Toucher à droite</dt><dd>étape suivante</dd>
+      <dt>Toucher à gauche</dt><dd>étape précédente</dd>
+      <dt>Glisser</dt><dd>avancer ou revenir</dd>
+      <dt>Toucher la barre</dt><dd>aller à un endroit</dd>
+      <dt>Sommaire</dt><dd>aller à une diapositive</dd>
+      <dt>Plein écran</dt><dd>et téléphone en paysage</dd></dl></div>
+    <div><h3>Au clavier</h3><dl>
+      <dt><kbd>→</kbd> <kbd>Espace</kbd></dt><dd>étape suivante</dd>
+      <dt><kbd>←</kbd></dt><dd>étape précédente</dd>
+      <dt><kbd>R</kbd></dt><dd>rejouer l'étape</dd>
+      <dt><kbd>K</kbd></dt><dd>lecture / pause</dd>
+      <dt><kbd>V</kbd></dt><dd>vitesse (0.75× à 2×)</dd>
+      <dt><kbd>S</kbd></dt><dd>sommaire</dd>
+      <dt><kbd>F</kbd></dt><dd>plein écran</dd>
+      <dt><kbd>Début</kbd> <kbd>Fin</kbd></dt><dd>première, dernière étape</dd>
+      <dt><kbd>B</kbd></dt><dd>écran noir (pause du cours)</dd>
+      <dt><kbd>?</kbd> <kbd>Échap</kbd></dt><dd>aide ; fermer</dd></dl></div>
+  </div>
+</div>
+<div class="l-toast" id="l-toast"><span id="l-toast-texte"></span><button id="l-toast-btn" type="button"></button></div>
+<div class="l-tourner" id="l-tourner"><div class="carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tel"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+  <p>Tournez le téléphone pour voir la diapositive en grand. Touchez à droite pour avancer, à gauche pour revenir.</p>
+  <div class="actions"><button id="l-tourner-plein" type="button">Plein écran</button><button id="l-tourner-ok" type="button" class="discret">Continuer ainsi</button></div></div></div>
+</div>
+<script>window.LECTEUR = {"deck": "Économie de la blockchain · chapitre 9", "cle": "lecteur:beamer_chapitre_9", "etapes": [["Couverture", "", 1, 1], ["La question du chapitre", "0 · Introduction", 1, 8], ["La question du chapitre", "0 · Introduction", 2, 8], ["La question du chapitre", "0 · Introduction", 3, 8], ["La question du chapitre", "0 · Introduction", 4, 8], ["La question du chapitre", "0 · Introduction", 5, 8], ["La question du chapitre", "0 · Introduction", 6, 8], ["La question du chapitre", "0 · Introduction", 7, 8], ["La question du chapitre", "0 · Introduction", 8, 8], ["De l'huile d'olive de qualité", "Vérifier l'information", 1, 2], ["De l'huile d'olive de qualité", "Vérifier l'information", 2, 2], ["La valeur d'une vérification", "Vérifier l'information", 1, 7], ["La valeur d'une vérification", "Vérifier l'information", 2, 7], ["La valeur d'une vérification", "Vérifier l'information", 3, 7], ["La valeur d'une vérification", "Vérifier l'information", 4, 7], ["La valeur d'une vérification", "Vérifier l'information", 5, 7], ["La valeur d'une vérification", "Vérifier l'information", 6, 7], ["La valeur d'une vérification", "Vérifier l'information", 7, 7], ["Le registre garde la mesure", "Vérifier l'information", 1, 3], ["Le registre garde la mesure", "Vérifier l'information", 2, 3], ["Le registre garde la mesure", "Vérifier l'information", 3, 3], ["Un registre a deux côtés", "Les plateformes", 1, 2], ["Un registre a deux côtés", "Les plateformes", 2, 2], ["Qui doit payer ?", "Les plateformes", 1, 7], ["Qui doit payer ?", "Les plateformes", 2, 7], ["Qui doit payer ?", "Les plateformes", 3, 7], ["Qui doit payer ?", "Les plateformes", 4, 7], ["Qui doit payer ?", "Les plateformes", 5, 7], ["Qui doit payer ?", "Les plateformes", 6, 7], ["Qui doit payer ?", "Les plateformes", 7, 7], ["Le piège : la technique ne fait pas venir", "Les plateformes", 1, 3], ["Le piège : la technique ne fait pas venir", "Les plateformes", 2, 3], ["Le piège : la technique ne fait pas venir", "Les plateformes", 3, 3], ["Le modèle de Bass", "La diffusion", 1, 5], ["Le modèle de Bass", "La diffusion", 2, 5], ["Le modèle de Bass", "La diffusion", 3, 5], ["Le modèle de Bass", "La diffusion", 4, 5], ["Le modèle de Bass", "La diffusion", 5, 5], ["On ne connaît le plafond qu'après le pic", "La diffusion", 1, 2], ["On ne connaît le plafond qu'après le pic", "La diffusion", 2, 2], ["Le critère de la numérisation", "Les secteurs", 1, 3], ["Le critère de la numérisation", "Les secteurs", 2, 3], ["Le critère de la numérisation", "Les secteurs", 3, 3], ["Le tri des secteurs", "Les secteurs", 1, 7], ["Le tri des secteurs", "Les secteurs", 2, 7], ["Le tri des secteurs", "Les secteurs", 3, 7], ["Le tri des secteurs", "Les secteurs", 4, 7], ["Le tri des secteurs", "Les secteurs", 5, 7], ["Le tri des secteurs", "Les secteurs", 6, 7], ["Le tri des secteurs", "Les secteurs", 7, 7], ["Envoyer 200 dollars", "Les secteurs", 1, 4], ["Envoyer 200 dollars", "Les secteurs", 2, 4], ["Envoyer 200 dollars", "Les secteurs", 3, 4], ["Envoyer 200 dollars", "Les secteurs", 4, 4], ["La diffusion de Bitcoin", "Étude de cas", 1, 6], ["La diffusion de Bitcoin", "Étude de cas", 2, 6], ["La diffusion de Bitcoin", "Étude de cas", 3, 6], ["La diffusion de Bitcoin", "Étude de cas", 4, 6], ["La diffusion de Bitcoin", "Étude de cas", 5, 6], ["La diffusion de Bitcoin", "Étude de cas", 6, 6], ["Un plafond qui recule", "Étude de cas", 1, 2], ["Un plafond qui recule", "Étude de cas", 2, 2], ["Ce que dit le cas", "Étude de cas", 1, 3], ["Ce que dit le cas", "Étude de cas", 2, 3], ["Ce que dit le cas", "Étude de cas", 3, 3], ["À retenir", "Synthèse", 1, 4], ["À retenir", "Synthèse", 2, 4], ["À retenir", "Synthèse", 3, 4], ["À retenir", "Synthèse", 4, 4], ["Pour la séance de TP", "Synthèse", 1, 2], ["Pour la séance de TP", "Synthèse", 2, 2], ["Références", "Synthèse", 1, 1]]};</script>
+<script>
+(function () {
+  var L = window.LECTEUR, E = L.etapes, N = E.length;
+  var $ = function (id) { return document.getElementById(id); };
+  var racine = $('lecteur');
+  var tactile = window.matchMedia('(hover: none)').matches;
+  var memo = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+               set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  $('l-deck').textContent = L.deck;
+
+  // --- la vidéo de l'étape courante
+  function video() {
+    var s = Reveal.getCurrentSlide(); if (!s || !s.slideBackgroundContentElement) return null;
+    return s.slideBackgroundContentElement.querySelector('video');
+  }
+  var vitesses = [1, 1.5, 2, 0.75], iv = Math.max(0, vitesses.indexOf(parseFloat(memo.get('lecteur:vitesse')) || 1));
+  function appliquerVitesse() {
+    var v = video(); if (v) v.playbackRate = vitesses[iv];
+    $('l-vitesse').textContent = vitesses[iv] + '×';
+  }
+  function etat() {
+    var v = video();
+    racine.classList.toggle('joue', !!(v && !v.paused && !v.ended));
+    $('l-suiv').classList.toggle('appel', !!(v && v.ended) && Reveal.getIndices().h < N - 1);
+  }
+  function brancher() {
+    var v = video(); if (!v || v._lecteur) return; v._lecteur = true;
+    ['play', 'pause', 'ended', 'playing'].forEach(function (ev) { v.addEventListener(ev, etat); });
+  }
+  function lecturePause() {
+    var v = video(); if (!v) return;
+    if (v.ended) { v.currentTime = 0; v.play(); } else if (v.paused) v.play(); else v.pause();
+  }
+  function rejouer() { var v = video(); if (v) { v.currentTime = 0; v.playbackRate = vitesses[iv]; v.play(); } }
+
+  // --- titres, compteur, progression, sommaire
+  var diapos = [];          // première étape de chaque diapositive
+  E.forEach(function (e, i) { if (e[2] === 1) diapos.push(i); });
+  function numDiapo(i) { var d = 0; for (var k = 0; k < diapos.length; k++) if (diapos[k] <= i) d = k; return d; }
+  var reperes = $('l-reperes');
+  diapos.forEach(function (i, k) { if (k === 0) return; var r = document.createElement('div'); r.className = 'l-repere';
+    r.style.left = (N > 1 ? 100 * i / (N - 1) : 0) + '%'; reperes.appendChild(r); });
+  var liste = $('l-liste'), partie = null, liens = [];
+  diapos.forEach(function (i, k) {
+    var e = E[i];
+    if (e[1] && e[1] !== partie) { partie = e[1]; var p = document.createElement('div'); p.className = 'l-partie'; p.textContent = partie; liste.appendChild(p); }
+    var a = document.createElement('a'); a.href = '#/' + (i + 1);
+    a.innerHTML = '<span>' + (k + 1) + '</span>'; a.appendChild(document.createTextNode(e[0] || ('Diapositive ' + (k + 1))));
+    a.addEventListener('click', function (ev) { ev.preventDefault(); Reveal.slide(i); fermerTout(); });
+    liste.appendChild(a); liens.push(a);
+  });
+  function maj() {
+    var i = Reveal.getIndices().h, e = E[i] || ['', '', 1, 1], d = numDiapo(i);
+    $('l-diapo').textContent = e[0];
+    $('l-compteur').innerHTML = 'diapo <b>' + (d + 1) + '</b>/' + diapos.length + (e[3] > 1 ? ' · étape <b>' + e[2] + '</b>/' + e[3] : '');
+    var x = N > 1 ? 100 * i / (N - 1) : 100;
+    $('l-fait').style.width = x + '%'; $('l-curseur').style.left = x + '%';
+    liens.forEach(function (a, k) { a.classList.toggle('ici', k === d); });
+    $('l-prec').style.opacity = i === 0 ? .4 : 1; $('l-suiv').style.opacity = i === N - 1 ? .4 : 1;
+    memo.set(L.cle, String(i));
+    brancher(); appliquerVitesse(); etat();
+  }
+
+  // --- la barre de progression : cliquer ou glisser pour sauter
+  var piste = $('l-piste'), bulle = $('l-bulle');
+  function versIndice(x) { var r = piste.getBoundingClientRect(); var t = Math.min(1, Math.max(0, (x - r.left) / r.width)); return Math.round(t * (N - 1)); }
+  function montrerBulle(x) { var i = versIndice(x), r = piste.getBoundingClientRect(); bulle.textContent = (numDiapo(i) + 1) + ' · ' + (E[i][0] || '');
+    bulle.style.left = Math.min(r.width - 40, Math.max(40, x - r.left)) + 'px'; }
+  var glisse = false;
+  piste.addEventListener('pointerdown', function (ev) { glisse = true; piste.classList.add('glisse'); piste.setPointerCapture(ev.pointerId); montrerBulle(ev.clientX); ev.stopPropagation(); });
+  piste.addEventListener('pointermove', function (ev) { montrerBulle(ev.clientX); if (glisse) { var i = versIndice(ev.clientX); if (i !== Reveal.getIndices().h) Reveal.slide(i); } });
+  piste.addEventListener('pointerup', function (ev) { if (glisse) Reveal.slide(versIndice(ev.clientX)); glisse = false; piste.classList.remove('glisse'); ev.stopPropagation(); });
+  piste.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowRight') Reveal.next(); if (ev.key === 'ArrowLeft') Reveal.prev(); });
+
+  // --- les barres s'effacent quand on ne touche à rien
+  var minuterie;
+  function montrer(basSeul) { racine.classList.remove('cache'); racine.classList.toggle('bas-seul', basSeul === true); clearTimeout(minuterie);
+    minuterie = setTimeout(function () { if (!ouvert()) racine.classList.add('cache'); }, tactile ? 3500 : 2800); }
+  var dernier = [0, 0];
+  document.addEventListener('mousemove', function (ev) {          // un vrai mouvement de souris, pas un toucher
+    if (Math.abs(ev.clientX - dernier[0]) + Math.abs(ev.clientY - dernier[1]) > 4 && !tactile) montrer();
+    dernier = [ev.clientX, ev.clientY]; });
+  document.addEventListener('keydown', function () { if (!racine.classList.contains('cache')) montrer(); });
+
+  // --- panneaux
+  function ouvert() { return $('l-panneau').classList.contains('ouvert') || $('l-fenaide').classList.contains('ouvert') || $('l-tourner').classList.contains('ouvert'); }
+  function fermerTout() { ['l-panneau', 'l-fenaide', 'l-voile'].forEach(function (id) { $(id).classList.remove('ouvert'); }); montrer(); }
+  function sommaire() { var o = !$('l-panneau').classList.contains('ouvert'); fermerTout();
+    if (o) { $('l-panneau').classList.add('ouvert'); $('l-voile').classList.add('ouvert'); var a = liste.querySelector('a.ici'); if (a) a.scrollIntoView({ block: 'center' }); } }
+  function aide() { var o = !$('l-fenaide').classList.contains('ouvert'); fermerTout(); if (o) { $('l-fenaide').classList.add('ouvert'); $('l-voile').classList.add('ouvert'); } }
+  $('l-voile').addEventListener('click', fermerTout);
+  $('l-fermer').addEventListener('click', fermerTout);
+  $('l-fermer-aide').addEventListener('click', fermerTout);
+
+  // --- plein écran, paysage, écran allumé
+  var docEl = document.documentElement, demande = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+  var verrou = null;
+  function eveil() { try { if (navigator.wakeLock && !verrou) navigator.wakeLock.request('screen').then(function (v) { verrou = v; v.addEventListener('release', function () { verrou = null; }); }).catch(function () {}); } catch (e) {} }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') eveil(); });
+  function pleinEcran() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    if (!demande) return;
+    var p = demande.call(docEl);
+    if (p && p.then) p.then(function () { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); }).catch(function () {});
+    eveil();
+  }
+  if (!demande) $('l-plein').hidden = true;
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) { document.addEventListener(ev, function () {
+    racine.classList.toggle('plein', !!(document.fullscreenElement || document.webkitFullscreenElement)); }); });
+
+  // --- retour au site
+  try { if (document.referrer && new URL(document.referrer).origin === location.origin) { $('l-retour').hidden = false; } } catch (e) {}
+  $('l-retour').addEventListener('click', function () { history.length > 1 ? history.back() : (location.href = '../../index.html'); });
+
+  // --- boutons
+  $('l-suiv').addEventListener('click', function () { Reveal.next(); });
+  $('l-prec').addEventListener('click', function () { Reveal.prev(); });
+  $('l-lecture').addEventListener('click', lecturePause);
+  $('l-rejouer').addEventListener('click', rejouer);
+  $('l-vitesse').addEventListener('click', function () { iv = (iv + 1) % vitesses.length; memo.set('lecteur:vitesse', vitesses[iv]); appliquerVitesse(); });
+  $('l-sommaire').addEventListener('click', sommaire);
+  $('l-aide').addEventListener('click', aide);
+  $('l-plein').addEventListener('click', pleinEcran);
+  $('lecteur').addEventListener('click', function (ev) { ev.stopPropagation(); });
+
+  // --- toucher la diapositive : à droite, avancer ; à gauche, revenir ; et les barres reviennent
+  var depart = null;
+  document.addEventListener('pointerdown', function (ev) { depart = { x: ev.clientX, y: ev.clientY, t: Date.now() }; });
+  document.addEventListener('click', function (ev) {
+    if (ev.target.closest('#lecteur')) return;
+    if (depart && (Math.abs(ev.clientX - depart.x) > 12 || Math.abs(ev.clientY - depart.y) > 12)) return;   // un glissé, pas un toucher
+    if (ouvert()) { fermerTout(); return; }
+    if (ev.clientX >= window.innerWidth * 0.3) Reveal.next(); else Reveal.prev();
+    if (tactile) montrer(true);                                   // au doigt : la barre du bas, pas celle du haut
+    eveil();
+  });
+
+  // --- clavier (en plus de Reveal)
+  Reveal.addKeyBinding({ keyCode: 32, key: 'Espace', description: 'Étape suivante' }, function () {
+    var v = video(); if (v && !v.paused && !v.ended) v.pause(); else Reveal.next(); });
+  Reveal.addKeyBinding({ keyCode: 82, key: 'R', description: "Rejouer l'étape" }, rejouer);
+  Reveal.addKeyBinding({ keyCode: 75, key: 'K', description: 'Lecture / pause' }, lecturePause);
+  Reveal.addKeyBinding({ keyCode: 83, key: 'S', description: 'Sommaire' }, sommaire);
+  Reveal.addKeyBinding({ keyCode: 70, key: 'F', description: 'Plein écran' }, pleinEcran);
+  Reveal.addKeyBinding({ keyCode: 86, key: 'V', description: 'Vitesse' }, function () { $('l-vitesse').click(); });
+  Reveal.addKeyBinding({ keyCode: 36, key: 'Début', description: 'Première étape' }, function () { Reveal.slide(0); });
+  Reveal.addKeyBinding({ keyCode: 35, key: 'Fin', description: 'Dernière étape' }, function () { Reveal.slide(N - 1); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === '?' || (ev.key === 'h' && !ev.ctrlKey && !ev.metaKey)) { aide(); ev.preventDefault(); }
+    else if (ev.key === 'Escape' && ouvert()) { fermerTout(); ev.stopPropagation(); }
+  }, true);
+
+  // --- message d'accueil, reprise, rappel du téléphone
+  function toast(texte, bouton, action, duree) {
+    $('l-toast-texte').textContent = texte; var b = $('l-toast-btn');
+    if (bouton) { b.hidden = false; b.textContent = bouton; b.onclick = function () { action(); $('l-toast').classList.remove('ouvert'); }; } else b.hidden = true;
+    $('l-toast').classList.add('ouvert'); clearTimeout(toast.t); toast.t = setTimeout(function () { $('l-toast').classList.remove('ouvert'); }, duree || 6000);
+  }
+  function verifierOrientation() {
+    var portrait = window.matchMedia('(orientation: portrait)').matches;
+    if (tactile && portrait && !memo.get('lecteur:tourner-vu')) $('l-tourner').classList.add('ouvert'); else $('l-tourner').classList.remove('ouvert');
+  }
+  var apres = null;
+  function fermerRappel() { memo.set('lecteur:tourner-vu', '1'); $('l-tourner').classList.remove('ouvert'); montrer(); if (apres) { var f = apres; apres = null; setTimeout(f, 400); } }
+  $('l-tourner-ok').addEventListener('click', fermerRappel);
+  $('l-tourner-plein').addEventListener('click', function () { fermerRappel(); pleinEcran(); });
+  window.addEventListener('orientationchange', function () { setTimeout(verifierOrientation, 300); });
+  window.matchMedia('(orientation: portrait)').addEventListener && window.matchMedia('(orientation: portrait)').addEventListener('change', verifierOrientation);
+
+  function demarrer() {
+    Reveal.on('slidechanged', maj);
+    maj(); montrer(); verifierOrientation();
+    var vu = parseInt(memo.get(L.cle), 10), h = location.hash;
+    var accueil = function () {
+      if (vu > 0 && vu < N) toast('Vous étiez à la diapositive ' + (numDiapo(vu) + 1) + '.', 'Reprendre', function () { Reveal.slide(vu); }, 9000);
+      else if (!memo.get('lecteur:accueil')) { memo.set('lecteur:accueil', '1');
+        toast(tactile ? 'Touchez à droite pour avancer, à gauche pour revenir.' : '→ ou Espace pour avancer, ← pour revenir. ? pour l\'aide.', 'Aide', aide, 7000); }
+    };
+    if (!h || h === '#/' || h === '#/1') { if ($('l-tourner').classList.contains('ouvert')) apres = accueil; else accueil(); }
+  }
+  if (Reveal.isReady && Reveal.isReady()) demarrer(); else Reveal.on('ready', demarrer);
+})();
+</script>
+<!-- /lecteur -->
 </body>
 </html>
