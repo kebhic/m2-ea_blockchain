@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Programme du semestre – M2 EA — Économie de la blockchain</title>
+<title>Programme du semestre – Économie de la blockchain</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,21 +30,21 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./assets/logo.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7c967887cb2fde6514971aee28bb2bd0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4bc6d9478c8499f5019d1d64d6fee739.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7c967887cb2fde6514971aee28bb2bd0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-30787e02ebe4bcf4d259ff930190bfc3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8fceecfbfdab3d754058304b8370868d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-30787e02ebe4bcf4d259ff930190bfc3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c65b76153215aa50631eb504c2963bfc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c339d6c7be0b7b4be36c2762050c2375.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-c65b76153215aa50631eb504c2963bfc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -57,7 +57,6 @@ ul.task-list li input[type="checkbox"] {
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "Pas de résultats",
     "search-matching-documents-text": "documents trouvés",
@@ -72,6 +71,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Recherche"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -220,7 +220,8 @@ ul.task-list li input[type="checkbox"] {
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -233,6 +234,14 @@ ul.task-list li input[type="checkbox"] {
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -242,14 +251,16 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/logo.svg" alt="Trois blocs reliés" class="navbar-logo light-content">
+    <img src="./assets/logo.svg" alt="Trois blocs reliés" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">M2 EA — Économie de la blockchain</span>
+    <span class="navbar-title">M2 EA · Économie de la blockchain</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Recherche"></div>
@@ -258,38 +269,94 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Accueil</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-parcours" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Parcours</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-parcours">    
+        <li>
+    <a class="dropdown-item" href="./parcours.html">
+ <span class="dropdown-text">Le parcours en dix blocs</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./programme.html" aria-current="page"> 
-<span class="menu-text">Programme</span></a>
+        <li>
+    <a class="dropdown-item" href="./programme.html">
+ <span class="dropdown-text">Le programme du semestre</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./environnement.html"> 
-<span class="menu-text">Environnement</span></a>
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Les semaines</li>
+        <li>
+    <a class="dropdown-item" href="./semaine_01.html">
+ <span class="dropdown-text">01 · Payer sans tiers de confiance</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./langages.html"> 
-<span class="menu-text">Langages</span></a>
+        <li>
+    <a class="dropdown-item" href="./semaine_02.html">
+ <span class="dropdown-text">02 · La cryptographie sans peur</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./blockchain.html"> 
-<span class="menu-text">Blockchain</span></a>
+        <li>
+    <a class="dropdown-item" href="./semaine_03.html">
+ <span class="dropdown-text">03 · Bitcoin : pièces, blocs, preuve de travail</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_04.html">
+ <span class="dropdown-text">04 · Sécurité et incitations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_05.html">
+ <span class="dropdown-text">05 · Bitcoin est-il une monnaie ?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_06.html">
+ <span class="dropdown-text">06 · Ethereum : contrats, gaz, preuve d’enjeu</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_07.html">
+ <span class="dropdown-text">07 · DeFi, stablecoins, tokenisation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_08.html">
+ <span class="dropdown-text">08 · Marchés et données de la chaîne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_09.html">
+ <span class="dropdown-text">09 · Applications</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_10.html">
+ <span class="dropdown-text">10 · Régulation, Algérie</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="./pdf/03_blockchain/manuel/_book/manuel_v01.pdf"> 
-<span class="menu-text">Manuel</span></a>
+    <a class="nav-link" href="./solidity.html"> 
+<span class="menu-text">Solidity</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./econometrie.html"> 
 <span class="menu-text">Économétrie</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./outils.html"> 
+<span class="menu-text">Outils</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./memoires.html"> 
 <span class="menu-text">Mémoires</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ressources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Ressources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ressources">    
+        <li>
+    <a class="dropdown-item" href="./ressources.html">
+ <span class="dropdown-text">Le manuel et les livres</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lexique.html">
+ <span class="dropdown-text">Le lexique</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -299,42 +366,44 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Programme du semestre</h1>
+            <p class="subtitle lead">Séance par séance : le support à projeter, sa durée, ce qu’il faut préparer</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
         
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Programme du semestre</h1>
-</div>
+<main class="content quarto-banner-title-block" id="quarto-document-content">
 
 
 
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
 
 
-</header>
 
-
-<!-- Page écrite par outils/site.py à partir de PROGRAMME_SEMESTRE.md. -->
+<!-- Page écrite par outils/site.py : ne pas la modifier. -->
 <div class="programme">
-<p>Le parcours du semestre, séance par séance : le support à projeter, sa durée, ce qu’il faut préparer. Le module « Économie de la blockchain » en est le fil : dix semaines, chacune avec 1 h 30 de cours et 1 h 30 de TP sur machine. Le cours de Solidity et les séances d’économétrie des crypto-actifs viennent au moment où le manuel en a besoin. Les mémoires se lancent en parallèle, dès les premières semaines.</p>
-<p><strong>Hypothèse de calendrier, à adapter à celui de la faculté.</strong> Dix semaines, deux créneaux de 1 h 30 par semaine : le cours, puis le TP, en salle machine. Les huit séances complémentaires (Solidity, économétrie) prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié. Les séances Quarto et mémoires s’ajoutent hors module.</p>
-<p>Les Beamer existent en deux thèmes : on projette <code>_clair.pdf</code> (salle éclairée) ou <code>_sombre.pdf</code>. Les chemins partent du dossier <code>blockchain_ea_v01/</code>. Les Beamer propres au M2 EA ont aussi leur présentation animée : <code>05_animations/&lt;projet&gt;/export/&lt;nom&gt;.html</code>.</p>
+<p>Le parcours du semestre, séance par séance&nbsp;: le support à projeter, sa durée, ce qu’il faut préparer. Le module « Économie de la blockchain » en est le fil&nbsp;: dix semaines, chacune avec 1 h 30 de cours et 1 h 30 de TP sur machine. Le cours de Solidity et les séances d’économétrie des crypto-actifs viennent au moment où le manuel en a besoin. Les mémoires se lancent en parallèle, dès les premières semaines.</p>
+<p><strong>Hypothèse de calendrier, à adapter à celui de la faculté.</strong> Dix semaines, deux créneaux de 1 h 30 par semaine&nbsp;: le cours, puis le TP, en salle machine. Les huit séances complémentaires (Solidity, économétrie) prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié. Les séances Quarto et mémoires s’ajoutent hors module.</p>
+<p>Les Beamer existent en deux thèmes&nbsp;: on projette <code>_clair.pdf</code> (salle éclairée) ou <code>_sombre.pdf</code>. Les chemins partent du dossier <code>blockchain_ea_v01/</code>. Les Beamer propres au M2 EA ont aussi leur présentation animée&nbsp;: <code>05_animations/&lt;projet&gt;/export/&lt;nom&gt;.html</code>.</p>
 <section id="avant-la-première-séance-en-autonomie" class="level2">
-<h2 class="anchored" data-anchor-id="avant-la-première-séance-en-autonomie">Avant la première séance (en autonomie)</h2>
+<h2 data-anchor-id="avant-la-première-séance-en-autonomie">Avant la première séance (en autonomie)</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 43%">
@@ -371,10 +440,10 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Un seul des deux langages suffit pour suivre le cours : chaque calcul existe en R et en Python, avec les mêmes nombres. Remix, l’éditeur de Solidity, s’ouvre dans le navigateur : rien à installer.</p>
+<p>Un seul des deux langages suffit pour suivre le cours&nbsp;: chaque calcul existe en R et en Python, avec les mêmes nombres. Remix, l’éditeur de Solidity, s’ouvre dans le navigateur&nbsp;: rien à installer.</p>
 </section>
 <section id="les-dix-semaines" class="level2">
-<h2 class="anchored" data-anchor-id="les-dix-semaines">Les dix semaines</h2>
+<h2 data-anchor-id="les-dix-semaines">Les dix semaines</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 6%">
@@ -396,171 +465,171 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
+<td style="text-align: center;"><a href="./semaine_01.html" class="bc-sem">1</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: left;">Introduction au cours (20 minutes), puis <strong>chapitre 1</strong> : payer et coordonner sans tiers de confiance</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_introduction/beamer_introduction_clair.pdf"><code>beamer_introduction_clair.pdf</code></a> ; <a href="pdf/03_blockchain/beamer/beamer_chapitre_1/beamer_chapitre_1_clair.pdf"><code>beamer_chapitre_1_clair.pdf</code></a></td>
+<td style="text-align: left;">Introduction au cours (20 minutes), puis <strong>chapitre 1</strong>&nbsp;: payer et coordonner sans tiers de confiance</td>
+<td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_introduction/beamer_introduction_clair.pdf"><code>beamer_introduction_clair.pdf</code></a> ; <a href="pdf/03_blockchain/beamer/beamer_chapitre_1/beamer_chapitre_1_clair.pdf"><code>beamer_chapitre_1_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 <td style="text-align: left;">Les guides d’installation</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">1</td>
+<td style="text-align: center;"><a href="./semaine_01.html" class="bc-sem">1</a></td>
 <td style="text-align: center;">2</td>
-<td style="text-align: left;"><strong>TP 1</strong> : registre, double dépense, décentralisation</td>
+<td style="text-align: left;"><strong>TP 1</strong>&nbsp;: registre, double dépense, décentralisation</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_1/tp_semaine_1_clair.pdf"><code>tp_semaine_1_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 <td style="text-align: left;">Chapitre 1 du manuel</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">2</td>
+<td style="text-align: center;"><a href="./semaine_02.html" class="bc-sem">2</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: left;"><strong>Chapitre 2</strong> : la cryptographie sans peur (empreinte, chaîne, Merkle, signature)</td>
+<td style="text-align: left;"><strong>Chapitre 2</strong>&nbsp;: la cryptographie sans peur (empreinte, chaîne, Merkle, signature)</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_2/beamer_chapitre_2_clair.pdf"><code>beamer_chapitre_2_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
-<td style="text-align: left;">Chapitre 2 ; exercices 1.4 et 1.9</td>
+<td style="text-align: left;">Chapitre 2 ; exercices 1.4 et 1.9</td>
 </tr>
 <tr class="even">
+<td style="text-align: center;"><a href="./semaine_02.html" class="bc-sem">2</a></td>
 <td style="text-align: center;">2</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: left;"><strong>TP 2</strong> : empreintes, chaîne, arbre de Merkle</td>
+<td style="text-align: left;"><strong>TP 2</strong>&nbsp;: empreintes, chaîne, arbre de Merkle</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_2/tp_semaine_2_clair.pdf"><code>tp_semaine_2_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">3</td>
+<td style="text-align: center;"><a href="./semaine_03.html" class="bc-sem">3</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: left;"><strong>Chapitre 3</strong> : Bitcoin, pièces, blocs, preuve de travail</td>
+<td style="text-align: left;"><strong>Chapitre 3</strong>&nbsp;: Bitcoin, pièces, blocs, preuve de travail</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_3/beamer_chapitre_3_clair.pdf"><code>beamer_chapitre_3_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
-<td style="text-align: left;">Chapitre 3 ; exercice 2.12 (le bloc de genèse)</td>
+<td style="text-align: left;">Chapitre 3 ; exercice 2.12 (le bloc de genèse)</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">3</td>
+<td style="text-align: center;"><a href="./semaine_03.html" class="bc-sem">3</a></td>
 <td style="text-align: center;">2</td>
-<td style="text-align: left;"><strong>TP 3</strong> : mini-minage, mini-chaîne, bifurcations</td>
+<td style="text-align: left;"><strong>TP 3</strong>&nbsp;: mini-minage, mini-chaîne, bifurcations</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_3/tp_semaine_3_clair.pdf"><code>tp_semaine_3_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">4</td>
+<td style="text-align: center;"><a href="./semaine_04.html" class="bc-sem">4</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: left;"><strong>Chapitre 4</strong> : sécurité et incitations (le calcul de Nakamoto, le minage)</td>
+<td style="text-align: left;"><strong>Chapitre 4</strong>&nbsp;: sécurité et incitations (le calcul de Nakamoto, le minage)</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_4/beamer_chapitre_4_clair.pdf"><code>beamer_chapitre_4_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
-<td style="text-align: left;">Chapitre 4 ; exercices 3.4 et 3.9</td>
+<td style="text-align: left;">Chapitre 4 ; exercices 3.4 et 3.9</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">4</td>
+<td style="text-align: center;"><a href="./semaine_04.html" class="bc-sem">4</a></td>
 <td style="text-align: center;">2</td>
-<td style="text-align: left;"><strong>TP 4</strong> : le calcul de Nakamoto, le minage égoïste, le budget de sécurité</td>
+<td style="text-align: left;"><strong>TP 4</strong>&nbsp;: le calcul de Nakamoto, le minage égoïste, le budget de sécurité</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_4/tp_semaine_4_clair.pdf"><code>tp_semaine_4_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">5</td>
+<td style="text-align: center;"><a href="./semaine_05.html" class="bc-sem">5</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: left;"><strong>Chapitre 5</strong> : Bitcoin est-il une monnaie ?</td>
+<td style="text-align: left;"><strong>Chapitre 5</strong>&nbsp;: Bitcoin est-il une monnaie ?</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_5/beamer_chapitre_5_clair.pdf"><code>beamer_chapitre_5_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
-<td style="text-align: left;">Chapitre 5 ; installer <code>statsmodels</code></td>
+<td style="text-align: left;">Chapitre 5 ; installer <code>statsmodels</code></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">5</td>
+<td style="text-align: center;"><a href="./semaine_05.html" class="bc-sem">5</a></td>
 <td style="text-align: center;">2</td>
-<td style="text-align: left;"><strong>TP 5</strong> : Python pour l’économétrie des crypto-actifs</td>
+<td style="text-align: left;"><strong>TP 5</strong>&nbsp;: Python pour l’économétrie des crypto-actifs</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_5/tp_semaine_5_clair.pdf"><code>tp_semaine_5_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 <td style="text-align: left;">Cours Python, chapitres 5 et 7 (ou R, chapitres 5 et 7)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">6</td>
+<td style="text-align: center;"><a href="./semaine_06.html" class="bc-sem">6</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: left;"><strong>Chapitre 6</strong> : Ethereum, contrats, gaz, preuve d’enjeu</td>
+<td style="text-align: left;"><strong>Chapitre 6</strong>&nbsp;: Ethereum, contrats, gaz, preuve d’enjeu</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_6/beamer_chapitre_6_clair.pdf"><code>beamer_chapitre_6_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
-<td style="text-align: left;">Chapitre 6 ; Solidity, chapitres 1 et 2</td>
+<td style="text-align: left;">Chapitre 6 ; Solidity, chapitres 1 et 2</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">6</td>
+<td style="text-align: center;"><a href="./semaine_06.html" class="bc-sem">6</a></td>
 <td style="text-align: center;">2</td>
-<td style="text-align: left;"><strong>TP 6</strong> : un jeton dans Remix, le prix du gaz</td>
+<td style="text-align: left;"><strong>TP 6</strong>&nbsp;: un jeton dans Remix, le prix du gaz</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_6/tp_semaine_6_clair.pdf"><code>tp_semaine_6_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 <td style="text-align: left;">Remix ouvert dans le navigateur</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">7</td>
+<td style="text-align: center;"><a href="./semaine_07.html" class="bc-sem">7</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: left;"><strong>Chapitre 7</strong> : DeFi, stablecoins, tokenisation</td>
+<td style="text-align: left;"><strong>Chapitre 7</strong>&nbsp;: DeFi, stablecoins, tokenisation</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_7/beamer_chapitre_7_clair.pdf"><code>beamer_chapitre_7_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
-<td style="text-align: left;">Chapitre 7 ; Solidity, chapitre 3</td>
+<td style="text-align: left;">Chapitre 7 ; Solidity, chapitre 3</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">7</td>
+<td style="text-align: center;"><a href="./semaine_07.html" class="bc-sem">7</a></td>
 <td style="text-align: center;">2</td>
-<td style="text-align: left;"><strong>TP 7</strong> : teneur de marché, perte impermanente, mars 2023</td>
+<td style="text-align: left;"><strong>TP 7</strong>&nbsp;: teneur de marché, perte impermanente, mars 2023</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_7/tp_semaine_7_clair.pdf"><code>tp_semaine_7_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">8</td>
+<td style="text-align: center;"><a href="./semaine_08.html" class="bc-sem">8</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: left;"><strong>Chapitre 8</strong> : marchés et données de la chaîne</td>
+<td style="text-align: left;"><strong>Chapitre 8</strong>&nbsp;: marchés et données de la chaîne</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_8/beamer_chapitre_8_clair.pdf"><code>beamer_chapitre_8_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
-<td style="text-align: left;">Chapitre 8 ; économétrie, séance 2</td>
+<td style="text-align: left;">Chapitre 8 ; économétrie, séance 2</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">8</td>
+<td style="text-align: center;"><a href="./semaine_08.html" class="bc-sem">8</a></td>
 <td style="text-align: center;">2</td>
-<td style="text-align: left;"><strong>TP 8</strong> : GARCH, VaR et VAR sur Coin Metrics</td>
+<td style="text-align: left;"><strong>TP 8</strong>&nbsp;: GARCH, VaR et VAR sur Coin Metrics</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_8/tp_semaine_8_clair.pdf"><code>tp_semaine_8_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">9</td>
+<td style="text-align: center;"><a href="./semaine_09.html" class="bc-sem">9</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: left;"><strong>Chapitre 9</strong> : applications (information, plateformes, adoption)</td>
+<td style="text-align: left;"><strong>Chapitre 9</strong>&nbsp;: applications (information, plateformes, adoption)</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_9/beamer_chapitre_9_clair.pdf"><code>beamer_chapitre_9_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
-<td style="text-align: left;">Chapitre 9 ; choisir un sujet de mémoire (annexe F)</td>
+<td style="text-align: left;">Chapitre 9 ; choisir un sujet de mémoire (annexe F)</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">9</td>
+<td style="text-align: center;"><a href="./semaine_09.html" class="bc-sem">9</a></td>
 <td style="text-align: center;">2</td>
-<td style="text-align: left;"><strong>TP 9</strong> : diffusion, vérification, registre de diplômes</td>
+<td style="text-align: left;"><strong>TP 9</strong>&nbsp;: diffusion, vérification, registre de diplômes</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_9/tp_semaine_9_clair.pdf"><code>tp_semaine_9_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">10</td>
+<td style="text-align: center;"><a href="./semaine_10.html" class="bc-sem">10</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: left;"><strong>Chapitre 10</strong> : régulation, monnaies de banque centrale, Algérie</td>
+<td style="text-align: left;"><strong>Chapitre 10</strong>&nbsp;: régulation, monnaies de banque centrale, Algérie</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_10/beamer_chapitre_10_clair.pdf"><code>beamer_chapitre_10_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
-<td style="text-align: left;">Chapitre 10 ; économétrie, séance 4</td>
+<td style="text-align: left;">Chapitre 10 ; économétrie, séance 4</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">10</td>
+<td style="text-align: center;"><a href="./semaine_10.html" class="bc-sem">10</a></td>
 <td style="text-align: center;">2</td>
-<td style="text-align: left;"><strong>TP 10</strong> : étude d’événements, placebo ; présentation des projets</td>
+<td style="text-align: left;"><strong>TP 10</strong>&nbsp;: étude d’événements, placebo ; présentation des projets</td>
 <td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_10/tp_semaine_10_clair.pdf"><code>tp_semaine_10_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 <td style="text-align: left;">Cinq minutes sur son projet de mémoire</td>
 </tr>
 </tbody>
 </table>
-<p>Chaque chapitre du manuel tient en une semaine : le cours pose quatre questions, chacune avec un exemple chiffré à la main ; le TP refait les calculs en R ou en Python, puis les applique aux données réelles (Coin Metrics, mempool.space). Les exercices de chaque chapitre (douze, corrigés en fin de chapitre) se font en TD ou à la maison.</p>
+<p>Chaque chapitre du manuel tient en une semaine&nbsp;: le cours pose quatre questions, chacune avec un exemple chiffré à la main ; le TP refait les calculs en R ou en Python, puis les applique aux données réelles (Coin Metrics, mempool.space). Les exercices de chaque chapitre (douze, corrigés en fin de chapitre) se font en TD ou à la maison.</p>
 </section>
 <section id="les-séances-complémentaires-solidity-et-économétrie" class="level2">
-<h2 class="anchored" data-anchor-id="les-séances-complémentaires-solidity-et-économétrie">Les séances complémentaires : Solidity et économétrie</h2>
+<h2 data-anchor-id="les-séances-complémentaires-solidity-et-économétrie">Les séances complémentaires&nbsp;: Solidity et économétrie</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 14%">
@@ -579,59 +648,59 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Semaine 5</td>
-<td style="text-align: left;">Économétrie, séance 1 : faits stylisés et stationnarité</td>
+<td style="text-align: left;">Économétrie, séance 1&nbsp;: faits stylisés et stationnarité</td>
 <td style="text-align: left;"><a href="pdf/02_econometrie/faits_stylises/faits_stylises_clair.pdf"><code>faits_stylises_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Semaine 5 ou 6</td>
-<td style="text-align: left;">Solidity, chapitre 1 : un premier contrat</td>
+<td style="text-align: left;">Solidity, chapitre 1&nbsp;: un premier contrat</td>
 <td style="text-align: left;"><a href="pdf/01_langages/solidity/ch1/solidity_ch1_premier_contrat_clair.pdf"><code>solidity_ch1_premier_contrat_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Semaine 6</td>
-<td style="text-align: left;">Solidity, chapitre 2 : un jeton ERC-20</td>
+<td style="text-align: left;">Solidity, chapitre 2&nbsp;: un jeton ERC-20</td>
 <td style="text-align: left;"><a href="pdf/01_langages/solidity/ch2/solidity_ch2_jeton_clair.pdf"><code>solidity_ch2_jeton_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Semaine 7</td>
-<td style="text-align: left;">Solidity, chapitre 3 : des contrats économiques (séquestre, enchère, vote)</td>
+<td style="text-align: left;">Solidity, chapitre 3&nbsp;: des contrats économiques (séquestre, enchère, vote)</td>
 <td style="text-align: left;"><a href="pdf/01_langages/solidity/ch3/solidity_ch3_contrats_clair.pdf"><code>solidity_ch3_contrats_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Semaine 7</td>
-<td style="text-align: left;">Économétrie, séance 2 : volatilité et risque</td>
+<td style="text-align: left;">Économétrie, séance 2&nbsp;: volatilité et risque</td>
 <td style="text-align: left;"><a href="pdf/02_econometrie/volatilite_risque/volatilite_risque_clair.pdf"><code>volatilite_risque_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Semaine 8</td>
-<td style="text-align: left;">Solidity, chapitre 4 : sécurité et coût</td>
+<td style="text-align: left;">Solidity, chapitre 4&nbsp;: sécurité et coût</td>
 <td style="text-align: left;"><a href="pdf/01_langages/solidity/ch4/solidity_ch4_securite_clair.pdf"><code>solidity_ch4_securite_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Semaine 8</td>
-<td style="text-align: left;">Économétrie, séance 3 : dynamiques jointes</td>
+<td style="text-align: left;">Économétrie, séance 3&nbsp;: dynamiques jointes</td>
 <td style="text-align: left;"><a href="pdf/02_econometrie/dynamiques_jointes/dynamiques_jointes_clair.pdf"><code>dynamiques_jointes_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Semaine 10</td>
-<td style="text-align: left;">Économétrie, séance 4 : événements et causalité</td>
+<td style="text-align: left;">Économétrie, séance 4&nbsp;: événements et causalité</td>
 <td style="text-align: left;"><a href="pdf/02_econometrie/evenements_causalite/evenements_causalite_clair.pdf"><code>evenements_causalite_clair.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 </tr>
 </tbody>
 </table>
-<p>Le cours de Solidity prépare le TP 6 : les chapitres 1 et 2 écrivent le jeton que le TP déploie dans Remix. Les chapitres 3 et 4 accompagnent les chapitres 7 et 9 du manuel. Le TP de Solidity <a href="pdf/01_langages/solidity/tp/solidity_tp.pdf"><code>solidity_tp.pdf</code></a> (une cagnotte de quartier : financer un bien public par un contrat) se fait après le chapitre 4, en autonomie.</p>
-<p>Les séances d’économétrie suivent le manuel : la séance 1 prolonge le TP 5 ; les séances 2 et 3 préparent le TP 8 ; la séance 4 prépare le TP 10.</p>
+<p>Le cours de Solidity prépare le TP 6&nbsp;: les chapitres 1 et 2 écrivent le jeton que le TP déploie dans Remix. Les chapitres 3 et 4 accompagnent les chapitres 7 et 9 du manuel. Le TP de Solidity <a href="pdf/01_langages/solidity/tp/solidity_tp.pdf"><code>solidity_tp.pdf</code></a> (une cagnotte de quartier&nbsp;: financer un bien public par un contrat) se fait après le chapitre 4, en autonomie.</p>
+<p>Les séances d’économétrie suivent le manuel&nbsp;: la séance 1 prolonge le TP 5 ; les séances 2 et 3 préparent le TP 8 ; la séance 4 prépare le TP 10.</p>
 </section>
 <section id="les-séances-hors-module-quarto-et-mémoires" class="level2">
-<h2 class="anchored" data-anchor-id="les-séances-hors-module-quarto-et-mémoires">Les séances hors module : Quarto et mémoires</h2>
+<h2 data-anchor-id="les-séances-hors-module-quarto-et-mémoires">Les séances hors module&nbsp;: Quarto et mémoires</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 14%">
@@ -650,40 +719,40 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Semaine 2</td>
-<td style="text-align: left;">Écrire avec Quarto : un rapport PDF et une présentation Beamer, avec R et Python (les trois spécialités)</td>
-<td style="text-align: left;"><a href="pdf/00_environnement/rstudio/guide_rstudio_beamer_clair.pdf"><code>guide_rstudio_beamer_clair.pdf</code></a>, étapes 47 à 61 ; manuel <a href="pdf/00_environnement/rstudio/guide_rstudio.pdf"><code>guide_rstudio.pdf</code></a>, chapitres 9 à 13 ; projet modèle <code>premier_projet/</code></td>
+<td style="text-align: left;">Écrire avec Quarto&nbsp;: un rapport PDF et une présentation Beamer, avec R et Python (les trois spécialités)</td>
+<td style="text-align: left;"><a href="pdf/00_environnement/rstudio/guide_rstudio_beamer_clair.pdf"><code>guide_rstudio_beamer_clair.pdf</code></a>, étapes 47 à 61 ; manuel <a href="pdf/00_environnement/rstudio/guide_rstudio.pdf"><code>guide_rstudio.pdf</code></a>, chapitres 9 à 13 ; projet modèle <code>premier_projet/</code></td>
 <td style="text-align: center;">1 h 30</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Semaine 2 ou 3</td>
 <td style="text-align: left;">Choisir son thème de mémoire (les trois spécialités)</td>
-<td style="text-align: left;"><a href="pdf/04_memoires/themes/themes_memoires_beamer_clair.pdf"><code>themes_memoires_beamer_clair.pdf</code></a> ; polycopié <a href="pdf/04_memoires/themes/themes_memoires.pdf"><code>themes_memoires.pdf</code></a></td>
+<td style="text-align: left;"><a href="pdf/04_memoires/themes/themes_memoires_beamer_clair.pdf"><code>themes_memoires_beamer_clair.pdf</code></a> ; polycopié <a href="pdf/04_memoires/themes/themes_memoires.pdf"><code>themes_memoires.pdf</code></a></td>
 <td style="text-align: center;">1 h 30</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Semaine 3 ou 4</td>
 <td style="text-align: left;">Le mémoire « projet d’entreprise » (Startup ou PME) et les quatre projets du M2 EA</td>
-<td style="text-align: left;"><a href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise_beamer_clair.pdf"><code>guide_projet_entreprise_beamer_clair.pdf</code></a> ; guide et gabarit</td>
+<td style="text-align: left;"><a href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise_beamer_clair.pdf"><code>guide_projet_entreprise_beamer_clair.pdf</code></a> ; guide et gabarit</td>
 <td style="text-align: center;">1 h 30</td>
 </tr>
 </tbody>
 </table>
-<p>La séance Quarto vient tôt : les comptes rendus de TP, les projets de la semaine 10 et le mémoire s’écrivent ensuite en Quarto. Le guide RStudio est le même pour les Master 2 EQS, EA et FCI.</p>
-<p>Les quatre projets d’entreprise du M2 EA sont des registres sans jeton : la loi n° 25-10 du 24 juillet 2025 interdit les actifs virtuels, pas les registres. Le dépôt auprès de la cellule d’orientation se fait en octobre et novembre (date fixée par l’université), avec l’avis écrit de l’incubateur : la seconde séance doit le précéder.</p>
+<p>La séance Quarto vient tôt&nbsp;: les comptes rendus de TP, les projets de la semaine 10 et le mémoire s’écrivent ensuite en Quarto. Le guide RStudio est le même pour les Master 2 EQS, EA et FCI.</p>
+<p>Les quatre projets d’entreprise du M2 EA sont des registres sans jeton&nbsp;: la loi n° 25-10 du 24 juillet 2025 interdit les actifs virtuels, pas les registres. Le dépôt auprès de la cellule d’orientation se fait en octobre et novembre (date fixée par l’université), avec l’avis écrit de l’incubateur&nbsp;: la seconde séance doit le précéder.</p>
 </section>
 <section id="les-supports-dappui" class="level2">
-<h2 class="anchored" data-anchor-id="les-supports-dappui">Les supports d’appui</h2>
+<h2 data-anchor-id="les-supports-dappui">Les supports d’appui</h2>
 <ul>
-<li><strong>Manuel</strong> (<a href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf"><code>manuel_v01.pdf</code></a>) : la référence de chaque séance de cours ; dix chapitres, douze exercices corrigés par chapitre, des sujets de mémoire sur l’Algérie (annexe F).</li>
-<li><strong>« Du White Paper de Nakamoto à l’économie de la blockchain »</strong> (<a href="pdf/03_blockchain/compagnons/white_paper/white_paper.pdf"><code>white_paper.pdf</code></a> et son Beamer) : le texte de 2008, section par section ; à lire pendant les semaines 2 à 4. Ses quatorze TP en Python prolongent les TP 2 à 4.</li>
-<li><strong>« Apprendre la blockchain »</strong> (<a href="pdf/03_blockchain/compagnons/apprendre_blockchain/apprendre_blockchain.pdf"><code>apprendre_blockchain.pdf</code></a>) : la remise à niveau, avant la semaine 1 ; on y revient quand une brique technique manque.</li>
-<li><strong>Cours Solidity</strong> (<code>01_langages/solidity/</code>) : le polycopié <a href="pdf/01_langages/solidity/polycopie/solidity_polycopie.pdf"><code>solidity_polycopie.pdf</code></a> reprend les quatre chapitres, avec les exercices et leurs corrigés ; chaque contrat y est compilé et exécuté.</li>
-<li><strong>Cours R et Python</strong> (<code>01_langages/r/</code>, <code>01_langages/python/</code>) : la remise à niveau, en autonomie. Les chapitres 5 (<code>data.frame</code>, pandas) et 7 (<code>lm</code>, statsmodels) préparent le TP 5. Le TP de 2 h <a href="pdf/01_langages/python/tp_et_polycopie/python_tp_2h_clair.pdf"><code>python_tp_2h_clair.pdf</code></a> est le point de départ de qui n’a jamais écrit de Python.</li>
-<li><strong>« Relation fondamentale »</strong> (<a href="pdf/02_econometrie/relation_fondamentale/relation_fondamentale.pdf"><code>relation_fondamentale.pdf</code></a>) : le document de cadrage qui relie l’économétrie, l’apprentissage automatique et le deep learning ; à lire avant la séance 1 d’économétrie.</li>
+<li><strong>Manuel</strong> (<a href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf"><code>manuel_v01.pdf</code></a>)&nbsp;: la référence de chaque séance de cours ; dix chapitres, douze exercices corrigés par chapitre, des sujets de mémoire sur l’Algérie (annexe F).</li>
+<li><strong>« Du White Paper de Nakamoto à l’économie de la blockchain »</strong> (<a href="pdf/03_blockchain/compagnons/white_paper/white_paper.pdf"><code>white_paper.pdf</code></a> et son Beamer)&nbsp;: le texte de 2008, section par section ; à lire pendant les semaines 2 à 4. Ses quatorze TP en Python prolongent les TP 2 à 4.</li>
+<li><strong>« Apprendre la blockchain »</strong> (<a href="pdf/03_blockchain/compagnons/apprendre_blockchain/apprendre_blockchain.pdf"><code>apprendre_blockchain.pdf</code></a>)&nbsp;: la remise à niveau, avant la semaine 1 ; on y revient quand une brique technique manque.</li>
+<li><strong>Cours Solidity</strong> (<code>01_langages/solidity/</code>)&nbsp;: le polycopié <a href="pdf/01_langages/solidity/polycopie/solidity_polycopie.pdf"><code>solidity_polycopie.pdf</code></a> reprend les quatre chapitres, avec les exercices et leurs corrigés ; chaque contrat y est compilé et exécuté.</li>
+<li><strong>Cours R et Python</strong> (<code>01_langages/r/</code>, <code>01_langages/python/</code>)&nbsp;: la remise à niveau, en autonomie. Les chapitres 5 (<code>data.frame</code>, pandas) et 7 (<code>lm</code>, statsmodels) préparent le TP 5. Le TP de 2 h <a href="pdf/01_langages/python/tp_et_polycopie/python_tp_2h_clair.pdf"><code>python_tp_2h_clair.pdf</code></a> est le point de départ de qui n’a jamais écrit de Python.</li>
+<li><strong>« Relation fondamentale »</strong> (<a href="pdf/02_econometrie/relation_fondamentale/relation_fondamentale.pdf"><code>relation_fondamentale.pdf</code></a>)&nbsp;: le document de cadrage qui relie l’économétrie, l’apprentissage automatique et le deep learning ; à lire avant la séance 1 d’économétrie.</li>
 </ul>
 </section>
 <section id="les-volumes" class="level2">
-<h2 class="anchored" data-anchor-id="les-volumes">Les volumes</h2>
+<h2 data-anchor-id="les-volumes">Les volumes</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -694,12 +763,12 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Économie de la blockchain : cours</td>
+<td style="text-align: left;">Économie de la blockchain&nbsp;: cours</td>
 <td style="text-align: center;">10</td>
 <td style="text-align: center;">15 h</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Économie de la blockchain : TP</td>
+<td style="text-align: left;">Économie de la blockchain&nbsp;: TP</td>
 <td style="text-align: center;">10</td>
 <td style="text-align: center;">15 h</td>
 </tr>
@@ -725,7 +794,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -741,13 +810,6 @@ ul.task-list li input[type="checkbox"] {
       window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -1143,18 +1205,19 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Hicham Kebieche — Université Abderrahmane Mira de Béjaïa, FSECSG</p>
+</div>   
     <div class="nav-footer-center">
-<p>Hicham Kebieche — Université Abderrahmane Mira de Béjaïa, FSECSG — Année universitaire 2026-2027</p>
+<p>Master 2 Économie des Affaires · Année universitaire 2026-2027</p>
 </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p>Données : Coin Metrics, mempool.space · Polices Fira (SIL OFL)</p>
+</div>
   </div>
 </footer>
 
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

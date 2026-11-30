@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Semaine 7 — DeFi, stablecoins, tokenisation – Économie de la blockchain</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./assets/logo.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7c967887cb2fde6514971aee28bb2bd0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4bc6d9478c8499f5019d1d64d6fee739.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7c967887cb2fde6514971aee28bb2bd0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c65b76153215aa50631eb504c2963bfc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c339d6c7be0b7b4be36c2762050c2375.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-c65b76153215aa50631eb504c2963bfc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/logo.svg" alt="Trois blocs reliés" class="navbar-logo light-content">
+    <img src="./assets/logo.svg" alt="Trois blocs reliés" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">M2 EA · Économie de la blockchain</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-parcours" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Parcours</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-parcours">    
+        <li>
+    <a class="dropdown-item" href="./parcours.html">
+ <span class="dropdown-text">Le parcours en dix blocs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./programme.html">
+ <span class="dropdown-text">Le programme du semestre</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Les semaines</li>
+        <li>
+    <a class="dropdown-item" href="./semaine_01.html">
+ <span class="dropdown-text">01 · Payer sans tiers de confiance</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_02.html">
+ <span class="dropdown-text">02 · La cryptographie sans peur</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_03.html">
+ <span class="dropdown-text">03 · Bitcoin : pièces, blocs, preuve de travail</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_04.html">
+ <span class="dropdown-text">04 · Sécurité et incitations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_05.html">
+ <span class="dropdown-text">05 · Bitcoin est-il une monnaie ?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_06.html">
+ <span class="dropdown-text">06 · Ethereum : contrats, gaz, preuve d’enjeu</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_07.html">
+ <span class="dropdown-text">07 · DeFi, stablecoins, tokenisation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_08.html">
+ <span class="dropdown-text">08 · Marchés et données de la chaîne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_09.html">
+ <span class="dropdown-text">09 · Applications</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_10.html">
+ <span class="dropdown-text">10 · Régulation, Algérie</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./solidity.html"> 
+<span class="menu-text">Solidity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./econometrie.html"> 
+<span class="menu-text">Économétrie</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./outils.html"> 
+<span class="menu-text">Outils</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./memoires.html"> 
+<span class="menu-text">Mémoires</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ressources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Ressources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ressources">    
+        <li>
+    <a class="dropdown-item" href="./ressources.html">
+ <span class="dropdown-text">Le manuel et les livres</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lexique.html">
+ <span class="dropdown-text">Le lexique</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Semaine 7 — DeFi, stablecoins, tokenisation</h1>
+            <p class="subtitle lead">Bloc 07 · cours et TP · chapitre 7 du manuel</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#les-quatre-maillons-du-chapitre" id="toc-les-quatre-maillons-du-chapitre" class="nav-link active" data-scroll-target="#les-quatre-maillons-du-chapitre">Les quatre maillons du chapitre</a></li>
+  <li><a href="#le-schéma-de-la-semaine" id="toc-le-schéma-de-la-semaine" class="nav-link" data-scroll-target="#le-schéma-de-la-semaine">Le schéma de la semaine</a></li>
+  <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir">À retenir</a></li>
+  <li><a href="#les-figures-de-la-semaine" id="toc-les-figures-de-la-semaine" class="nav-link" data-scroll-target="#les-figures-de-la-semaine">Les figures de la semaine</a></li>
+  <li><a href="#les-supports-de-la-semaine" id="toc-les-supports-de-la-semaine" class="nav-link" data-scroll-target="#les-supports-de-la-semaine">Les supports de la semaine</a></li>
+  <li><a href="#les-séances-complémentaires-de-la-semaine" id="toc-les-séances-complémentaires-de-la-semaine" class="nav-link" data-scroll-target="#les-séances-complémentaires-de-la-semaine">Les séances complémentaires de la semaine</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+
+<!-- Page écrite par outils/site.py : ne pas la modifier. -->
+<div class="bc-explorateur"><div class="bc-explorateur-tete"><div class="bc-hauteur"><small>BLOC</small><b>07</b></div><div class="bc-titre-bloc"><div>Chapitre 7 du manuel</div><strong>DeFi, stablecoins, tokenisation</strong></div></div><dl class="bc-champs"><dt>hauteur</dt><dd>semaine 7 sur 10</dd><dt>empreinte</dt><dd><span class="bc-hash">9f2a4b62d2ab3496369ffb036749de363f02a0f688c0c10edda19d5ab82e28db</span></dd><dt>précédent</dt><dd><a class="bc-hash" href="semaine_06.html">49c6f055ac160cc19b4425a2d3afa4ec0869310ecda36fb87c4a610f2b800f76</a></dd><dt>contenu</dt><dd>un cours de 1 h 30, une séance de TP de 1 h 30, 2 séances complémentaires</dd><dt>à lire</dt><dd><a href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf#page=160">le chapitre 7 du manuel, page 160</a></dd></dl></div>
+<div class="bc-question">
+<p><span class="bc-question-titre">Question à la salle</span></p>
+<p>Peut-on échanger, prêter et emprunter sans banque ni bourse ? Et que vaut une monnaie privée qui promet de valoir un dollar ?</p>
+</div>
+<p>La <strong>finance décentralisée</strong> (DeFi) assemble des contrats intelligents comme des briques (Schär, 2021). Chaque brique retrouve un vieux problème de la finance.</p>
+<section id="les-quatre-maillons-du-chapitre" class="level2">
+<h2 data-anchor-id="les-quatre-maillons-du-chapitre">Les quatre maillons du chapitre</h2>
+<div class="bc-maillons">
+<div class="bc-maillon">
+<p><span class="bc-maillon-num">MAILLON 1</span></p>
+<p><span class="bc-maillon-q">échanger sans carnet d’ordres</span></p>
+<p><span class="bc-maillon-r">le vieux problème&nbsp;: la liquidité</span></p>
+</div>
+<div class="bc-maillon">
+<p><span class="bc-maillon-num">MAILLON 2</span></p>
+<p><span class="bc-maillon-q">fournir la liquidité</span></p>
+<p><span class="bc-maillon-r">le vieux problème&nbsp;: l’information</span></p>
+</div>
+<div class="bc-maillon">
+<p><span class="bc-maillon-num">MAILLON 3</span></p>
+<p><span class="bc-maillon-q">prêter sans connaître</span></p>
+<p><span class="bc-maillon-r">le vieux problème&nbsp;: la garantie</span></p>
+</div>
+<div class="bc-maillon">
+<p><span class="bc-maillon-num">MAILLON 4</span></p>
+<p><span class="bc-maillon-q">les stablecoins</span></p>
+<p><span class="bc-maillon-r">le vieux problème&nbsp;: la ruée</span></p>
+</div>
+<div class="bc-maillon cas">
+<p><span class="bc-maillon-num">ÉTUDE DE CAS</span></p>
+<p><span class="bc-maillon-q">un fournisseur de liquidité</span></p>
+<p><span class="bc-maillon-r">le vieux problème&nbsp;: 2023–2026, sur prix réels</span></p>
+</div>
+</div>
+</section>
+<section id="le-schéma-de-la-semaine" class="level2">
+<h2 data-anchor-id="le-schéma-de-la-semaine">Le schéma de la semaine</h2>
+<figure class="bc-schema figure"><div class="bc-schema-defile"><svg class="bc-svg" viewbox="0 0 760 350" role="img" aria-label="Le teneur de marché automatique : x · y = k" xmlns="http://www.w3.org/2000/svg"><title>Le teneur de marché automatique : x · y = k</title><defs><marker id="amm-f" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="sv-fleche"></path></marker></defs><line x1="80" y1="280" x2="470" y2="280" class="sv-grille"></line><text x="72" y="284" text-anchor="end" class="sv-att sv-mono" style="font-size:11px">4</text><line x1="80" y1="223.1" x2="470" y2="223.1" class="sv-grille"></line><text x="72" y="227.1" text-anchor="end" class="sv-att sv-mono" style="font-size:11px">8</text><line x1="80" y1="166.2" x2="470" y2="166.2" class="sv-grille"></line><text x="72" y="170.2" text-anchor="end" class="sv-att sv-mono" style="font-size:11px">12</text><line x1="80" y1="109.3" x2="470" y2="109.3" class="sv-grille"></line><text x="72" y="113.3" text-anchor="end" class="sv-att sv-mono" style="font-size:11px">16</text><line x1="80" y1="52.4" x2="470" y2="52.4" class="sv-grille"></line><text x="72" y="56.4" text-anchor="end" class="sv-att sv-mono" style="font-size:11px">20</text><line x1="80" y1="280" x2="80" y2="285" class="sv-trait"></line><text x="80" y="299" text-anchor="middle" class="sv-att sv-mono" style="font-size:11px">4</text><line x1="166.7" y1="280" x2="166.7" y2="285" class="sv-trait"></line><text x="166.7" y="299" text-anchor="middle" class="sv-att sv-mono" style="font-size:11px">8</text><line x1="253.3" y1="280" x2="253.3" y2="285" class="sv-trait"></line><text x="253.3" y="299" text-anchor="middle" class="sv-att sv-mono" style="font-size:11px">12</text><line x1="340" y1="280" x2="340" y2="285" class="sv-trait"></line><text x="340" y="299" text-anchor="middle" class="sv-att sv-mono" style="font-size:11px">16</text><line x1="426.7" y1="280" x2="426.7" y2="285" class="sv-trait"></line><text x="426.7" y="299" text-anchor="middle" class="sv-att sv-mono" style="font-size:11px">20</text><line x1="80" y1="280" x2="470" y2="280" class="sv-trait"></line><line x1="80" y1="24" x2="80" y2="280" class="sv-trait"></line><text x="275" y="318" text-anchor="middle" class="sv-att" style="font-size:12px">réserve de jetons X</text><text x="80" y="14" text-anchor="start" class="sv-att" style="font-size:12px">réserve de jetons Y</text><g class="k-cyan"><path d="M90.8,20.8 L93,27.7 L95.2,34.3 L97.3,40.6 L99.5,46.6 L101.7,52.4 L103.8,58 L106,63.4 L108.2,68.5 L110.3,73.5 L112.5,78.3 L114.7,82.9 L116.8,87.4 L119,91.7 L121.2,95.8 L123.3,99.9 L125.5,103.7 L127.7,107.5 L129.8,111.1 L132,114.7 L134.2,118.1 L136.3,121.4 L138.5,124.6 L140.7,127.7 L142.8,130.8 L145,133.7 L147.2,136.6 L149.3,139.4 L151.5,142.1 L153.7,144.7 L155.8,147.3 L158,149.8 L160.2,152.2 L162.3,154.6 L164.5,156.9 L166.7,159.1 L168.8,161.3 L171,163.4 L173.2,165.5 L175.3,167.6 L177.5,169.6 L179.7,171.5 L181.8,173.4 L184,175.3 L186.2,177.1 L188.3,178.9 L190.5,180.6 L192.7,182.3 L194.8,184 L197,185.6 L199.2,187.2 L201.3,188.7 L203.5,190.3 L205.7,191.8 L207.8,193.2 L210,194.7 L212.2,196.1 L214.3,197.5 L216.5,198.8 L218.7,200.1 L220.8,201.4 L223,202.7 L225.2,204 L227.3,205.2 L229.5,206.4 L231.7,207.6 L233.8,208.8 L236,209.9 L238.2,211 L240.3,212.1 L242.5,213.2 L244.7,214.3 L246.8,215.3 L249,216.4 L251.2,217.4 L253.3,218.4 L255.5,219.3 L257.7,220.3 L259.8,221.3 L262,222.2 L264.2,223.1 L266.3,224 L268.5,224.9 L270.7,225.8 L272.8,226.6 L275,227.5 L277.2,228.3 L279.3,229.1 L281.5,230 L283.7,230.8 L285.8,231.5 L288,232.3 L290.2,233.1 L292.3,233.8 L294.5,234.6 L296.7,235.3 L298.8,236 L301,236.7 L303.2,237.4 L305.3,238.1 L307.5,238.8 L309.7,239.5 L311.8,240.1 L314,240.8 L316.2,241.4 L318.3,242.1 L320.5,242.7 L322.7,243.3 L324.8,243.9 L327,244.5 L329.2,245.1 L331.3,245.7 L333.5,246.3 L335.7,246.9 L337.8,247.4 L340,248 L342.2,248.6 L344.3,249.1 L346.5,249.6 L348.7,250.2 L350.8,250.7 L353,251.2 L355.2,251.7 L357.3,252.2 L359.5,252.7 L361.7,253.2 L363.8,253.7 L366,254.2 L368.2,254.7 L370.3,255.2 L372.5,255.6 L374.7,256.1 L376.8,256.5 L379,257 L381.2,257.4 L383.3,257.9 L385.5,258.3 L387.7,258.7 L389.8,259.2 L392,259.6 L394.2,260 L396.3,260.4 L398.5,260.8 L400.7,261.2 L402.8,261.6 L405,262 L407.2,262.4 L409.3,262.8 L411.5,263.2 L413.7,263.6 L415.8,264 L418,264.3 L420.2,264.7 L422.3,265.1 L424.5,265.4 L426.7,265.8 L428.8,266.1 L431,266.5 L433.2,266.8 L435.3,267.2 L437.5,267.5 L439.7,267.8 L441.8,268.2 L444,268.5 L446.2,268.8 L448.3,269.2 L450.5,269.5 L452.7,269.8 L454.8,270.1 L457,270.4 L459.2,270.7 L461.3,271 L463.5,271.3 L465.7,271.6 L467.8,271.9 L470,272.2" class="sv-k-trait"></path></g><g class="k-or"><line x1="123.3" y1="137.8" x2="318.3" y2="265.8" class="sv-k-trait sv-tiret"></line></g><g class="k-orange"><line x1="210" y1="194.7" x2="264.2" y2="194.7" class="sv-k-trait"></line><line x1="264.2" y1="194.7" x2="264.2" y2="223.1" class="sv-k-trait"></line><circle cx="210" cy="194.7" r="6" class="sv-k-plein"></circle><circle cx="264.2" cy="223.1" r="6" class="sv-k-plein"></circle></g><text x="198" y="214.7" text-anchor="end" class="sv-gras" style="font-size:12.5px">A (10, 10)</text><text x="254.2" y="247.1" text-anchor="end" class="sv-gras" style="font-size:12.5px">B (12.5, 8)</text><text x="237.1" y="186.7" text-anchor="middle" class="sv-mono" style="font-size:12px">Δx = 2.5</text><text x="272.2" y="212.9" text-anchor="start" class="sv-mono" style="font-size:12px">Δy = −2</text><text x="322.7" y="281.8" text-anchor="start" class="sv-att" style="font-size:11.5px">tangente en A : pente −1</text><g class="k-cyan"><text x="415.8" y="231.6" text-anchor="middle" class="sv-k-texte sv-gras sv-mono" style="font-size:13px">x · y = 100</text></g><g class="k-indigo"><rect x="500" y="30" width="248" height="236" rx="12" class="sv-k-teinte"></rect></g><text x="516" y="58" text-anchor="start" class="sv-gras" style="font-size:13px">Le prix affiché</text><text x="516" y="76" text-anchor="start" class="sv-att" style="font-size:12px">y/x = 1 jeton Y par jeton X</text><text x="516" y="102" text-anchor="start" class="sv-gras" style="font-size:13px">Vendre 2.5 jetons X</text><text x="516" y="120" text-anchor="start" class="sv-att" style="font-size:12px">rapporte 2 jetons Y</text><text x="516" y="146" text-anchor="start" class="sv-gras" style="font-size:13px">Le prix obtenu</text><text x="516" y="164" text-anchor="start" class="sv-att" style="font-size:12px">2 ÷ 2.5 = 0.8</text><text x="516" y="190" text-anchor="start" class="sv-gras" style="font-size:13px">Le glissement</text><text x="516" y="208" text-anchor="start" class="sv-att" style="font-size:12px">20 %, ≈ Δx/x quand Δx est petit</text><text x="516" y="234" text-anchor="start" class="sv-gras" style="font-size:13px">La liquidité</text><text x="516" y="252" text-anchor="start" class="sv-att" style="font-size:12px">plus k est grand, moins on glisse</text><text x="80" y="342" text-anchor="start" class="sv-att" style="font-size:11.5px">Aucun carnet d'ordres : le contrat garde le produit des deux réserves constant (frais mis à part).</text></svg></div><figcaption>Un échange sur un teneur de marché automatique : le prix glisse le long de la courbe.</figcaption></figure>
+</section>
+<section id="à-retenir" class="level2">
+<h2 data-anchor-id="à-retenir">À retenir</h2>
+<div class="bc-retenir-grille">
+<div class="bc-retenir">
+<p><span class="bc-retenir-titre">Échanger</span></p>
+<p><span class="math inline">\(x\cdot y=k\)</span> ; prix <span class="math inline">\(y/x\)</span> ; glissement <span class="math inline">\(\approx\Delta x/x\)</span>.</p>
+</div>
+<div class="bc-retenir">
+<p><span class="bc-retenir-titre">Fournir la liquidité</span></p>
+<p><span class="math inline">\(\text{PI}(r)=2\sqrt r/(1+r)-1\)</span> ; coût <span class="math inline">\(\approx\sigma^2/8\)</span> par an.</p>
+</div>
+<div class="bc-retenir">
+<p><span class="bc-retenir-titre">Prêter</span></p>
+<p>Sur-garantie ; facteur de santé <span class="math inline">\(CP\lambda/D\)</span> ; cascades.</p>
+</div>
+<div class="bc-retenir">
+<p><span class="bc-retenir-titre">Les stablecoins</span></p>
+<p>Une dette à vue ; seuil de ruée = part liquide des réserves.</p>
+</div>
+</div>
+</section>
+<section id="les-figures-de-la-semaine" class="level2">
+<h2 data-anchor-id="les-figures-de-la-semaine">Les figures de la semaine</h2>
+<p>Tirées du Beamer et du TP, sur les données réelles du cours.</p>
+<div class="bc-schema bc-figure">
+<p><img src="figures/beamer_chapitre_7_fig-lp_clair.png" class="light-content img-fluid" alt="Valeur des 10 000 dollars déposés, 1^er^ janvier 2023 au 23 mai 2026. Source&nbsp;: Coin Metrics."> <img src="figures/beamer_chapitre_7_fig-lp_sombre.png" class="dark-content img-fluid" alt="Valeur des 10 000 dollars déposés, 1^er^ janvier 2023 au 23 mai 2026. Source&nbsp;: Coin Metrics."></p>
+<p><span class="bc-legende">Valeur des 10 000 dollars déposés, 1<sup>er</sup> janvier 2023 au 23 mai 2026. Source&nbsp;: Coin Metrics.</span></p>
+</div>
+<div class="bc-schema bc-figure">
+<p><img src="figures/tp_semaine_7_fig-pi_clair.png" class="light-content img-fluid" alt="La courbe est **symétrique** sur l'échelle logarithmique&nbsp;: diviser le prix par 2 coûte autant que le multiplier par 2 ($-5.7$ %)."> <img src="figures/tp_semaine_7_fig-pi_sombre.png" class="dark-content img-fluid" alt="La courbe est **symétrique** sur l'échelle logarithmique&nbsp;: diviser le prix par 2 coûte autant que le multiplier par 2 ($-5.7$ %)."></p>
+<p><span class="bc-legende">La courbe est <strong>symétrique</strong> sur l’échelle logarithmique&nbsp;: diviser le prix par 2 coûte autant que le multiplier par 2 (<span class="math inline">\(-5.7\)</span> %).</span></p>
+</div>
+</section>
+<section id="les-supports-de-la-semaine" class="level2">
+<h2 data-anchor-id="les-supports-de-la-semaine">Les supports de la semaine</h2>
+<div class="bc-support c-cours"><div class="bc-support-texte"><div class="bc-support-titre">Cours — Chapitre 7&nbsp;: DeFi, stablecoins, tokenisation</div><div class="bc-support-desc">Créneau 1, 1 h 30. À préparer&nbsp;: Chapitre 7 ; Solidity, chapitre 3.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/beamer/beamer_chapitre_7/beamer_chapitre_7_clair.pdf" title="Beamer, thème clair (salle éclairée)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>clair</a><a class="bc-lien" href="pdf/03_blockchain/beamer/beamer_chapitre_7/beamer_chapitre_7_sombre.pdf" title="Beamer, thème sombre (écran, salle sombre)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>sombre</a><a class="bc-lien l-anime" href="animations/bc_ch7/beamer_chapitre_7.html" title="Présentation animée, dans le navigateur"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5z" fill="currentColor"></path></svg>animé</a></div></div><div class="bc-support c-tp"><div class="bc-support-texte"><div class="bc-support-titre">TP 7 — Teneur de marché, perte impermanente, mars 2023</div><div class="bc-support-desc">Créneau 2, 1 h 30 sur machine, en R ou en Python.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/tp/tp_semaine_7/tp_semaine_7_clair.pdf" title="Beamer, thème clair (salle éclairée)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>clair</a><a class="bc-lien" href="pdf/03_blockchain/tp/tp_semaine_7/tp_semaine_7_sombre.pdf" title="Beamer, thème sombre (écran, salle sombre)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>sombre</a><a class="bc-lien l-anime" href="animations/bc_tp7/tp_semaine_7.html" title="Présentation animée, dans le navigateur"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5z" fill="currentColor"></path></svg>animé</a></div></div><div class="bc-support c-or"><div class="bc-support-texte"><div class="bc-support-titre">Le chapitre 7 du manuel</div><div class="bc-support-desc">Le texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf#page=160" title="manuel, chapitre 7"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>manuel, chapitre 7</a></div></div>
+</section>
+<section id="les-séances-complémentaires-de-la-semaine" class="level2">
+<h2 data-anchor-id="les-séances-complémentaires-de-la-semaine">Les séances complémentaires de la semaine</h2>
+<p>Elles prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié.</p>
+<div class="bc-support c-sol"><div class="bc-support-texte"><div class="bc-support-titre">Solidity, chapitre 3&nbsp;: des contrats économiques (séquestre, enchère, vote)</div><div class="bc-support-desc">Semaine 7</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/01_langages/solidity/ch3/solidity_ch3_contrats_clair.pdf" title="Beamer, thème clair (salle éclairée)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>clair</a><a class="bc-lien" href="pdf/01_langages/solidity/ch3/solidity_ch3_contrats_sombre.pdf" title="Beamer, thème sombre (écran, salle sombre)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>sombre</a><a class="bc-lien l-anime" href="animations/sol_ch3/solidity_ch3_contrats.html" title="Présentation animée, dans le navigateur"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5z" fill="currentColor"></path></svg>animé</a></div></div><div class="bc-support c-eco"><div class="bc-support-texte"><div class="bc-support-titre">Économétrie, séance 2&nbsp;: volatilité et risque</div><div class="bc-support-desc">Semaine 7</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/02_econometrie/volatilite_risque/volatilite_risque_clair.pdf" title="Beamer, thème clair (salle éclairée)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>clair</a><a class="bc-lien" href="pdf/02_econometrie/volatilite_risque/volatilite_risque_sombre.pdf" title="Beamer, thème sombre (écran, salle sombre)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>sombre</a><a class="bc-lien l-anime" href="animations/eco_volatilite_risque/volatilite_risque.html" title="Présentation animée, dans le navigateur"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5z" fill="currentColor"></path></svg>animé</a></div></div>
+<nav class="bc-suite"><a href="semaine_06.html"><small>← bloc 06</small>Ethereum : contrats, gaz, preuve d'enjeu</a><a class="suivant" href="semaine_08.html"><small>bloc 08 →</small>Marchés et données de la chaîne</a></nav>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Hicham Kebieche — Université Abderrahmane Mira de Béjaïa, FSECSG</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Master 2 Économie des Affaires · Année universitaire 2026-2027</p>
+</div>
+    <div class="nav-footer-right">
+<p>Données : Coin Metrics, mempool.space · Polices Fira (SIL OFL)</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

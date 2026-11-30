@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Langages – M2 EA — Économie de la blockchain</title>
+<title>Le parcours en dix blocs – Économie de la blockchain</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,21 +30,21 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./assets/logo.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7c967887cb2fde6514971aee28bb2bd0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4bc6d9478c8499f5019d1d64d6fee739.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7c967887cb2fde6514971aee28bb2bd0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-30787e02ebe4bcf4d259ff930190bfc3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8fceecfbfdab3d754058304b8370868d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-30787e02ebe4bcf4d259ff930190bfc3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c65b76153215aa50631eb504c2963bfc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c339d6c7be0b7b4be36c2762050c2375.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-c65b76153215aa50631eb504c2963bfc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -57,7 +57,6 @@ ul.task-list li input[type="checkbox"] {
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "Pas de résultats",
     "search-matching-documents-text": "documents trouvés",
@@ -72,12 +71,13 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Recherche"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -220,7 +220,8 @@ ul.task-list li input[type="checkbox"] {
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -233,6 +234,14 @@ ul.task-list li input[type="checkbox"] {
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -242,14 +251,16 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/logo.svg" alt="Trois blocs reliés" class="navbar-logo light-content">
+    <img src="./assets/logo.svg" alt="Trois blocs reliés" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">M2 EA — Économie de la blockchain</span>
+    <span class="navbar-title">M2 EA · Économie de la blockchain</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Recherche"></div>
@@ -258,38 +269,94 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Accueil</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-parcours" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Parcours</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-parcours">    
+        <li>
+    <a class="dropdown-item" href="./parcours.html">
+ <span class="dropdown-text">Le parcours en dix blocs</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./programme.html"> 
-<span class="menu-text">Programme</span></a>
+        <li>
+    <a class="dropdown-item" href="./programme.html">
+ <span class="dropdown-text">Le programme du semestre</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./environnement.html"> 
-<span class="menu-text">Environnement</span></a>
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Les semaines</li>
+        <li>
+    <a class="dropdown-item" href="./semaine_01.html">
+ <span class="dropdown-text">01 · Payer sans tiers de confiance</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./langages.html" aria-current="page"> 
-<span class="menu-text">Langages</span></a>
+        <li>
+    <a class="dropdown-item" href="./semaine_02.html">
+ <span class="dropdown-text">02 · La cryptographie sans peur</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./blockchain.html"> 
-<span class="menu-text">Blockchain</span></a>
+        <li>
+    <a class="dropdown-item" href="./semaine_03.html">
+ <span class="dropdown-text">03 · Bitcoin : pièces, blocs, preuve de travail</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_04.html">
+ <span class="dropdown-text">04 · Sécurité et incitations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_05.html">
+ <span class="dropdown-text">05 · Bitcoin est-il une monnaie ?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_06.html">
+ <span class="dropdown-text">06 · Ethereum : contrats, gaz, preuve d’enjeu</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_07.html">
+ <span class="dropdown-text">07 · DeFi, stablecoins, tokenisation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_08.html">
+ <span class="dropdown-text">08 · Marchés et données de la chaîne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_09.html">
+ <span class="dropdown-text">09 · Applications</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_10.html">
+ <span class="dropdown-text">10 · Régulation, Algérie</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="./pdf/03_blockchain/manuel/_book/manuel_v01.pdf"> 
-<span class="menu-text">Manuel</span></a>
+    <a class="nav-link" href="./solidity.html"> 
+<span class="menu-text">Solidity</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./econometrie.html"> 
 <span class="menu-text">Économétrie</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./outils.html"> 
+<span class="menu-text">Outils</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./memoires.html"> 
 <span class="menu-text">Mémoires</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ressources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Ressources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ressources">    
+        <li>
+    <a class="dropdown-item" href="./ressources.html">
+ <span class="dropdown-text">Le manuel et les livres</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lexique.html">
+ <span class="dropdown-text">Le lexique</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -299,192 +366,47 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Le parcours en dix blocs</h1>
+            <p class="subtitle lead">Une chaîne : chaque semaine scelle la précédente</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Sur cette page</h2>
-   
-  <ul>
-  <li><a href="#solidity" id="toc-solidity" class="nav-link active" data-scroll-target="#solidity">Solidity</a></li>
-  <li><a href="#python" id="toc-python" class="nav-link" data-scroll-target="#python">Python</a></li>
-  <li><a href="#r" id="toc-r" class="nav-link" data-scroll-target="#r">R</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Langages</h1>
-</div>
+<main class="content quarto-banner-title-block" id="quarto-document-content">
 
 
 
-<div class="quarto-title-meta">
 
-    
-  
-    
-  </div>
-  
-
-
-</header>
 
 
 <!-- Page écrite par outils/site.py : ne pas la modifier. -->
-<p>Trois langages, à partir de zéro. Solidity, le langage des contrats d’Ethereum, en quatre chapitres de 1 h 30 : chaque contrat est compilé et exécuté, et son journal (gaz, événements, refus) recopié tel quel. Python et R, deux cours miroirs de huit chapitres : la remise à niveau, en autonomie. Chaque chapitre a son Beamer ; chaque cours, son polycopié.</p>
-<section id="solidity" class="level2">
-<h2 class="anchored" data-anchor-id="solidity">Solidity</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Support</th>
-<th style="text-align: left;">Fichiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Polycopié du cours de Solidity</strong><br>Les quatre chapitres, les exercices et leurs corrigés.</td>
-<td style="text-align: left;"><a href="pdf/01_langages/solidity/polycopie/solidity_polycopie.pdf">polycopié</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>TP de Solidity : une cagnotte de quartier</strong><br>Financer un bien public par un contrat d’assurance, puis à bonus ; énoncé et corrigé.</td>
-<td style="text-align: left;"><a href="pdf/01_langages/solidity/tp/solidity_tp.pdf">TP</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Les contrats du cours</strong><br>Les fichiers <code>.sol</code> à ouvrir dans Remix, avec leurs journaux d’exécution.</td>
-<td style="text-align: left;"><a href="pdf/01_langages/solidity/contrats_solidity.zip">contrats (.zip)</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 1 — Un premier contrat</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/solidity/ch1/solidity_ch1_premier_contrat_clair.pdf">clair</a> · <a href="pdf/01_langages/solidity/ch1/solidity_ch1_premier_contrat_sombre.pdf">sombre</a> · <a href="animations/sol_ch1/solidity_ch1_premier_contrat.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 2 — Un jeton ERC-20</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/solidity/ch2/solidity_ch2_jeton_clair.pdf">clair</a> · <a href="pdf/01_langages/solidity/ch2/solidity_ch2_jeton_sombre.pdf">sombre</a> · <a href="animations/sol_ch2/solidity_ch2_jeton.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 3 — Des contrats économiques : séquestre, enchère, vote</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/solidity/ch3/solidity_ch3_contrats_clair.pdf">clair</a> · <a href="pdf/01_langages/solidity/ch3/solidity_ch3_contrats_sombre.pdf">sombre</a> · <a href="animations/sol_ch3/solidity_ch3_contrats.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 4 — Sécurité et coût</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/solidity/ch4/solidity_ch4_securite_clair.pdf">clair</a> · <a href="pdf/01_langages/solidity/ch4/solidity_ch4_securite_sombre.pdf">sombre</a> · <a href="animations/sol_ch4/solidity_ch4_securite.html">animé</a></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="python" class="level2">
-<h2 class="anchored" data-anchor-id="python">Python</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Support</th>
-<th style="text-align: left;">Fichiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Python à partir de zéro : TP de 2 heures</strong><br>Installation, premiers pas, bibliothèques.</td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/tp_et_polycopie/python_tp_2h_clair.pdf">clair</a> · <a href="pdf/01_langages/python/tp_et_polycopie/python_tp_2h_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Polycopié du cours de Python</strong><br>Les huit chapitres, les exercices et leurs corrigés.</td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/tp_et_polycopie/python_polycopie.pdf">polycopié</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 1 — Installer Python et choisir un IDE</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch1/python_ch1_installer_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch1/python_ch1_installer_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 2 — Premiers pas : calculer, nommer, afficher</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch2/python_ch2_premiers_pas_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch2/python_ch2_premiers_pas_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 3 — Listes, dictionnaires, boucles et fonctions</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch3/python_ch3_listes_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch3/python_ch3_listes_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 4 — NumPy : vecteurs et matrices</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch4/python_ch4_numpy_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch4/python_ch4_numpy_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 5 — pandas : tableaux et séries temporelles</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch5/python_ch5_pandas_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch5/python_ch5_pandas_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 6 — matplotlib : tracer et enregistrer</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch6/python_ch6_matplotlib_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch6/python_ch6_matplotlib_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 7 — statsmodels : la régression et l’AR(1)</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch7/python_ch7_statsmodels_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch7/python_ch7_statsmodels_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 8 — Vers le deep learning : scikit-learn et PyTorch</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch8/python_ch8_deep_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch8/python_ch8_deep_sombre.pdf">sombre</a></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="r" class="level2">
-<h2 class="anchored" data-anchor-id="r">R</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Support</th>
-<th style="text-align: left;">Fichiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Polycopié du cours de R</strong><br>Les huit chapitres, les exercices et leurs corrigés.</td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/polycopie/r_polycopie.pdf">polycopié</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 1 — Installer R et choisir un IDE</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch1/r_ch1_installer_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch1/r_ch1_installer_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 2 — Premiers pas : calculer, nommer, afficher</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch2/r_ch2_premiers_pas_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch2/r_ch2_premiers_pas_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 3 — Vecteurs, listes, boucles et fonctions</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch3/r_ch3_vecteurs_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch3/r_ch3_vecteurs_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 4 — Le calcul matriciel : vecteurs et matrices</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch4/r_ch4_matrices_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch4/r_ch4_matrices_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 5 — data.frame : tableaux et séries temporelles</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch5/r_ch5_tableaux_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch5/r_ch5_tableaux_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 6 — Les graphiques : tracer et enregistrer</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch6/r_ch6_graphiques_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch6/r_ch6_graphiques_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 7 — lm et arima : la régression et l’AR(1)</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch7/r_ch7_econometrie_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch7/r_ch7_econometrie_sombre.pdf">sombre</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 8 — Vers l’apprentissage automatique et le deep learning</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch8/r_ch8_apprentissage_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch8/r_ch8_apprentissage_sombre.pdf">sombre</a></td>
-</tr>
-</tbody>
-</table>
+<p>Dix semaines, dix blocs. Chacun suit le même plan&nbsp;: la question du chapitre, quatre maillons (une idée, un calcul), un schéma, ce qu’il faut retenir, puis les supports&nbsp;: le Beamer du cours, celui du TP, le chapitre du manuel.</p>
+<div class="bc-parcours"><div class="bc-etape-parcours"><a class="bc-bloc" href="semaine_01.html"><div class="bc-bloc-tete"><span>SEMAINE</span><b>01</b></div><div class="bc-bloc-droite"><div class="bc-bloc-hash">précédent <span>f6844cd5…ca5656</span><br>empreinte <span>36fa5a42…fcb85d</span></div><div class="bc-bloc-corps"><h3>Payer et coordonner sans tiers de confiance</h3><p>Pourquoi faut-il une banque, un notaire ou une plateforme pour échanger ? Que gagne-t-on, et que perd-on, à s'en passer ?</p></div><div class="bc-bloc-pied"><span class="bc-tag t-cours">cours</span><span class="bc-tag t-tp">TP</span></div></div></a></div><div class="bc-etape-parcours"><a class="bc-bloc" href="semaine_02.html"><div class="bc-bloc-tete"><span>SEMAINE</span><b>02</b></div><div class="bc-bloc-droite"><div class="bc-bloc-hash">précédent <span>36fa5a42…fcb85d</span><br>empreinte <span>2124e543…544ca1</span></div><div class="bc-bloc-corps"><h3>La cryptographie sans peur</h3><p>Comment vérifier qu'un document n'a pas changé, qu'il appartient à un bloc, et qu'il a bien été écrit par son auteur ? Sans faire confiance à…</p></div><div class="bc-bloc-pied"><span class="bc-tag t-cours">cours</span><span class="bc-tag t-tp">TP</span><span class="bc-tag t-outil">Quarto</span><span class="bc-tag t-mem">mémoire</span></div></div></a></div><div class="bc-etape-parcours"><a class="bc-bloc" href="semaine_03.html"><div class="bc-bloc-tete"><span>SEMAINE</span><b>03</b></div><div class="bc-bloc-droite"><div class="bc-bloc-hash">précédent <span>2124e543…544ca1</span><br>empreinte <span>458fddb0…ab16ea</span></div><div class="bc-bloc-corps"><h3>Bitcoin&nbsp;: pièces, blocs, preuve de travail</h3><p>Bitcoin n'a ni banque, ni comptes, ni chef. Alors où est votre solde ? Qui ajoute les blocs ? Et qui décide quelles transactions passent ?</p></div><div class="bc-bloc-pied"><span class="bc-tag t-cours">cours</span><span class="bc-tag t-tp">TP</span><span class="bc-tag t-mem">mémoire</span></div></div></a></div><div class="bc-etape-parcours"><a class="bc-bloc" href="semaine_04.html"><div class="bc-bloc-tete"><span>SEMAINE</span><b>04</b></div><div class="bc-bloc-droite"><div class="bc-bloc-hash">précédent <span>458fddb0…ab16ea</span><br>empreinte <span>f287b60d…892875</span></div><div class="bc-bloc-corps"><h3>Sécurité et incitations</h3><p>Bitcoin n'a ni police ni juge. Qu'est-ce qui empêche un mineur puissant de réécrire l'histoire, et d'annuler un paiement ?</p></div><div class="bc-bloc-pied"><span class="bc-tag t-cours">cours</span><span class="bc-tag t-tp">TP</span><span class="bc-tag t-mem">mémoire</span></div></div></a></div><div class="bc-etape-parcours"><a class="bc-bloc" href="semaine_05.html"><div class="bc-bloc-tete"><span>SEMAINE</span><b>05</b></div><div class="bc-bloc-droite"><div class="bc-bloc-hash">précédent <span>f287b60d…892875</span><br>empreinte <span>1e7dcb4f…8ae8fc</span></div><div class="bc-bloc-corps"><h3>Bitcoin est-il une monnaie ?</h3><p>Un actif sans émetteur, sans revenu, et dont l'offre est fixée d'avance, peut-il servir de monnaie ? Et s'il ne le peut pas, que vaut-il ?</p></div><div class="bc-bloc-pied"><span class="bc-tag t-cours">cours</span><span class="bc-tag t-tp">TP</span><span class="bc-tag t-eco">économétrie</span><span class="bc-tag t-sol">Solidity</span></div></div></a></div><div class="bc-etape-parcours"><a class="bc-bloc" href="semaine_06.html"><div class="bc-bloc-tete"><span>SEMAINE</span><b>06</b></div><div class="bc-bloc-droite"><div class="bc-bloc-hash">précédent <span>1e7dcb4f…8ae8fc</span><br>empreinte <span>49c6f055…800f76</span></div><div class="bc-bloc-corps"><h3>Ethereum&nbsp;: contrats, gaz, preuve d'enjeu</h3><p>Bitcoin programme une monnaie. Ethereum veut programmer des contrats. Que coûte un calcul que des milliers d'ordinateurs refont ? Et peut-on…</p></div><div class="bc-bloc-pied"><span class="bc-tag t-cours">cours</span><span class="bc-tag t-tp">TP</span><span class="bc-tag t-sol">Solidity</span></div></div></a></div><div class="bc-etape-parcours"><a class="bc-bloc" href="semaine_07.html"><div class="bc-bloc-tete"><span>SEMAINE</span><b>07</b></div><div class="bc-bloc-droite"><div class="bc-bloc-hash">précédent <span>49c6f055…800f76</span><br>empreinte <span>9f2a4b62…2e28db</span></div><div class="bc-bloc-corps"><h3>DeFi, stablecoins, tokenisation</h3><p>Peut-on échanger, prêter et emprunter sans banque ni bourse ? Et que vaut une monnaie privée qui promet de valoir un dollar ?</p></div><div class="bc-bloc-pied"><span class="bc-tag t-cours">cours</span><span class="bc-tag t-tp">TP</span><span class="bc-tag t-sol">Solidity</span><span class="bc-tag t-eco">économétrie</span></div></div></a></div><div class="bc-etape-parcours"><a class="bc-bloc" href="semaine_08.html"><div class="bc-bloc-tete"><span>SEMAINE</span><b>08</b></div><div class="bc-bloc-droite"><div class="bc-bloc-hash">précédent <span>9f2a4b62…2e28db</span><br>empreinte <span>1eb98cb7…162bf3</span></div><div class="bc-bloc-corps"><h3>Marchés et données de la chaîne</h3><p>Le prix du bitcoin de demain se prévoit-il ? Son risque se mesure-t-il ? Et que disent les données publiques de la chaîne ?</p></div><div class="bc-bloc-pied"><span class="bc-tag t-cours">cours</span><span class="bc-tag t-tp">TP</span><span class="bc-tag t-sol">Solidity</span><span class="bc-tag t-eco">économétrie</span></div></div></a></div><div class="bc-etape-parcours"><a class="bc-bloc" href="semaine_09.html"><div class="bc-bloc-tete"><span>SEMAINE</span><b>09</b></div><div class="bc-bloc-droite"><div class="bc-bloc-hash">précédent <span>1eb98cb7…162bf3</span><br>empreinte <span>9fd30262…b9fa17</span></div><div class="bc-bloc-corps"><h3>Applications&nbsp;: information, plateformes, adoption</h3><p>Hors de la monnaie, à quoi sert une chaîne de blocs ? Quand vaut-elle mieux qu'une base de données partagée ? Et pourquoi tant de projets ont-ils…</p></div><div class="bc-bloc-pied"><span class="bc-tag t-cours">cours</span><span class="bc-tag t-tp">TP</span></div></div></a></div><div class="bc-etape-parcours"><a class="bc-bloc" href="semaine_10.html"><div class="bc-bloc-tete"><span>SEMAINE</span><b>10</b></div><div class="bc-bloc-droite"><div class="bc-bloc-hash">précédent <span>9fd30262…b9fa17</span><br>empreinte <span>e0d38059…8433af</span></div><div class="bc-bloc-corps"><h3>Régulation, monnaies de banque centrale, Algérie</h3><p>Faut-il interdire les crypto-actifs, ou les encadrer ? Et face aux dollars numériques privés, une banque centrale doit-elle émettre sa propre…</p></div><div class="bc-bloc-pied"><span class="bc-tag t-cours">cours</span><span class="bc-tag t-tp">TP</span><span class="bc-tag t-eco">économétrie</span></div></div></a></div></div>
+<section id="la-carte-du-cours" class="level2">
+<h2 data-anchor-id="la-carte-du-cours">La carte du cours</h2>
+<figure class="bc-schema figure"><div class="bc-schema-defile"><svg class="bc-svg" viewbox="0 0 760 400" role="img" aria-label="La carte du cours : dix semaines, du problème aux règles" xmlns="http://www.w3.org/2000/svg"><title>La carte du cours : dix semaines, du problème aux règles</title><defs><marker id="carte-f" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="sv-fleche"></path></marker></defs><rect x="8" y="14" width="140" height="372" rx="14" class="sv-panneau"></rect><g class="k-magenta"><text x="78" y="40" text-anchor="middle" class="sv-k-texte sv-gras" style="font-size:13.5px">Le problème</text></g><a href="semaine_01.html"><g class="k-magenta"><rect x="14" y="180" width="128" height="58" rx="10" class="sv-k-teinte"></rect><text x="78" y="205" text-anchor="middle" class="sv-gras" style="font-size:13px">Semaine 1</text><text x="78" y="223" text-anchor="middle" class="sv-att" style="font-size:10.5px">Payer sans tiers</text></g></a><rect x="158" y="14" width="140" height="372" rx="14" class="sv-panneau"></rect><g class="k-cyan"><text x="228" y="40" text-anchor="middle" class="sv-k-texte sv-gras" style="font-size:13.5px">La machine</text></g><a href="semaine_02.html"><g class="k-cyan"><rect x="164" y="70" width="128" height="58" rx="10" class="sv-k-teinte"></rect><text x="228" y="95" text-anchor="middle" class="sv-gras" style="font-size:13px">Semaine 2</text><text x="228" y="113" text-anchor="middle" class="sv-att" style="font-size:10.5px">La cryptographie</text></g></a><a href="semaine_03.html"><g class="k-cyan"><rect x="164" y="180" width="128" height="58" rx="10" class="sv-k-teinte"></rect><text x="228" y="205" text-anchor="middle" class="sv-gras" style="font-size:13px">Semaine 3</text><text x="228" y="223" text-anchor="middle" class="sv-att" style="font-size:10.5px">Bitcoin</text></g></a><a href="semaine_06.html"><g class="k-cyan"><rect x="164" y="290" width="128" height="58" rx="10" class="sv-k-teinte"></rect><text x="228" y="315" text-anchor="middle" class="sv-gras" style="font-size:13px">Semaine 6</text><text x="228" y="333" text-anchor="middle" class="sv-att" style="font-size:10.5px">Ethereum</text></g></a><rect x="308" y="14" width="140" height="372" rx="14" class="sv-panneau"></rect><g class="k-or"><text x="378" y="40" text-anchor="middle" class="sv-k-texte sv-gras" style="font-size:13.5px">Les incitations</text></g><a href="semaine_04.html"><g class="k-or"><rect x="314" y="92" width="128" height="58" rx="10" class="sv-k-teinte"></rect><text x="378" y="117" text-anchor="middle" class="sv-gras" style="font-size:13px">Semaine 4</text><text x="378" y="135" text-anchor="middle" class="sv-att" style="font-size:10.5px">Sécurité, incitations</text></g></a><a href="semaine_05.html"><g class="k-or"><rect x="314" y="202" width="128" height="58" rx="10" class="sv-k-teinte"></rect><text x="378" y="227" text-anchor="middle" class="sv-gras" style="font-size:13px">Semaine 5</text><text x="378" y="245" text-anchor="middle" class="sv-att" style="font-size:10.5px">Une monnaie ?</text></g></a><rect x="458" y="14" width="140" height="372" rx="14" class="sv-panneau"></rect><g class="k-orange"><text x="528" y="40" text-anchor="middle" class="sv-k-texte sv-gras" style="font-size:13.5px">Les marchés</text></g><a href="semaine_08.html"><g class="k-orange"><rect x="464" y="150" width="128" height="58" rx="10" class="sv-k-teinte"></rect><text x="528" y="175" text-anchor="middle" class="sv-gras" style="font-size:13px">Semaine 8</text><text x="528" y="193" text-anchor="middle" class="sv-att" style="font-size:10.5px">Marchés, données</text></g></a><a href="semaine_07.html"><g class="k-orange"><rect x="464" y="290" width="128" height="58" rx="10" class="sv-k-teinte"></rect><text x="528" y="315" text-anchor="middle" class="sv-gras" style="font-size:13px">Semaine 7</text><text x="528" y="333" text-anchor="middle" class="sv-att" style="font-size:10.5px">DeFi, stablecoins</text></g></a><rect x="608" y="14" width="140" height="372" rx="14" class="sv-panneau"></rect><g class="k-vert"><text x="678" y="40" text-anchor="middle" class="sv-k-texte sv-gras" style="font-size:13.5px">Usages et règles</text></g><a href="semaine_09.html"><g class="k-vert"><rect x="614" y="92" width="128" height="58" rx="10" class="sv-k-teinte"></rect><text x="678" y="117" text-anchor="middle" class="sv-gras" style="font-size:13px">Semaine 9</text><text x="678" y="135" text-anchor="middle" class="sv-att" style="font-size:10.5px">Applications</text></g></a><a href="semaine_10.html"><g class="k-vert"><rect x="614" y="202" width="128" height="58" rx="10" class="sv-k-teinte"></rect><text x="678" y="227" text-anchor="middle" class="sv-gras" style="font-size:13px">Semaine 10</text><text x="678" y="245" text-anchor="middle" class="sv-att" style="font-size:10.5px">Régulation, Algérie</text></g></a><path d="M142,209 C156,209 148,99 161,99" class="sv-trait" marker-end="url(#carte-f)"></path><line x1="228" y1="128" x2="228" y2="178" class="sv-trait" marker-end="url(#carte-f)"></line><line x1="228" y1="238" x2="228" y2="288" class="sv-trait" marker-end="url(#carte-f)"></line><path d="M292,209 C306,209 298,121 311,121" class="sv-trait" marker-end="url(#carte-f)"></path><line x1="378" y1="150" x2="378" y2="200" class="sv-trait" marker-end="url(#carte-f)"></line><path d="M292,319 C306,319 448,319 461,319" class="sv-trait" marker-end="url(#carte-f)"></path><path d="M442,231 C456,231 448,179 461,179" class="sv-trait" marker-end="url(#carte-f)"></path><line x1="528" y1="290" x2="528" y2="210" class="sv-trait" marker-end="url(#carte-f)"></line><path d="M592,179 C606,179 598,121 611,121" class="sv-trait" marker-end="url(#carte-f)"></path><line x1="678" y1="150" x2="678" y2="200" class="sv-trait" marker-end="url(#carte-f)"></line></svg></div></figure>
+<div class="bc-note"><p>Le <a href="programme.html">programme du semestre</a> donne les mêmes semaines en tableau, avec les deux créneaux, les durées et la place des séances complémentaires.</p></div>
 
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -500,13 +422,6 @@ ul.task-list li input[type="checkbox"] {
       window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -902,18 +817,19 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Hicham Kebieche — Université Abderrahmane Mira de Béjaïa, FSECSG</p>
+</div>   
     <div class="nav-footer-center">
-<p>Hicham Kebieche — Université Abderrahmane Mira de Béjaïa, FSECSG — Année universitaire 2026-2027</p>
+<p>Master 2 Économie des Affaires · Année universitaire 2026-2027</p>
 </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p>Données : Coin Metrics, mempool.space · Polices Fira (SIL OFL)</p>
+</div>
   </div>
 </footer>
 
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

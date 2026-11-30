@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Économie de la blockchain – M2 EA — Économie de la blockchain</title>
+<title>Ressources – Économie de la blockchain</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,21 +30,21 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./assets/logo.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7c967887cb2fde6514971aee28bb2bd0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4bc6d9478c8499f5019d1d64d6fee739.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7c967887cb2fde6514971aee28bb2bd0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-30787e02ebe4bcf4d259ff930190bfc3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8fceecfbfdab3d754058304b8370868d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-30787e02ebe4bcf4d259ff930190bfc3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c65b76153215aa50631eb504c2963bfc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c339d6c7be0b7b4be36c2762050c2375.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-c65b76153215aa50631eb504c2963bfc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -57,7 +57,6 @@ ul.task-list li input[type="checkbox"] {
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "Pas de résultats",
     "search-matching-documents-text": "documents trouvés",
@@ -72,6 +71,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Recherche"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -220,7 +220,8 @@ ul.task-list li input[type="checkbox"] {
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -233,6 +234,14 @@ ul.task-list li input[type="checkbox"] {
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -242,14 +251,16 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/logo.svg" alt="Trois blocs reliés" class="navbar-logo light-content">
+    <img src="./assets/logo.svg" alt="Trois blocs reliés" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">M2 EA — Économie de la blockchain</span>
+    <span class="navbar-title">M2 EA · Économie de la blockchain</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Recherche"></div>
@@ -258,38 +269,94 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Accueil</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-parcours" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Parcours</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-parcours">    
+        <li>
+    <a class="dropdown-item" href="./parcours.html">
+ <span class="dropdown-text">Le parcours en dix blocs</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./programme.html"> 
-<span class="menu-text">Programme</span></a>
+        <li>
+    <a class="dropdown-item" href="./programme.html">
+ <span class="dropdown-text">Le programme du semestre</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./environnement.html"> 
-<span class="menu-text">Environnement</span></a>
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Les semaines</li>
+        <li>
+    <a class="dropdown-item" href="./semaine_01.html">
+ <span class="dropdown-text">01 · Payer sans tiers de confiance</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./langages.html"> 
-<span class="menu-text">Langages</span></a>
+        <li>
+    <a class="dropdown-item" href="./semaine_02.html">
+ <span class="dropdown-text">02 · La cryptographie sans peur</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./blockchain.html" aria-current="page"> 
-<span class="menu-text">Blockchain</span></a>
+        <li>
+    <a class="dropdown-item" href="./semaine_03.html">
+ <span class="dropdown-text">03 · Bitcoin : pièces, blocs, preuve de travail</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_04.html">
+ <span class="dropdown-text">04 · Sécurité et incitations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_05.html">
+ <span class="dropdown-text">05 · Bitcoin est-il une monnaie ?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_06.html">
+ <span class="dropdown-text">06 · Ethereum : contrats, gaz, preuve d’enjeu</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_07.html">
+ <span class="dropdown-text">07 · DeFi, stablecoins, tokenisation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_08.html">
+ <span class="dropdown-text">08 · Marchés et données de la chaîne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_09.html">
+ <span class="dropdown-text">09 · Applications</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_10.html">
+ <span class="dropdown-text">10 · Régulation, Algérie</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="./pdf/03_blockchain/manuel/_book/manuel_v01.pdf"> 
-<span class="menu-text">Manuel</span></a>
+    <a class="nav-link" href="./solidity.html"> 
+<span class="menu-text">Solidity</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./econometrie.html"> 
 <span class="menu-text">Économétrie</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./outils.html"> 
+<span class="menu-text">Outils</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./memoires.html"> 
 <span class="menu-text">Mémoires</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ressources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Ressources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ressources">    
+        <li>
+    <a class="dropdown-item" href="./ressources.html">
+ <span class="dropdown-text">Le manuel et les livres</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lexique.html">
+ <span class="dropdown-text">Le lexique</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -299,198 +366,68 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Ressources</h1>
+            <p class="subtitle lead">Le manuel, les documents compagnons, les données, le lexique</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Sur cette page</h2>
    
-  <ul>
-  <li><a href="#le-manuel" id="toc-le-manuel" class="nav-link active" data-scroll-target="#le-manuel">Le manuel</a></li>
-  <li><a href="#les-beamer-du-cours" id="toc-les-beamer-du-cours" class="nav-link" data-scroll-target="#les-beamer-du-cours">Les Beamer du cours</a></li>
-  <li><a href="#les-séances-de-tp" id="toc-les-séances-de-tp" class="nav-link" data-scroll-target="#les-séances-de-tp">Les séances de TP</a></li>
+  <ul class="collapse">
+  <li><a href="#le-manuel-chapitre-par-chapitre" id="toc-le-manuel-chapitre-par-chapitre" class="nav-link active" data-scroll-target="#le-manuel-chapitre-par-chapitre">Le manuel, chapitre par chapitre</a></li>
   <li><a href="#les-documents-compagnons" id="toc-les-documents-compagnons" class="nav-link" data-scroll-target="#les-documents-compagnons">Les documents compagnons</a></li>
+  <li><a href="#les-données-du-cours" id="toc-les-données-du-cours" class="nav-link" data-scroll-target="#les-données-du-cours">Les données du cours</a></li>
+  <li><a href="#les-mots-du-cours" id="toc-les-mots-du-cours" class="nav-link" data-scroll-target="#les-mots-du-cours">Les mots du cours</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Économie de la blockchain</h1>
-</div>
+<main class="content quarto-banner-title-block" id="quarto-document-content">
 
 
 
-<div class="quarto-title-meta">
 
-    
-  
-    
-  </div>
-  
-
-
-</header>
 
 
 <!-- Page écrite par outils/site.py : ne pas la modifier. -->
-<p>Le manuel <em>Économie de la blockchain</em> : dix chapitres, un par semaine, chacun avec son Beamer de cours et sa séance de TP sur machine. Chaque calcul est fait à la main, puis en R et en Python, puis sur des données réelles ; douze exercices corrigés et des sujets de mémoire sur l’Algérie par chapitre. Deux documents compagnons accompagnent le cours.</p>
-<section id="le-manuel" class="level2">
-<h2 class="anchored" data-anchor-id="le-manuel">Le manuel</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Support</th>
-<th style="text-align: left;">Fichiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Manuel « Économie de la blockchain »</strong><br>Dix chapitres et six annexes ; en PDF.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf">PDF</a></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="les-beamer-du-cours" class="level2">
-<h2 class="anchored" data-anchor-id="les-beamer-du-cours">Les Beamer du cours</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Support</th>
-<th style="text-align: left;">Fichiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Introduction</strong><br>Semaine 1.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_introduction/beamer_introduction_clair.pdf">clair</a> · <a href="pdf/03_blockchain/beamer/beamer_introduction/beamer_introduction_sombre.pdf">sombre</a> · <a href="animations/bc_intro/beamer_introduction.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 1 — Payer et coordonner sans tiers de confiance</strong><br>Semaine 1.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_1/beamer_chapitre_1_clair.pdf">clair</a> · <a href="pdf/03_blockchain/beamer/beamer_chapitre_1/beamer_chapitre_1_sombre.pdf">sombre</a> · <a href="animations/bc_ch1/beamer_chapitre_1.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 2 — La cryptographie sans peur</strong><br>Semaine 2.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_2/beamer_chapitre_2_clair.pdf">clair</a> · <a href="pdf/03_blockchain/beamer/beamer_chapitre_2/beamer_chapitre_2_sombre.pdf">sombre</a> · <a href="animations/bc_ch2/beamer_chapitre_2.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 3 — Bitcoin : pièces, blocs, preuve de travail</strong><br>Semaine 3.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_3/beamer_chapitre_3_clair.pdf">clair</a> · <a href="pdf/03_blockchain/beamer/beamer_chapitre_3/beamer_chapitre_3_sombre.pdf">sombre</a> · <a href="animations/bc_ch3/beamer_chapitre_3.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 4 — Sécurité et incitations</strong><br>Semaine 4.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_4/beamer_chapitre_4_clair.pdf">clair</a> · <a href="pdf/03_blockchain/beamer/beamer_chapitre_4/beamer_chapitre_4_sombre.pdf">sombre</a> · <a href="animations/bc_ch4/beamer_chapitre_4.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 5 — Bitcoin est-il une monnaie ?</strong><br>Semaine 5.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_5/beamer_chapitre_5_clair.pdf">clair</a> · <a href="pdf/03_blockchain/beamer/beamer_chapitre_5/beamer_chapitre_5_sombre.pdf">sombre</a> · <a href="animations/bc_ch5/beamer_chapitre_5.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 6 — Ethereum : contrats, gaz, preuve d’enjeu</strong><br>Semaine 6.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_6/beamer_chapitre_6_clair.pdf">clair</a> · <a href="pdf/03_blockchain/beamer/beamer_chapitre_6/beamer_chapitre_6_sombre.pdf">sombre</a> · <a href="animations/bc_ch6/beamer_chapitre_6.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 7 — DeFi, stablecoins, tokenisation</strong><br>Semaine 7.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_7/beamer_chapitre_7_clair.pdf">clair</a> · <a href="pdf/03_blockchain/beamer/beamer_chapitre_7/beamer_chapitre_7_sombre.pdf">sombre</a> · <a href="animations/bc_ch7/beamer_chapitre_7.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 8 — Marchés et données de la chaîne</strong><br>Semaine 8.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_8/beamer_chapitre_8_clair.pdf">clair</a> · <a href="pdf/03_blockchain/beamer/beamer_chapitre_8/beamer_chapitre_8_sombre.pdf">sombre</a> · <a href="animations/bc_ch8/beamer_chapitre_8.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 9 — Applications : information, plateformes, adoption</strong><br>Semaine 9.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_9/beamer_chapitre_9_clair.pdf">clair</a> · <a href="pdf/03_blockchain/beamer/beamer_chapitre_9/beamer_chapitre_9_sombre.pdf">sombre</a> · <a href="animations/bc_ch9/beamer_chapitre_9.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 10 — Régulation, monnaies de banque centrale, Algérie</strong><br>Semaine 10.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/beamer/beamer_chapitre_10/beamer_chapitre_10_clair.pdf">clair</a> · <a href="pdf/03_blockchain/beamer/beamer_chapitre_10/beamer_chapitre_10_sombre.pdf">sombre</a> · <a href="animations/bc_ch10/beamer_chapitre_10.html">animé</a></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="les-séances-de-tp" class="level2">
-<h2 class="anchored" data-anchor-id="les-séances-de-tp">Les séances de TP</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Support</th>
-<th style="text-align: left;">Fichiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>TP 1 — Registre, double dépense, décentralisation</strong><br>Semaine 1, 90 minutes sur machine.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_1/tp_semaine_1_clair.pdf">clair</a> · <a href="pdf/03_blockchain/tp/tp_semaine_1/tp_semaine_1_sombre.pdf">sombre</a> · <a href="animations/bc_tp1/tp_semaine_1.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>TP 2 — Empreintes, chaîne, arbre de Merkle</strong><br>Semaine 2, 90 minutes sur machine.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_2/tp_semaine_2_clair.pdf">clair</a> · <a href="pdf/03_blockchain/tp/tp_semaine_2/tp_semaine_2_sombre.pdf">sombre</a> · <a href="animations/bc_tp2/tp_semaine_2.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>TP 3 — Mini-minage, mini-chaîne, bifurcations</strong><br>Semaine 3, 90 minutes sur machine.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_3/tp_semaine_3_clair.pdf">clair</a> · <a href="pdf/03_blockchain/tp/tp_semaine_3/tp_semaine_3_sombre.pdf">sombre</a> · <a href="animations/bc_tp3/tp_semaine_3.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>TP 4 — Le calcul de Nakamoto, le minage égoïste, le budget de sécurité</strong><br>Semaine 4, 90 minutes sur machine.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_4/tp_semaine_4_clair.pdf">clair</a> · <a href="pdf/03_blockchain/tp/tp_semaine_4/tp_semaine_4_sombre.pdf">sombre</a> · <a href="animations/bc_tp4/tp_semaine_4.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>TP 5 — Python pour l’économétrie des crypto-actifs</strong><br>Semaine 5, 90 minutes sur machine.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_5/tp_semaine_5_clair.pdf">clair</a> · <a href="pdf/03_blockchain/tp/tp_semaine_5/tp_semaine_5_sombre.pdf">sombre</a> · <a href="animations/bc_tp5/tp_semaine_5.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>TP 6 — Un jeton dans Remix, le prix du gaz</strong><br>Semaine 6, 90 minutes sur machine.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_6/tp_semaine_6_clair.pdf">clair</a> · <a href="pdf/03_blockchain/tp/tp_semaine_6/tp_semaine_6_sombre.pdf">sombre</a> · <a href="animations/bc_tp6/tp_semaine_6.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>TP 7 — Teneur de marché, perte impermanente, mars 2023</strong><br>Semaine 7, 90 minutes sur machine.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_7/tp_semaine_7_clair.pdf">clair</a> · <a href="pdf/03_blockchain/tp/tp_semaine_7/tp_semaine_7_sombre.pdf">sombre</a> · <a href="animations/bc_tp7/tp_semaine_7.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>TP 8 — GARCH, VaR et VAR sur Coin Metrics</strong><br>Semaine 8, 90 minutes sur machine.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_8/tp_semaine_8_clair.pdf">clair</a> · <a href="pdf/03_blockchain/tp/tp_semaine_8/tp_semaine_8_sombre.pdf">sombre</a> · <a href="animations/bc_tp8/tp_semaine_8.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>TP 9 — Diffusion, vérification, registre de diplômes</strong><br>Semaine 9, 90 minutes sur machine.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_9/tp_semaine_9_clair.pdf">clair</a> · <a href="pdf/03_blockchain/tp/tp_semaine_9/tp_semaine_9_sombre.pdf">sombre</a> · <a href="animations/bc_tp9/tp_semaine_9.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>TP 10 — Étude d’événements, placebo, projets</strong><br>Semaine 10, 90 minutes sur machine.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/tp/tp_semaine_10/tp_semaine_10_clair.pdf">clair</a> · <a href="pdf/03_blockchain/tp/tp_semaine_10/tp_semaine_10_sombre.pdf">sombre</a> · <a href="animations/bc_tp10/tp_semaine_10.html">animé</a></td>
-</tr>
-</tbody>
-</table>
+<p>Le manuel est la référence de chaque séance de cours. Les liens ci-dessous ouvrent le PDF à la première page du chapitre.</p>
+<section id="le-manuel-chapitre-par-chapitre" class="level2">
+<h2 data-anchor-id="le-manuel-chapitre-par-chapitre">Le manuel, chapitre par chapitre</h2>
+<div class="bc-support c-or"><div class="bc-support-texte"><div class="bc-support-titre">Manuel « Économie de la blockchain »</div><div class="bc-support-desc">Dix chapitres, six annexes ; 284 pages.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf" title="manuel complet"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>manuel complet</a></div></div><div class="bc-support c-cours"><div class="bc-support-texte"><div class="bc-support-titre">Chapitre 1 — Payer et coordonner sans tiers de confiance</div><div class="bc-support-desc">Semaine 1, page 8.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf#page=8" title="chapitre 1"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>chapitre 1</a><a class="bc-lien" href="semaine_01.html" title="la semaine"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>la semaine</a></div></div><div class="bc-support c-cours"><div class="bc-support-texte"><div class="bc-support-titre">Chapitre 2 — La cryptographie sans peur</div><div class="bc-support-desc">Semaine 2, page 36.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf#page=36" title="chapitre 2"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>chapitre 2</a><a class="bc-lien" href="semaine_02.html" title="la semaine"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>la semaine</a></div></div><div class="bc-support c-cours"><div class="bc-support-texte"><div class="bc-support-titre">Chapitre 3 — Bitcoin&nbsp;: pièces, blocs, preuve de travail</div><div class="bc-support-desc">Semaine 3, page 60.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf#page=60" title="chapitre 3"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>chapitre 3</a><a class="bc-lien" href="semaine_03.html" title="la semaine"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>la semaine</a></div></div><div class="bc-support c-cours"><div class="bc-support-texte"><div class="bc-support-titre">Chapitre 4 — Sécurité et incitations</div><div class="bc-support-desc">Semaine 4, page 86.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf#page=86" title="chapitre 4"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>chapitre 4</a><a class="bc-lien" href="semaine_04.html" title="la semaine"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>la semaine</a></div></div><div class="bc-support c-cours"><div class="bc-support-texte"><div class="bc-support-titre">Chapitre 5 — Bitcoin est-il une monnaie ?</div><div class="bc-support-desc">Semaine 5, page 112.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf#page=112" title="chapitre 5"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>chapitre 5</a><a class="bc-lien" href="semaine_05.html" title="la semaine"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>la semaine</a></div></div><div class="bc-support c-cours"><div class="bc-support-texte"><div class="bc-support-titre">Chapitre 6 — Ethereum&nbsp;: contrats, gaz, preuve d'enjeu</div><div class="bc-support-desc">Semaine 6, page 136.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf#page=136" title="chapitre 6"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>chapitre 6</a><a class="bc-lien" href="semaine_06.html" title="la semaine"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>la semaine</a></div></div><div class="bc-support c-cours"><div class="bc-support-texte"><div class="bc-support-titre">Chapitre 7 — DeFi, stablecoins, tokenisation</div><div class="bc-support-desc">Semaine 7, page 160.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf#page=160" title="chapitre 7"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>chapitre 7</a><a class="bc-lien" href="semaine_07.html" title="la semaine"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>la semaine</a></div></div><div class="bc-support c-cours"><div class="bc-support-texte"><div class="bc-support-titre">Chapitre 8 — Marchés et données de la chaîne</div><div class="bc-support-desc">Semaine 8, page 186.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf#page=186" title="chapitre 8"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>chapitre 8</a><a class="bc-lien" href="semaine_08.html" title="la semaine"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>la semaine</a></div></div><div class="bc-support c-cours"><div class="bc-support-texte"><div class="bc-support-titre">Chapitre 9 — Applications&nbsp;: information, plateformes, adoption</div><div class="bc-support-desc">Semaine 9, page 210.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf#page=210" title="chapitre 9"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>chapitre 9</a><a class="bc-lien" href="semaine_09.html" title="la semaine"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>la semaine</a></div></div><div class="bc-support c-cours"><div class="bc-support-texte"><div class="bc-support-titre">Chapitre 10 — Régulation, monnaies de banque centrale, Algérie</div><div class="bc-support-desc">Semaine 10, page 234.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/manuel/_book/manuel_v01.pdf#page=234" title="chapitre 10"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>chapitre 10</a><a class="bc-lien" href="semaine_10.html" title="la semaine"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>la semaine</a></div></div>
 </section>
 <section id="les-documents-compagnons" class="level2">
-<h2 class="anchored" data-anchor-id="les-documents-compagnons">Les documents compagnons</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Support</th>
-<th style="text-align: left;">Fichiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Du White Paper de Nakamoto à l’économie de la blockchain</strong><br>Le texte de 2008, section par section ; quatorze TP en Python ; semaines 2 à 4.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/compagnons/white_paper/white_paper.pdf">livre</a> · <a href="pdf/03_blockchain/compagnons/white_paper/white_paper_beamer_clair.pdf">clair</a> · <a href="pdf/03_blockchain/compagnons/white_paper/white_paper_beamer_sombre.pdf">sombre</a> · <a href="animations/wp_beamer/white_paper_beamer.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Apprendre la blockchain</strong><br>Le livret de remise à niveau, de Bitcoin à Ethereum ; avant la semaine 1.</td>
-<td style="text-align: left;"><a href="pdf/03_blockchain/compagnons/apprendre_blockchain/apprendre_blockchain.pdf">livret</a></td>
-</tr>
-</tbody>
-</table>
+<h2 data-anchor-id="les-documents-compagnons">Les documents compagnons</h2>
+<div class="bc-support c-sarcelle"><div class="bc-support-texte"><div class="bc-support-titre">Du White Paper de Nakamoto à l'économie de la blockchain</div><div class="bc-support-desc">Le texte de 2008, section par section ; quatorze TP en Python ; semaines 2 à 4.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/compagnons/white_paper/white_paper.pdf" title="livre"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19V5M8 7h7"></path></svg>livre</a><a class="bc-lien" href="pdf/03_blockchain/compagnons/white_paper/white_paper_beamer_clair.pdf" title="Beamer, thème clair (salle éclairée)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>clair</a><a class="bc-lien" href="pdf/03_blockchain/compagnons/white_paper/white_paper_beamer_sombre.pdf" title="Beamer, thème sombre (écran, salle sombre)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>sombre</a><a class="bc-lien l-anime" href="animations/wp_beamer/white_paper_beamer.html" title="Présentation animée, dans le navigateur"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5z" fill="currentColor"></path></svg>animé</a></div></div><div class="bc-support c-sarcelle"><div class="bc-support-texte"><div class="bc-support-titre">Apprendre la blockchain</div><div class="bc-support-desc">Le livret de remise à niveau, de Bitcoin à Ethereum ; avant la semaine 1, et chaque fois qu'une brique technique manque.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/03_blockchain/compagnons/apprendre_blockchain/apprendre_blockchain.pdf" title="livret"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19V5M8 7h7"></path></svg>livret</a></div></div>
+</section>
+<section id="les-données-du-cours" class="level2">
+<h2 data-anchor-id="les-données-du-cours">Les données du cours</h2>
+<p>Les séries quotidiennes de <strong>Coin Metrics</strong> (bitcoin, ether, stablecoins), figées au 23 mai 2026, et des instantanés de <strong>mempool.space</strong> (groupes de mineurs, frais, difficulté) du 27 septembre 2026. Les mêmes fichiers servent le manuel, les Beamer et les TP&nbsp;: un chiffre est le même partout. Les données sont publiques ; le cours ne manipule aucun actif.</p>
+</section>
+<section id="les-mots-du-cours" class="level2">
+<h2 data-anchor-id="les-mots-du-cours">Les mots du cours</h2>
+<div class="bc-grille"><a class="bc-carte c-or" href="lexique.html"><div class="bc-icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"></path><path d="M8 9h8M8 13h6"></path></svg></div><h3>Le lexique</h3><p>Les termes du cours, en français et en anglais, avec une définition courte. Un champ de recherche filtre la liste.</p><div class="bc-compte">31 TERMES</div></a></div>
 
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -506,13 +443,6 @@ ul.task-list li input[type="checkbox"] {
       window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -908,18 +838,19 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Hicham Kebieche — Université Abderrahmane Mira de Béjaïa, FSECSG</p>
+</div>   
     <div class="nav-footer-center">
-<p>Hicham Kebieche — Université Abderrahmane Mira de Béjaïa, FSECSG — Année universitaire 2026-2027</p>
+<p>Master 2 Économie des Affaires · Année universitaire 2026-2027</p>
 </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p>Données : Coin Metrics, mempool.space · Polices Fira (SIL OFL)</p>
+</div>
   </div>
 </footer>
 
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

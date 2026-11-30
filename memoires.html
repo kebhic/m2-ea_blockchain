@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Mémoires – M2 EA — Économie de la blockchain</title>
+<title>Mémoires – Économie de la blockchain</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,21 +30,21 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./assets/logo.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7c967887cb2fde6514971aee28bb2bd0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4bc6d9478c8499f5019d1d64d6fee739.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7c967887cb2fde6514971aee28bb2bd0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-30787e02ebe4bcf4d259ff930190bfc3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8fceecfbfdab3d754058304b8370868d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-30787e02ebe4bcf4d259ff930190bfc3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c65b76153215aa50631eb504c2963bfc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c339d6c7be0b7b4be36c2762050c2375.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-c65b76153215aa50631eb504c2963bfc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -57,7 +57,6 @@ ul.task-list li input[type="checkbox"] {
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "Pas de résultats",
     "search-matching-documents-text": "documents trouvés",
@@ -72,6 +71,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Recherche"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -220,7 +220,8 @@ ul.task-list li input[type="checkbox"] {
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -233,6 +234,14 @@ ul.task-list li input[type="checkbox"] {
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -242,14 +251,16 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/logo.svg" alt="Trois blocs reliés" class="navbar-logo light-content">
+    <img src="./assets/logo.svg" alt="Trois blocs reliés" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">M2 EA — Économie de la blockchain</span>
+    <span class="navbar-title">M2 EA · Économie de la blockchain</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Recherche"></div>
@@ -258,38 +269,94 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Accueil</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-parcours" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Parcours</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-parcours">    
+        <li>
+    <a class="dropdown-item" href="./parcours.html">
+ <span class="dropdown-text">Le parcours en dix blocs</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./programme.html"> 
-<span class="menu-text">Programme</span></a>
+        <li>
+    <a class="dropdown-item" href="./programme.html">
+ <span class="dropdown-text">Le programme du semestre</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./environnement.html"> 
-<span class="menu-text">Environnement</span></a>
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Les semaines</li>
+        <li>
+    <a class="dropdown-item" href="./semaine_01.html">
+ <span class="dropdown-text">01 · Payer sans tiers de confiance</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./langages.html"> 
-<span class="menu-text">Langages</span></a>
+        <li>
+    <a class="dropdown-item" href="./semaine_02.html">
+ <span class="dropdown-text">02 · La cryptographie sans peur</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./blockchain.html"> 
-<span class="menu-text">Blockchain</span></a>
+        <li>
+    <a class="dropdown-item" href="./semaine_03.html">
+ <span class="dropdown-text">03 · Bitcoin : pièces, blocs, preuve de travail</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_04.html">
+ <span class="dropdown-text">04 · Sécurité et incitations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_05.html">
+ <span class="dropdown-text">05 · Bitcoin est-il une monnaie ?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_06.html">
+ <span class="dropdown-text">06 · Ethereum : contrats, gaz, preuve d’enjeu</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_07.html">
+ <span class="dropdown-text">07 · DeFi, stablecoins, tokenisation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_08.html">
+ <span class="dropdown-text">08 · Marchés et données de la chaîne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_09.html">
+ <span class="dropdown-text">09 · Applications</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./semaine_10.html">
+ <span class="dropdown-text">10 · Régulation, Algérie</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="./pdf/03_blockchain/manuel/_book/manuel_v01.pdf"> 
-<span class="menu-text">Manuel</span></a>
+    <a class="nav-link" href="./solidity.html"> 
+<span class="menu-text">Solidity</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./econometrie.html"> 
 <span class="menu-text">Économétrie</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./outils.html"> 
+<span class="menu-text">Outils</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link active" href="./memoires.html" aria-current="page"> 
 <span class="menu-text">Mémoires</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ressources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Ressources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ressources">    
+        <li>
+    <a class="dropdown-item" href="./ressources.html">
+ <span class="dropdown-text">Le manuel et les livres</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lexique.html">
+ <span class="dropdown-text">Le lexique</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -299,86 +366,64 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Mémoires</h1>
+            <p class="subtitle lead">Choisir un thème ; le mémoire « projet d’entreprise »</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Sur cette page</h2>
    
-  <ul>
-  <li><a href="#les-thèmes" id="toc-les-thèmes" class="nav-link active" data-scroll-target="#les-thèmes">Les thèmes</a></li>
+  <ul class="collapse">
+  <li><a href="#les-quatre-projets-dentreprise-du-m2-ea" id="toc-les-quatre-projets-dentreprise-du-m2-ea" class="nav-link active" data-scroll-target="#les-quatre-projets-dentreprise-du-m2-ea">Les quatre projets d’entreprise du M2 EA</a></li>
+  <li><a href="#les-thèmes" id="toc-les-thèmes" class="nav-link" data-scroll-target="#les-thèmes">Les thèmes</a></li>
   <li><a href="#le-mémoire-projet-dentreprise" id="toc-le-mémoire-projet-dentreprise" class="nav-link" data-scroll-target="#le-mémoire-projet-dentreprise">Le mémoire « projet d’entreprise »</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Mémoires</h1>
-</div>
+<main class="content quarto-banner-title-block" id="quarto-document-content">
 
 
 
-<div class="quarto-title-meta">
 
-    
-  
-    
-  </div>
-  
-
-
-</header>
 
 
 <!-- Page écrite par outils/site.py : ne pas la modifier. -->
-<p>Les thèmes de mémoire des trois Master 2 (EQS, EA, FCI), et le parcours du mémoire « projet d’entreprise » (Startup ou PME), avec les quatre projets du M2 EA (des registres sans jeton, dans le cadre de la loi n° 25-10) et le gabarit Quarto.</p>
+<p>Les thèmes de mémoire des trois Master 2 (EQS, EA, FCI), et le parcours du mémoire « projet d’entreprise » (Startup ou PME). Chaque chapitre du manuel propose aussi des sujets de mémoire sur l’Algérie (annexe F).</p>
+<section id="les-quatre-projets-dentreprise-du-m2-ea" class="level2">
+<h2 data-anchor-id="les-quatre-projets-dentreprise-du-m2-ea">Les quatre projets d’entreprise du M2 EA</h2>
+<div class="bc-grille bc-grille-2"><a class="bc-carte c-mem" href="#le-mémoire-projet-dentreprise"><div class="bc-icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></div><h3>TraceOliva</h3><p>L'origine d'un lot d'huile d'olive ou de dattes. Un exportateur doit prouver l'origine et la qualité d'un lot.</p><div class="bc-compte">STARTUP · HUILERIES, CONDITIONNEURS, EXPORTATEURS</div></a><a class="bc-carte c-mem" href="#le-mémoire-projet-dentreprise"><div class="bc-icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></div><h3>CarnetAuto</h3><p>Le carnet d'entretien qu'on ne peut pas falsifier. Sur le marché de l'occasion, l'acheteur ne peut vérifier ni le kilométrage ni l'entretien.</p><div class="bc-compte">STARTUP OU PME · GARAGES, ACHETEURS ET VENDEURS DE VÉHICULES D'OCCASION</div></a><a class="bc-carte c-mem" href="#le-mémoire-projet-dentreprise"><div class="bc-icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></div><h3>PreuveDoc</h3><p>Prouver qu'un document existait à une date. Prouver qu'un contrat, un plan ou une création existait à une date donnée coûte cher et prend du temps (dépôt chez un notaire ou à l'ONDA).</p><div class="bc-compte">STARTUP · PME, BUREAUX D'ÉTUDES, CRÉATEURS, ARCHITECTES</div></a><a class="bc-carte c-mem" href="#le-mémoire-projet-dentreprise"><div class="bc-icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></div><h3>VériDiplôme</h3><p>Vérifier un diplôme en quelques secondes. Un employeur qui veut vérifier un diplôme écrit à l'établissement et attend des semaines.</p><div class="bc-compte">STARTUP · ÉTABLISSEMENTS DE FORMATION, EMPLOYEURS, AMBASSADES ET ORGANISMES D'ÉQUIVALENCE</div></a></div>
+<p>Les quatre projets d’entreprise du M2 EA sont des <strong>registres sans jeton</strong>&nbsp;: la loi n° 25-10 du 24 juillet 2025 interdit les actifs virtuels, pas les registres.</p>
+</section>
 <section id="les-thèmes" class="level2">
-<h2 class="anchored" data-anchor-id="les-thèmes">Les thèmes</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Support</th>
-<th style="text-align: left;">Fichiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Thèmes de mémoire</strong><br>Les thèmes adossés aux modules, les projets d’entreprise, la première liste.</td>
-<td style="text-align: left;"><a href="pdf/04_memoires/themes/themes_memoires.pdf">polycopié</a> · <a href="pdf/04_memoires/themes/themes_memoires_beamer_clair.pdf">clair</a> · <a href="pdf/04_memoires/themes/themes_memoires_beamer_sombre.pdf">sombre</a> · <a href="animations/mem_themes/themes_memoires_beamer.html">animé</a></td>
-</tr>
-</tbody>
-</table>
+<h2 data-anchor-id="les-thèmes">Les thèmes</h2>
+<div class="bc-support c-mem"><div class="bc-support-texte"><div class="bc-support-titre">Thèmes de mémoire</div><div class="bc-support-desc">Les thèmes adossés aux modules, les projets d'entreprise, la première liste. Semaine 2 ou 3.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/04_memoires/themes/themes_memoires.pdf" title="polycopié"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19V5M8 7h7"></path></svg>polycopié</a><a class="bc-lien" href="pdf/04_memoires/themes/themes_memoires_beamer_clair.pdf" title="Beamer, thème clair (salle éclairée)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>clair</a><a class="bc-lien" href="pdf/04_memoires/themes/themes_memoires_beamer_sombre.pdf" title="Beamer, thème sombre (écran, salle sombre)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>sombre</a><a class="bc-lien l-anime" href="animations/mem_themes/themes_memoires_beamer.html" title="Présentation animée, dans le navigateur"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5z" fill="currentColor"></path></svg>animé</a></div></div>
 </section>
 <section id="le-mémoire-projet-dentreprise" class="level2">
-<h2 class="anchored" data-anchor-id="le-mémoire-projet-dentreprise">Le mémoire « projet d’entreprise »</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Support</th>
-<th style="text-align: left;">Fichiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Guide du mémoire et catalogue des projets EA</strong><br>Cadre, parcours, ce que la loi permet à un registre, annexe en six axes, BMC, prototype, notation, calendrier.</td>
-<td style="text-align: left;"><a href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise.pdf">guide</a> · <a href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise_beamer_clair.pdf">clair</a> · <a href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise_beamer_sombre.pdf">sombre</a> · <a href="animations/mem_projet/guide_projet_entreprise_beamer.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Gabarit Quarto du mémoire</strong><br>Dossier autonome à copier : page de garde, partie théorique, annexe, plan financier calculé en R.</td>
-<td style="text-align: left;"><a href="pdf/04_memoires/gabarit_memoire_projet_entreprise.zip">gabarit (.zip)</a> · <a href="pdf/04_memoires/projet_entreprise/gabarit/memoire_projet_entreprise.pdf">exemple compilé</a></td>
-</tr>
-</tbody>
-</table>
+<h2 data-anchor-id="le-mémoire-projet-dentreprise">Le mémoire « projet d’entreprise »</h2>
+<div class="bc-support c-mem"><div class="bc-support-texte"><div class="bc-support-titre">Guide du mémoire et catalogue des projets EA</div><div class="bc-support-desc">Cadre, parcours, ce que la loi permet à un registre, annexe en six axes, BMC, prototype, notation, calendrier. Semaine 3 ou 4.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise.pdf" title="guide"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>guide</a><a class="bc-lien" href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise_beamer_clair.pdf" title="Beamer, thème clair (salle éclairée)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>clair</a><a class="bc-lien" href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise_beamer_sombre.pdf" title="Beamer, thème sombre (écran, salle sombre)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>sombre</a><a class="bc-lien l-anime" href="animations/mem_projet/guide_projet_entreprise_beamer.html" title="Présentation animée, dans le navigateur"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5z" fill="currentColor"></path></svg>animé</a></div></div><div class="bc-support c-outil"><div class="bc-support-texte"><div class="bc-support-titre">Gabarit Quarto du mémoire</div><div class="bc-support-desc">Dossier autonome à copier&nbsp;: page de garde, partie théorique, annexe, plan financier calculé en R.</div></div><div class="bc-support-liens"><a class="bc-lien" href="pdf/04_memoires/gabarit_memoire_projet_entreprise.zip" title="gabarit (.zip)"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v11h14V9M10 13h4"></path></svg>gabarit (.zip)</a><a class="bc-lien" href="pdf/04_memoires/projet_entreprise/gabarit/memoire_projet_entreprise.pdf" title="exemple compilé"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>exemple compilé</a></div></div>
 
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -394,13 +439,6 @@ ul.task-list li input[type="checkbox"] {
       window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -796,18 +834,19 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Hicham Kebieche — Université Abderrahmane Mira de Béjaïa, FSECSG</p>
+</div>   
     <div class="nav-footer-center">
-<p>Hicham Kebieche — Université Abderrahmane Mira de Béjaïa, FSECSG — Année universitaire 2026-2027</p>
+<p>Master 2 Économie des Affaires · Année universitaire 2026-2027</p>
 </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p>Données : Coin Metrics, mempool.space · Polices Fira (SIL OFL)</p>
+</div>
   </div>
 </footer>
 
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>
