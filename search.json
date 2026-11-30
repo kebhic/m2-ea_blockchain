@@ -1,0 +1,177 @@
+[
+  {
+    "objectID": "environnement.html",
+    "href": "environnement.html",
+    "title": "Environnement",
+    "section": "",
+    "text": "Deux guides mènent au même résultat, un ordinateur prêt pour Python : Visual Studio Code avec Python 3.15.2 et un environnement .venv (la voie du cours), ou Spyder avec Python 3.12 et conda. Le guide RStudio prépare R, puis apprend à écrire ses documents avec Markdown et Quarto : un rapport PDF et une présentation Beamer. Chaque guide existe en manuel détaillé et en Beamer ; les trois servent aussi les Master 2 EQS et FCI. Remix, l’éditeur de Solidity, s’ouvre dans le navigateur : rien à installer."
+  },
+  {
+    "objectID": "environnement.html#les-guides",
+    "href": "environnement.html#les-guides",
+    "title": "Environnement",
+    "section": "Les guides",
+    "text": "Les guides\n\n\n\nSupport\nFichiers\n\n\n\n\nPréparer Visual Studio Code pour PythonInstallation, environnement virtuel, première utilisation.\nmanuel · clair · sombre\n\n\nPréparer l’environnement Python avec SpyderMiniforge, l’environnement conda du cours, Spyder.\nmanuel · clair · sombre\n\n\nPréparer l’environnement R avec RStudioInstaller R et RStudio, projets et scripts, Python dans RStudio, puis Markdown et Quarto : un rapport PDF et une présentation Beamer.\nmanuel · clair · sombre · projet modèle (.zip)"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Économie de la blockchain",
+    "section": "",
+    "text": "Ce site réunit tout l’enseignement du semestre : le manuel « Économie de la blockchain », ses Beamer et ses dix séances de TP ; deux documents compagnons (le White Paper de Nakamoto commenté, un livret de remise à niveau) ; le cours de Solidity ; les séances d’économétrie des crypto-actifs ; les cours de Python et de R, avec leurs polycopiés ; les guides d’installation ; les documents sur les mémoires de fin d’études.\n\n\nCommencer\n\nPréparer son ordinateur avec l’un des guides d’installation : R et RStudio, ou Python et VS Code. Remix, pour Solidity, s’ouvre dans le navigateur.\nSuivre le programme du semestre : chaque séance, son support, sa durée.\nLire le manuel avant chaque séance de cours ; le livret de remise à niveau avant la semaine 1.\n\n\n\nLes cinq blocs\n\nEnvironnement : guides VS Code, Spyder et RStudio\nLangages : Solidity ; Python et R, à partir de zéro\nÉconomie de la blockchain : manuel, Beamer, TP, documents compagnons\nÉconométrie : quatre séances sur les crypto-actifs, « Relation fondamentale »\nMémoires : thèmes et projets d’entreprise\n\n\n\nChaque Beamer existe en deux thèmes : clair pour une salle éclairée, sombre pour un écran dans une salle sombre. Les Beamer propres au M2 EA existent aussi en présentation animée (lien « animé ») : elle s’ouvre dans le navigateur, sans rien installer, et avance étape par étape (flèche droite : étape suivante ; flèche gauche : étape précédente ; F : plein écran). Les versions des logiciels, les données et les notations sont les mêmes dans tous les supports.\nLes chiffres de marché portent leur date (« situation au … ») : les séries de Coin Metrics s’arrêtent au 23 mai 2026. En Algérie, la loi n° 25-10 du 24 juillet 2025 interdit les actifs virtuels ; le cours les étudie, il n’en manipule aucun."
+  },
+  {
+    "objectID": "programme.html",
+    "href": "programme.html",
+    "title": "Programme du semestre",
+    "section": "",
+    "text": "Le parcours du semestre, séance par séance : le support à projeter, sa durée, ce qu’il faut préparer. Le module « Économie de la blockchain » en est le fil : dix semaines, chacune avec 1 h 30 de cours et 1 h 30 de TP sur machine. Le cours de Solidity et les séances d’économétrie des crypto-actifs viennent au moment où le manuel en a besoin. Les mémoires se lancent en parallèle, dès les premières semaines.\nHypothèse de calendrier, à adapter à celui de la faculté. Dix semaines, deux créneaux de 1 h 30 par semaine : le cours, puis le TP, en salle machine. Les huit séances complémentaires (Solidity, économétrie) prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié. Les séances Quarto et mémoires s’ajoutent hors module.\nLes Beamer existent en deux thèmes : on projette _clair.pdf (salle éclairée) ou _sombre.pdf. Les chemins partent du dossier blockchain_ea_v01/. Les Beamer propres au M2 EA ont aussi leur présentation animée : 05_animations/&lt;projet&gt;/export/&lt;nom&gt;.html.\n\n\n\n\n\n\n\n\n\n\nÀ faire\nSupport\nDurée\n\n\n\n\nInstaller R 4.6 et RStudio, créer son premier projet\nguide_rstudio.pdf, étapes 1 à 46\n1 h à 1 h 30\n\n\nInstaller Python 3.15.2 et VS Code, créer l’environnement .venv\nguide_vscode.pdf\n1 h à 2 h\n\n\nou installer Python 3.12 et Spyder (voie conda)\nguide_spyder.pdf\n1 h à 2 h\n\n\nLire le livret de remise à niveau, chapitres 1 à 4\napprendre_blockchain.pdf\n1 h\n\n\n\nUn seul des deux langages suffit pour suivre le cours : chaque calcul existe en R et en Python, avec les mêmes nombres. Remix, l’éditeur de Solidity, s’ouvre dans le navigateur : rien à installer.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSem.\nCréneau\nSéance\nSupport\nDurée\nÀ préparer\n\n\n\n\n1\n1\nIntroduction au cours (20 minutes), puis chapitre 1 : payer et coordonner sans tiers de confiance\nbeamer_introduction_clair.pdf ; beamer_chapitre_1_clair.pdf\n1 h 30\nLes guides d’installation\n\n\n1\n2\nTP 1 : registre, double dépense, décentralisation\ntp_semaine_1_clair.pdf\n1 h 30\nChapitre 1 du manuel\n\n\n2\n1\nChapitre 2 : la cryptographie sans peur (empreinte, chaîne, Merkle, signature)\nbeamer_chapitre_2_clair.pdf\n1 h 30\nChapitre 2 ; exercices 1.4 et 1.9\n\n\n2\n2\nTP 2 : empreintes, chaîne, arbre de Merkle\ntp_semaine_2_clair.pdf\n1 h 30\n—\n\n\n3\n1\nChapitre 3 : Bitcoin, pièces, blocs, preuve de travail\nbeamer_chapitre_3_clair.pdf\n1 h 30\nChapitre 3 ; exercice 2.12 (le bloc de genèse)\n\n\n3\n2\nTP 3 : mini-minage, mini-chaîne, bifurcations\ntp_semaine_3_clair.pdf\n1 h 30\n—\n\n\n4\n1\nChapitre 4 : sécurité et incitations (le calcul de Nakamoto, le minage)\nbeamer_chapitre_4_clair.pdf\n1 h 30\nChapitre 4 ; exercices 3.4 et 3.9\n\n\n4\n2\nTP 4 : le calcul de Nakamoto, le minage égoïste, le budget de sécurité\ntp_semaine_4_clair.pdf\n1 h 30\n—\n\n\n5\n1\nChapitre 5 : Bitcoin est-il une monnaie ?\nbeamer_chapitre_5_clair.pdf\n1 h 30\nChapitre 5 ; installer statsmodels\n\n\n5\n2\nTP 5 : Python pour l’économétrie des crypto-actifs\ntp_semaine_5_clair.pdf\n1 h 30\nCours Python, chapitres 5 et 7 (ou R, chapitres 5 et 7)\n\n\n6\n1\nChapitre 6 : Ethereum, contrats, gaz, preuve d’enjeu\nbeamer_chapitre_6_clair.pdf\n1 h 30\nChapitre 6 ; Solidity, chapitres 1 et 2\n\n\n6\n2\nTP 6 : un jeton dans Remix, le prix du gaz\ntp_semaine_6_clair.pdf\n1 h 30\nRemix ouvert dans le navigateur\n\n\n7\n1\nChapitre 7 : DeFi, stablecoins, tokenisation\nbeamer_chapitre_7_clair.pdf\n1 h 30\nChapitre 7 ; Solidity, chapitre 3\n\n\n7\n2\nTP 7 : teneur de marché, perte impermanente, mars 2023\ntp_semaine_7_clair.pdf\n1 h 30\n—\n\n\n8\n1\nChapitre 8 : marchés et données de la chaîne\nbeamer_chapitre_8_clair.pdf\n1 h 30\nChapitre 8 ; économétrie, séance 2\n\n\n8\n2\nTP 8 : GARCH, VaR et VAR sur Coin Metrics\ntp_semaine_8_clair.pdf\n1 h 30\n—\n\n\n9\n1\nChapitre 9 : applications (information, plateformes, adoption)\nbeamer_chapitre_9_clair.pdf\n1 h 30\nChapitre 9 ; choisir un sujet de mémoire (annexe F)\n\n\n9\n2\nTP 9 : diffusion, vérification, registre de diplômes\ntp_semaine_9_clair.pdf\n1 h 30\n—\n\n\n10\n1\nChapitre 10 : régulation, monnaies de banque centrale, Algérie\nbeamer_chapitre_10_clair.pdf\n1 h 30\nChapitre 10 ; économétrie, séance 4\n\n\n10\n2\nTP 10 : étude d’événements, placebo ; présentation des projets\ntp_semaine_10_clair.pdf\n1 h 30\nCinq minutes sur son projet de mémoire\n\n\n\nChaque chapitre du manuel tient en une semaine : le cours pose quatre questions, chacune avec un exemple chiffré à la main ; le TP refait les calculs en R ou en Python, puis les applique aux données réelles (Coin Metrics, mempool.space). Les exercices de chaque chapitre (douze, corrigés en fin de chapitre) se font en TD ou à la maison.\n\n\n\n\n\n\n\n\n\n\n\n\nQuand\nSéance\nSupport\nDurée\n\n\n\n\nSemaine 5\nÉconométrie, séance 1 : faits stylisés et stationnarité\nfaits_stylises_clair.pdf\n1 h 30\n\n\nSemaine 5 ou 6\nSolidity, chapitre 1 : un premier contrat\nsolidity_ch1_premier_contrat_clair.pdf\n1 h 30\n\n\nSemaine 6\nSolidity, chapitre 2 : un jeton ERC-20\nsolidity_ch2_jeton_clair.pdf\n1 h 30\n\n\nSemaine 7\nSolidity, chapitre 3 : des contrats économiques (séquestre, enchère, vote)\nsolidity_ch3_contrats_clair.pdf\n1 h 30\n\n\nSemaine 7\nÉconométrie, séance 2 : volatilité et risque\nvolatilite_risque_clair.pdf\n1 h 30\n\n\nSemaine 8\nSolidity, chapitre 4 : sécurité et coût\nsolidity_ch4_securite_clair.pdf\n1 h 30\n\n\nSemaine 8\nÉconométrie, séance 3 : dynamiques jointes\ndynamiques_jointes_clair.pdf\n1 h 30\n\n\nSemaine 10\nÉconométrie, séance 4 : événements et causalité\nevenements_causalite_clair.pdf\n1 h 30\n\n\n\nLe cours de Solidity prépare le TP 6 : les chapitres 1 et 2 écrivent le jeton que le TP déploie dans Remix. Les chapitres 3 et 4 accompagnent les chapitres 7 et 9 du manuel. Le TP de Solidity solidity_tp.pdf (une cagnotte de quartier : financer un bien public par un contrat) se fait après le chapitre 4, en autonomie.\nLes séances d’économétrie suivent le manuel : la séance 1 prolonge le TP 5 ; les séances 2 et 3 préparent le TP 8 ; la séance 4 prépare le TP 10.\n\n\n\n\n\n\n\n\n\n\n\n\nQuand\nSéance\nSupport\nDurée\n\n\n\n\nSemaine 2\nÉcrire avec Quarto : un rapport PDF et une présentation Beamer, avec R et Python (les trois spécialités)\nguide_rstudio_beamer_clair.pdf, étapes 47 à 61 ; manuel guide_rstudio.pdf, chapitres 9 à 13 ; projet modèle premier_projet/\n1 h 30\n\n\nSemaine 2 ou 3\nChoisir son thème de mémoire (les trois spécialités)\nthemes_memoires_beamer_clair.pdf ; polycopié themes_memoires.pdf\n1 h 30\n\n\nSemaine 3 ou 4\nLe mémoire « projet d’entreprise » (Startup ou PME) et les quatre projets du M2 EA\nguide_projet_entreprise_beamer_clair.pdf ; guide et gabarit\n1 h 30\n\n\n\nLa séance Quarto vient tôt : les comptes rendus de TP, les projets de la semaine 10 et le mémoire s’écrivent ensuite en Quarto. Le guide RStudio est le même pour les Master 2 EQS, EA et FCI.\nLes quatre projets d’entreprise du M2 EA sont des registres sans jeton : la loi n° 25-10 du 24 juillet 2025 interdit les actifs virtuels, pas les registres. Le dépôt auprès de la cellule d’orientation se fait en octobre et novembre (date fixée par l’université), avec l’avis écrit de l’incubateur : la seconde séance doit le précéder.\n\n\n\n\nManuel (manuel_v01.pdf) : la référence de chaque séance de cours ; dix chapitres, douze exercices corrigés par chapitre, des sujets de mémoire sur l’Algérie (annexe F).\n« Du White Paper de Nakamoto à l’économie de la blockchain » (white_paper.pdf et son Beamer) : le texte de 2008, section par section ; à lire pendant les semaines 2 à 4. Ses quatorze TP en Python prolongent les TP 2 à 4.\n« Apprendre la blockchain » (apprendre_blockchain.pdf) : la remise à niveau, avant la semaine 1 ; on y revient quand une brique technique manque.\nCours Solidity (01_langages/solidity/) : le polycopié solidity_polycopie.pdf reprend les quatre chapitres, avec les exercices et leurs corrigés ; chaque contrat y est compilé et exécuté.\nCours R et Python (01_langages/r/, 01_langages/python/) : la remise à niveau, en autonomie. Les chapitres 5 (data.frame, pandas) et 7 (lm, statsmodels) préparent le TP 5. Le TP de 2 h python_tp_2h_clair.pdf est le point de départ de qui n’a jamais écrit de Python.\n« Relation fondamentale » (relation_fondamentale.pdf) : le document de cadrage qui relie l’économétrie, l’apprentissage automatique et le deep learning ; à lire avant la séance 1 d’économétrie.\n\n\n\n\n\n\n\nBloc\nSéances\nHeures\n\n\n\n\nÉconomie de la blockchain : cours\n10\n15 h\n\n\nÉconomie de la blockchain : TP\n10\n15 h\n\n\nSolidity\n4\n6 h\n\n\nÉconométrie des crypto-actifs\n4\n6 h\n\n\nQuarto et mémoires (hors module)\n3\n4 h 30"
+  },
+  {
+    "objectID": "programme.html#avant-la-première-séance-en-autonomie",
+    "href": "programme.html#avant-la-première-séance-en-autonomie",
+    "title": "Programme du semestre",
+    "section": "",
+    "text": "À faire\nSupport\nDurée\n\n\n\n\nInstaller R 4.6 et RStudio, créer son premier projet\nguide_rstudio.pdf, étapes 1 à 46\n1 h à 1 h 30\n\n\nInstaller Python 3.15.2 et VS Code, créer l’environnement .venv\nguide_vscode.pdf\n1 h à 2 h\n\n\nou installer Python 3.12 et Spyder (voie conda)\nguide_spyder.pdf\n1 h à 2 h\n\n\nLire le livret de remise à niveau, chapitres 1 à 4\napprendre_blockchain.pdf\n1 h\n\n\n\nUn seul des deux langages suffit pour suivre le cours : chaque calcul existe en R et en Python, avec les mêmes nombres. Remix, l’éditeur de Solidity, s’ouvre dans le navigateur : rien à installer."
+  },
+  {
+    "objectID": "programme.html#les-dix-semaines",
+    "href": "programme.html#les-dix-semaines",
+    "title": "Programme du semestre",
+    "section": "",
+    "text": "Sem.\nCréneau\nSéance\nSupport\nDurée\nÀ préparer\n\n\n\n\n1\n1\nIntroduction au cours (20 minutes), puis chapitre 1 : payer et coordonner sans tiers de confiance\nbeamer_introduction_clair.pdf ; beamer_chapitre_1_clair.pdf\n1 h 30\nLes guides d’installation\n\n\n1\n2\nTP 1 : registre, double dépense, décentralisation\ntp_semaine_1_clair.pdf\n1 h 30\nChapitre 1 du manuel\n\n\n2\n1\nChapitre 2 : la cryptographie sans peur (empreinte, chaîne, Merkle, signature)\nbeamer_chapitre_2_clair.pdf\n1 h 30\nChapitre 2 ; exercices 1.4 et 1.9\n\n\n2\n2\nTP 2 : empreintes, chaîne, arbre de Merkle\ntp_semaine_2_clair.pdf\n1 h 30\n—\n\n\n3\n1\nChapitre 3 : Bitcoin, pièces, blocs, preuve de travail\nbeamer_chapitre_3_clair.pdf\n1 h 30\nChapitre 3 ; exercice 2.12 (le bloc de genèse)\n\n\n3\n2\nTP 3 : mini-minage, mini-chaîne, bifurcations\ntp_semaine_3_clair.pdf\n1 h 30\n—\n\n\n4\n1\nChapitre 4 : sécurité et incitations (le calcul de Nakamoto, le minage)\nbeamer_chapitre_4_clair.pdf\n1 h 30\nChapitre 4 ; exercices 3.4 et 3.9\n\n\n4\n2\nTP 4 : le calcul de Nakamoto, le minage égoïste, le budget de sécurité\ntp_semaine_4_clair.pdf\n1 h 30\n—\n\n\n5\n1\nChapitre 5 : Bitcoin est-il une monnaie ?\nbeamer_chapitre_5_clair.pdf\n1 h 30\nChapitre 5 ; installer statsmodels\n\n\n5\n2\nTP 5 : Python pour l’économétrie des crypto-actifs\ntp_semaine_5_clair.pdf\n1 h 30\nCours Python, chapitres 5 et 7 (ou R, chapitres 5 et 7)\n\n\n6\n1\nChapitre 6 : Ethereum, contrats, gaz, preuve d’enjeu\nbeamer_chapitre_6_clair.pdf\n1 h 30\nChapitre 6 ; Solidity, chapitres 1 et 2\n\n\n6\n2\nTP 6 : un jeton dans Remix, le prix du gaz\ntp_semaine_6_clair.pdf\n1 h 30\nRemix ouvert dans le navigateur\n\n\n7\n1\nChapitre 7 : DeFi, stablecoins, tokenisation\nbeamer_chapitre_7_clair.pdf\n1 h 30\nChapitre 7 ; Solidity, chapitre 3\n\n\n7\n2\nTP 7 : teneur de marché, perte impermanente, mars 2023\ntp_semaine_7_clair.pdf\n1 h 30\n—\n\n\n8\n1\nChapitre 8 : marchés et données de la chaîne\nbeamer_chapitre_8_clair.pdf\n1 h 30\nChapitre 8 ; économétrie, séance 2\n\n\n8\n2\nTP 8 : GARCH, VaR et VAR sur Coin Metrics\ntp_semaine_8_clair.pdf\n1 h 30\n—\n\n\n9\n1\nChapitre 9 : applications (information, plateformes, adoption)\nbeamer_chapitre_9_clair.pdf\n1 h 30\nChapitre 9 ; choisir un sujet de mémoire (annexe F)\n\n\n9\n2\nTP 9 : diffusion, vérification, registre de diplômes\ntp_semaine_9_clair.pdf\n1 h 30\n—\n\n\n10\n1\nChapitre 10 : régulation, monnaies de banque centrale, Algérie\nbeamer_chapitre_10_clair.pdf\n1 h 30\nChapitre 10 ; économétrie, séance 4\n\n\n10\n2\nTP 10 : étude d’événements, placebo ; présentation des projets\ntp_semaine_10_clair.pdf\n1 h 30\nCinq minutes sur son projet de mémoire\n\n\n\nChaque chapitre du manuel tient en une semaine : le cours pose quatre questions, chacune avec un exemple chiffré à la main ; le TP refait les calculs en R ou en Python, puis les applique aux données réelles (Coin Metrics, mempool.space). Les exercices de chaque chapitre (douze, corrigés en fin de chapitre) se font en TD ou à la maison."
+  },
+  {
+    "objectID": "programme.html#les-séances-complémentaires-solidity-et-économétrie",
+    "href": "programme.html#les-séances-complémentaires-solidity-et-économétrie",
+    "title": "Programme du semestre",
+    "section": "",
+    "text": "Quand\nSéance\nSupport\nDurée\n\n\n\n\nSemaine 5\nÉconométrie, séance 1 : faits stylisés et stationnarité\nfaits_stylises_clair.pdf\n1 h 30\n\n\nSemaine 5 ou 6\nSolidity, chapitre 1 : un premier contrat\nsolidity_ch1_premier_contrat_clair.pdf\n1 h 30\n\n\nSemaine 6\nSolidity, chapitre 2 : un jeton ERC-20\nsolidity_ch2_jeton_clair.pdf\n1 h 30\n\n\nSemaine 7\nSolidity, chapitre 3 : des contrats économiques (séquestre, enchère, vote)\nsolidity_ch3_contrats_clair.pdf\n1 h 30\n\n\nSemaine 7\nÉconométrie, séance 2 : volatilité et risque\nvolatilite_risque_clair.pdf\n1 h 30\n\n\nSemaine 8\nSolidity, chapitre 4 : sécurité et coût\nsolidity_ch4_securite_clair.pdf\n1 h 30\n\n\nSemaine 8\nÉconométrie, séance 3 : dynamiques jointes\ndynamiques_jointes_clair.pdf\n1 h 30\n\n\nSemaine 10\nÉconométrie, séance 4 : événements et causalité\nevenements_causalite_clair.pdf\n1 h 30\n\n\n\nLe cours de Solidity prépare le TP 6 : les chapitres 1 et 2 écrivent le jeton que le TP déploie dans Remix. Les chapitres 3 et 4 accompagnent les chapitres 7 et 9 du manuel. Le TP de Solidity solidity_tp.pdf (une cagnotte de quartier : financer un bien public par un contrat) se fait après le chapitre 4, en autonomie.\nLes séances d’économétrie suivent le manuel : la séance 1 prolonge le TP 5 ; les séances 2 et 3 préparent le TP 8 ; la séance 4 prépare le TP 10."
+  },
+  {
+    "objectID": "programme.html#les-séances-hors-module-quarto-et-mémoires",
+    "href": "programme.html#les-séances-hors-module-quarto-et-mémoires",
+    "title": "Programme du semestre",
+    "section": "",
+    "text": "Quand\nSéance\nSupport\nDurée\n\n\n\n\nSemaine 2\nÉcrire avec Quarto : un rapport PDF et une présentation Beamer, avec R et Python (les trois spécialités)\nguide_rstudio_beamer_clair.pdf, étapes 47 à 61 ; manuel guide_rstudio.pdf, chapitres 9 à 13 ; projet modèle premier_projet/\n1 h 30\n\n\nSemaine 2 ou 3\nChoisir son thème de mémoire (les trois spécialités)\nthemes_memoires_beamer_clair.pdf ; polycopié themes_memoires.pdf\n1 h 30\n\n\nSemaine 3 ou 4\nLe mémoire « projet d’entreprise » (Startup ou PME) et les quatre projets du M2 EA\nguide_projet_entreprise_beamer_clair.pdf ; guide et gabarit\n1 h 30\n\n\n\nLa séance Quarto vient tôt : les comptes rendus de TP, les projets de la semaine 10 et le mémoire s’écrivent ensuite en Quarto. Le guide RStudio est le même pour les Master 2 EQS, EA et FCI.\nLes quatre projets d’entreprise du M2 EA sont des registres sans jeton : la loi n° 25-10 du 24 juillet 2025 interdit les actifs virtuels, pas les registres. Le dépôt auprès de la cellule d’orientation se fait en octobre et novembre (date fixée par l’université), avec l’avis écrit de l’incubateur : la seconde séance doit le précéder."
+  },
+  {
+    "objectID": "programme.html#les-supports-dappui",
+    "href": "programme.html#les-supports-dappui",
+    "title": "Programme du semestre",
+    "section": "",
+    "text": "Manuel (manuel_v01.pdf) : la référence de chaque séance de cours ; dix chapitres, douze exercices corrigés par chapitre, des sujets de mémoire sur l’Algérie (annexe F).\n« Du White Paper de Nakamoto à l’économie de la blockchain » (white_paper.pdf et son Beamer) : le texte de 2008, section par section ; à lire pendant les semaines 2 à 4. Ses quatorze TP en Python prolongent les TP 2 à 4.\n« Apprendre la blockchain » (apprendre_blockchain.pdf) : la remise à niveau, avant la semaine 1 ; on y revient quand une brique technique manque.\nCours Solidity (01_langages/solidity/) : le polycopié solidity_polycopie.pdf reprend les quatre chapitres, avec les exercices et leurs corrigés ; chaque contrat y est compilé et exécuté.\nCours R et Python (01_langages/r/, 01_langages/python/) : la remise à niveau, en autonomie. Les chapitres 5 (data.frame, pandas) et 7 (lm, statsmodels) préparent le TP 5. Le TP de 2 h python_tp_2h_clair.pdf est le point de départ de qui n’a jamais écrit de Python.\n« Relation fondamentale » (relation_fondamentale.pdf) : le document de cadrage qui relie l’économétrie, l’apprentissage automatique et le deep learning ; à lire avant la séance 1 d’économétrie."
+  },
+  {
+    "objectID": "programme.html#les-volumes",
+    "href": "programme.html#les-volumes",
+    "title": "Programme du semestre",
+    "section": "",
+    "text": "Bloc\nSéances\nHeures\n\n\n\n\nÉconomie de la blockchain : cours\n10\n15 h\n\n\nÉconomie de la blockchain : TP\n10\n15 h\n\n\nSolidity\n4\n6 h\n\n\nÉconométrie des crypto-actifs\n4\n6 h\n\n\nQuarto et mémoires (hors module)\n3\n4 h 30"
+  },
+  {
+    "objectID": "blockchain.html",
+    "href": "blockchain.html",
+    "title": "Économie de la blockchain",
+    "section": "",
+    "text": "Le manuel Économie de la blockchain : dix chapitres, un par semaine, chacun avec son Beamer de cours et sa séance de TP sur machine. Chaque calcul est fait à la main, puis en R et en Python, puis sur des données réelles ; douze exercices corrigés et des sujets de mémoire sur l’Algérie par chapitre. Deux documents compagnons accompagnent le cours."
+  },
+  {
+    "objectID": "blockchain.html#le-manuel",
+    "href": "blockchain.html#le-manuel",
+    "title": "Économie de la blockchain",
+    "section": "Le manuel",
+    "text": "Le manuel\n\n\n\nSupport\nFichiers\n\n\n\n\nManuel « Économie de la blockchain »Dix chapitres et six annexes ; en PDF.\nPDF"
+  },
+  {
+    "objectID": "blockchain.html#les-beamer-du-cours",
+    "href": "blockchain.html#les-beamer-du-cours",
+    "title": "Économie de la blockchain",
+    "section": "Les Beamer du cours",
+    "text": "Les Beamer du cours\n\n\n\nSupport\nFichiers\n\n\n\n\nIntroductionSemaine 1.\nclair · sombre · animé\n\n\nChapitre 1 — Payer et coordonner sans tiers de confianceSemaine 1.\nclair · sombre · animé\n\n\nChapitre 2 — La cryptographie sans peurSemaine 2.\nclair · sombre · animé\n\n\nChapitre 3 — Bitcoin : pièces, blocs, preuve de travailSemaine 3.\nclair · sombre · animé\n\n\nChapitre 4 — Sécurité et incitationsSemaine 4.\nclair · sombre · animé\n\n\nChapitre 5 — Bitcoin est-il une monnaie ?Semaine 5.\nclair · sombre · animé\n\n\nChapitre 6 — Ethereum : contrats, gaz, preuve d’enjeuSemaine 6.\nclair · sombre · animé\n\n\nChapitre 7 — DeFi, stablecoins, tokenisationSemaine 7.\nclair · sombre · animé\n\n\nChapitre 8 — Marchés et données de la chaîneSemaine 8.\nclair · sombre · animé\n\n\nChapitre 9 — Applications : information, plateformes, adoptionSemaine 9.\nclair · sombre · animé\n\n\nChapitre 10 — Régulation, monnaies de banque centrale, AlgérieSemaine 10.\nclair · sombre · animé"
+  },
+  {
+    "objectID": "blockchain.html#les-séances-de-tp",
+    "href": "blockchain.html#les-séances-de-tp",
+    "title": "Économie de la blockchain",
+    "section": "Les séances de TP",
+    "text": "Les séances de TP\n\n\n\nSupport\nFichiers\n\n\n\n\nTP 1 — Registre, double dépense, décentralisationSemaine 1, 90 minutes sur machine.\nclair · sombre · animé\n\n\nTP 2 — Empreintes, chaîne, arbre de MerkleSemaine 2, 90 minutes sur machine.\nclair · sombre · animé\n\n\nTP 3 — Mini-minage, mini-chaîne, bifurcationsSemaine 3, 90 minutes sur machine.\nclair · sombre · animé\n\n\nTP 4 — Le calcul de Nakamoto, le minage égoïste, le budget de sécuritéSemaine 4, 90 minutes sur machine.\nclair · sombre · animé\n\n\nTP 5 — Python pour l’économétrie des crypto-actifsSemaine 5, 90 minutes sur machine.\nclair · sombre · animé\n\n\nTP 6 — Un jeton dans Remix, le prix du gazSemaine 6, 90 minutes sur machine.\nclair · sombre · animé\n\n\nTP 7 — Teneur de marché, perte impermanente, mars 2023Semaine 7, 90 minutes sur machine.\nclair · sombre · animé\n\n\nTP 8 — GARCH, VaR et VAR sur Coin MetricsSemaine 8, 90 minutes sur machine.\nclair · sombre · animé\n\n\nTP 9 — Diffusion, vérification, registre de diplômesSemaine 9, 90 minutes sur machine.\nclair · sombre · animé\n\n\nTP 10 — Étude d’événements, placebo, projetsSemaine 10, 90 minutes sur machine.\nclair · sombre · animé"
+  },
+  {
+    "objectID": "blockchain.html#les-documents-compagnons",
+    "href": "blockchain.html#les-documents-compagnons",
+    "title": "Économie de la blockchain",
+    "section": "Les documents compagnons",
+    "text": "Les documents compagnons\n\n\n\nSupport\nFichiers\n\n\n\n\nDu White Paper de Nakamoto à l’économie de la blockchainLe texte de 2008, section par section ; quatorze TP en Python ; semaines 2 à 4.\nlivre · clair · sombre · animé\n\n\nApprendre la blockchainLe livret de remise à niveau, de Bitcoin à Ethereum ; avant la semaine 1.\nlivret"
+  },
+  {
+    "objectID": "memoires.html",
+    "href": "memoires.html",
+    "title": "Mémoires",
+    "section": "",
+    "text": "Les thèmes de mémoire des trois Master 2 (EQS, EA, FCI), et le parcours du mémoire « projet d’entreprise » (Startup ou PME), avec les quatre projets du M2 EA (des registres sans jeton, dans le cadre de la loi n° 25-10) et le gabarit Quarto."
+  },
+  {
+    "objectID": "memoires.html#les-thèmes",
+    "href": "memoires.html#les-thèmes",
+    "title": "Mémoires",
+    "section": "Les thèmes",
+    "text": "Les thèmes\n\n\n\nSupport\nFichiers\n\n\n\n\nThèmes de mémoireLes thèmes adossés aux modules, les projets d’entreprise, la première liste.\npolycopié · clair · sombre · animé"
+  },
+  {
+    "objectID": "memoires.html#le-mémoire-projet-dentreprise",
+    "href": "memoires.html#le-mémoire-projet-dentreprise",
+    "title": "Mémoires",
+    "section": "Le mémoire « projet d’entreprise »",
+    "text": "Le mémoire « projet d’entreprise »\n\n\n\nSupport\nFichiers\n\n\n\n\nGuide du mémoire et catalogue des projets EACadre, parcours, ce que la loi permet à un registre, annexe en six axes, BMC, prototype, notation, calendrier.\nguide · clair · sombre · animé\n\n\nGabarit Quarto du mémoireDossier autonome à copier : page de garde, partie théorique, annexe, plan financier calculé en R.\ngabarit (.zip) · exemple compilé"
+  },
+  {
+    "objectID": "econometrie.html",
+    "href": "econometrie.html",
+    "title": "Économétrie",
+    "section": "",
+    "text": "L’économétrie des crypto-actifs, en quatre séances de 90 minutes, exécutées en R et en Python sur les données de Coin Metrics : les faits stylisés des rendements, la volatilité et le risque, les dynamiques jointes du bitcoin et de l’ether, puis les études d’événement et la double différence."
+  },
+  {
+    "objectID": "econometrie.html#les-séances",
+    "href": "econometrie.html#les-séances",
+    "title": "Économétrie",
+    "section": "Les séances",
+    "text": "Les séances\n\n\n\nSupport\nFichiers\n\n\n\n\nSéance 1 — Faits stylisés et stationnaritéQueues épaisses, volatilité en grappes, ADF et KPSS, le piège de la régression fallacieuse (stock-to-flow).\nclair · sombre · animé\n\n\nSéance 2 — Volatilité et risqueLe GARCH(1,1), la valeur à risque et l’expected shortfall, jugés hors échantillon.\nclair · sombre · animé\n\n\nSéance 3 — Dynamiques jointesLe VAR, la causalité de Granger, l’indice de Diebold-Yilmaz, la loi de Metcalfe.\nclair · sombre · animé\n\n\nSéance 4 — Événements et causalitéL’étude d’événement (sept nouvelles, l’USDC en mars 2023), la double différence (The Merge).\nclair · sombre · animé"
+  },
+  {
+    "objectID": "econometrie.html#le-document-de-cadrage",
+    "href": "econometrie.html#le-document-de-cadrage",
+    "title": "Économétrie",
+    "section": "Le document de cadrage",
+    "text": "Le document de cadrage\n\n\n\nSupport\nFichiers\n\n\n\n\nRelation fondamentaleUne seule formule pour l’économétrie, l’apprentissage automatique et le deep learning.\ndocument"
+  },
+  {
+    "objectID": "langages.html",
+    "href": "langages.html",
+    "title": "Langages",
+    "section": "",
+    "text": "Trois langages, à partir de zéro. Solidity, le langage des contrats d’Ethereum, en quatre chapitres de 1 h 30 : chaque contrat est compilé et exécuté, et son journal (gaz, événements, refus) recopié tel quel. Python et R, deux cours miroirs de huit chapitres : la remise à niveau, en autonomie. Chaque chapitre a son Beamer ; chaque cours, son polycopié."
+  },
+  {
+    "objectID": "langages.html#solidity",
+    "href": "langages.html#solidity",
+    "title": "Langages",
+    "section": "Solidity",
+    "text": "Solidity\n\n\n\nSupport\nFichiers\n\n\n\n\nPolycopié du cours de SolidityLes quatre chapitres, les exercices et leurs corrigés.\npolycopié\n\n\nTP de Solidity : une cagnotte de quartierFinancer un bien public par un contrat d’assurance, puis à bonus ; énoncé et corrigé.\nTP\n\n\nLes contrats du coursLes fichiers .sol à ouvrir dans Remix, avec leurs journaux d’exécution.\ncontrats (.zip)\n\n\nChapitre 1 — Un premier contrat\nclair · sombre · animé\n\n\nChapitre 2 — Un jeton ERC-20\nclair · sombre · animé\n\n\nChapitre 3 — Des contrats économiques : séquestre, enchère, vote\nclair · sombre · animé\n\n\nChapitre 4 — Sécurité et coût\nclair · sombre · animé"
+  },
+  {
+    "objectID": "langages.html#python",
+    "href": "langages.html#python",
+    "title": "Langages",
+    "section": "Python",
+    "text": "Python\n\n\n\nSupport\nFichiers\n\n\n\n\nPython à partir de zéro : TP de 2 heuresInstallation, premiers pas, bibliothèques.\nclair · sombre\n\n\nPolycopié du cours de PythonLes huit chapitres, les exercices et leurs corrigés.\npolycopié\n\n\nChapitre 1 — Installer Python et choisir un IDE\nclair · sombre\n\n\nChapitre 2 — Premiers pas : calculer, nommer, afficher\nclair · sombre\n\n\nChapitre 3 — Listes, dictionnaires, boucles et fonctions\nclair · sombre\n\n\nChapitre 4 — NumPy : vecteurs et matrices\nclair · sombre\n\n\nChapitre 5 — pandas : tableaux et séries temporelles\nclair · sombre\n\n\nChapitre 6 — matplotlib : tracer et enregistrer\nclair · sombre\n\n\nChapitre 7 — statsmodels : la régression et l’AR(1)\nclair · sombre\n\n\nChapitre 8 — Vers le deep learning : scikit-learn et PyTorch\nclair · sombre"
+  },
+  {
+    "objectID": "langages.html#r",
+    "href": "langages.html#r",
+    "title": "Langages",
+    "section": "R",
+    "text": "R\n\n\n\nSupport\nFichiers\n\n\n\n\nPolycopié du cours de RLes huit chapitres, les exercices et leurs corrigés.\npolycopié\n\n\nChapitre 1 — Installer R et choisir un IDE\nclair · sombre\n\n\nChapitre 2 — Premiers pas : calculer, nommer, afficher\nclair · sombre\n\n\nChapitre 3 — Vecteurs, listes, boucles et fonctions\nclair · sombre\n\n\nChapitre 4 — Le calcul matriciel : vecteurs et matrices\nclair · sombre\n\n\nChapitre 5 — data.frame : tableaux et séries temporelles\nclair · sombre\n\n\nChapitre 6 — Les graphiques : tracer et enregistrer\nclair · sombre\n\n\nChapitre 7 — lm et arima : la régression et l’AR(1)\nclair · sombre\n\n\nChapitre 8 — Vers l’apprentissage automatique et le deep learning\nclair · sombre"
+  }
+]
