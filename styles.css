@@ -303,3 +303,28 @@ div.sourceCode:has(pre.solidity)::before { content: "Compteur.sol  ·  Solidity"
 .bc-grille-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .bc-grille-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .bc-grille-3 { grid-template-columns: 1fr; } }
+
+/* ---------- Révision : téléphone ---------- */
+.bc-svg .sv-lien { cursor: pointer; }
+.bc-svg .sv-lien:focus { outline: none; }
+.bc-svg .sv-lien:focus-visible .sv-k-teinte, .bc-svg .sv-lien:hover .sv-k-teinte { stroke-width: 2.6; }
+.bc-svg .sv-lien:hover text.sv-gras { text-decoration: underline; }
+/* figures : jamais plus hautes que l'écran */
+.bc-figure img { max-height: 460px; width: auto; max-width: 100%; display: block; margin: 0 auto; object-fit: contain; }
+/* un schéma plus large que l'écran se fait glisser : on le dit */
+@media (max-width: 700px) {
+  .bc-schema-defile::after { content: "← faire glisser le schéma →"; display: block; text-align: center; font-size: .78rem; color: var(--bc-attenue); margin-top: .3rem; }
+  .bc-schema-defile { -webkit-overflow-scrolling: touch; }
+}
+/* programme et lexique : des cartes sur petit écran */
+@media (max-width: 760px) {
+  table.bc-cartes-mobile, table.bc-cartes-mobile tbody, table.bc-cartes-mobile tr, table.bc-cartes-mobile td { display: block; width: 100% !important; }
+  table.bc-cartes-mobile colgroup, table.bc-cartes-mobile thead { display: none; }
+  table.bc-cartes-mobile { table-layout: auto !important; border: 0; }
+  table.bc-cartes-mobile tr { background: var(--bc-surface); border: 1px solid var(--bc-trait); border-radius: 12px; margin: 0 0 .7rem; padding: .55rem .8rem; box-shadow: var(--bc-ombre); }
+  table.bc-cartes-mobile td { border: 0 !important; padding: .2rem 0 .2rem 6.6rem !important; position: relative; min-height: 1.6rem; }
+  table.bc-cartes-mobile td::before { content: attr(data-label); position: absolute; left: 0; top: .32rem; width: 6.1rem; font-family: "Fira Mono", monospace;
+    font-size: .66rem; letter-spacing: .05em; text-transform: uppercase; color: var(--bc-attenue); line-height: 1.25; }
+  table.bc-cartes-mobile td:empty, table.bc-cartes-mobile td[data-label=""] { display: none; }
+  .bc-lexique table.bc-cartes-mobile td:first-child { font-size: 1.05rem; }
+}

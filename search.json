@@ -105,347 +105,25 @@
     "text": "Un terme, sa traduction anglaise, une définition courte. Les supports écrivent le terme français, suivi la première fois du terme anglais en italique : « l’empreinte (hash) ». Ce lexique est celui du manuel (annexe D) : les termes de la blockchain, de la finance et de l’économétrie qui paraissent au moins deux fois dans ses dix chapitres.\n\n\n\n\n\n\n\n\n\n\nFrançais\nAnglais\nDéfinition courte\n\n\n\n\nadresse\naddress\nidentifiant court tiré d’une clé publique par hachage, auquel on envoie des fonds\n\n\narbre de Merkle\nMerkle tree\narbre d’empreintes deux à deux ; sa racine résume toutes les transactions d’un bloc\n\n\nautocorrélation\nautocorrelation\ncorrélation d’une série avec elle-même, \\(k\\) dates plus tôt\n\n\nbloc\nblock\npage du registre : un en-tête de 80 octets et une liste de transactions\n\n\nchaîne de blocs\nblockchain\nregistre répliqué, en ajout seul, dont chaque bloc contient l’empreinte du précédent\n\n\nclé privée\nprivate key\nnombre secret qui permet de signer, donc de dépenser\n\n\nclé publique\npublic key\nnombre tiré de la clé privée, qui permet à tous de vérifier une signature\n\n\nconsensus\nconsensus\nrègle par laquelle des nœuds qui ne se connaissent pas s’accordent sur une seule histoire\n\n\ncontrat intelligent\nsmart contract\nprogramme inscrit sur la chaîne et exécuté à l’identique par tous les nœuds\n\n\ndouble dépense\ndouble spending\ndépenser deux fois la même unité de monnaie numérique\n\n\nempreinte (hachage)\nhash\nrésumé de taille fixe d’une donnée ; changer un caractère change toute l’empreinte\n\n\nenjeu\nstake\nether bloqué en garantie par un validateur, détruit en cas de fraude\n\n\ngaz\ngas\nunité de calcul consommée par chaque instruction de la machine virtuelle d’Ethereum\n\n\njeton\ntoken\nunité de compte définie par un contrat (standard ERC-20 pour les jetons interchangeables)\n\n\nminage égoïste\nselfish mining\ngarder ses blocs secrets pour faire perdre du travail aux autres mineurs\n\n\nminage\nmining\nrecherche d’une preuve de travail ; elle désigne qui écrit le bloc suivant\n\n\nmonnaie numérique de banque centrale\ncentral bank digital currency (CBDC)\nmonnaie émise par une banque centrale sous forme numérique\n\n\nmoyenne mobile\nmoving average\nmoyenne des \\(k\\) dernières valeurs\n\n\nnonce\nnonce\ncompteur que le mineur fait varier jusqu’à obtenir une empreinte sous la cible\n\n\nnœud\nnode\nordinateur qui garde une copie du registre et vérifie transactions et blocs\n\n\noracle\noracle\nsource qui fait entrer sur la chaîne une information du monde réel\n\n\nperte impermanente\nimpermanent loss\nmanque à gagner d’un apporteur de liquidité face à la simple détention des jetons\n\n\npreuve d’enjeu\nproof of stake (PoS)\nconsensus où le droit d’écrire un bloc dépend du capital mis en jeu\n\n\npreuve de travail\nproof of work (PoW)\ncalcul coûteux à faire, mais vérifiable en une seule empreinte\n\n\nréduction de moitié\nhalving\ndivision par deux de la récompense de bloc, tous les 210 000 blocs\n\n\nregistre distribué\ndistributed ledger\nregistre copié chez de nombreux participants\n\n\nrendement\nreturn\nvariation relative d’un prix, souvent \\(100\\,\\Delta\\ln P_t\\)\n\n\nréorganisation\nreorganization (reorg)\nabandon d’une branche au profit d’une branche plus lourde\n\n\nstablecoin\nstablecoin\njeton dont la valeur suit une monnaie officielle, le plus souvent le dollar\n\n\nstationnarité\nstationarity\nmoyenne, variance et autocorrélations constantes dans le temps\n\n\nvalidateur\nvalidator\nparticipant qui propose et atteste les blocs d’une chaîne à preuve d’enjeu\n\n\n\n\n\n\n\n\n Retour au sommet"
   },
   {
-    "objectID": "semaine_04.html",
-    "href": "semaine_04.html",
-    "title": "Semaine 4 — Sécurité et incitations",
+    "objectID": "parcours.html",
+    "href": "parcours.html",
+    "title": "Le parcours en dix blocs",
     "section": "",
-    "text": "BLOC04Chapitre 4 du manuelSécurité et incitationshauteursemaine 4 sur 10empreintef287b60ddadd4f75cb76ff931c2a39aa20664eed18e554063258e1c216892875précédent458fddb0fa9bbbbbf3481c9c4acc08e68534d0e1c25b29613de915bdc1ab16eacontenuun cours de 1 h 30, une séance de TP de 1 h 30, 1 séance complémentaireà lirele chapitre 4 du manuel, page 86\nLa réponse n’est pas une loi. C’est un calcul de coûts et de gains."
+    "text": "Dix semaines, dix blocs. Chacun suit le même plan : la question du chapitre, quatre maillons (une idée, un calcul), un schéma, ce qu’il faut retenir, puis les supports : le Beamer du cours, celui du TP, le chapitre du manuel."
   },
   {
-    "objectID": "semaine_04.html#les-quatre-maillons-du-chapitre",
-    "href": "semaine_04.html#les-quatre-maillons-du-chapitre",
-    "title": "Semaine 4 — Sécurité et incitations",
-    "section": "Les quatre maillons du chapitre",
-    "text": "Les quatre maillons du chapitre\n\n\nMAILLON 1\ncombien de confirmations ?\nce que l’on calcule : la probabilité de Nakamoto\n\n\nMAILLON 2\ncombien de mineurs ?\nce que l’on calcule : l’équilibre de libre entrée\n\n\nMAILLON 3\ncombien coûte une attaque ?\nce que l’on calcule : le budget de sécurité\n\n\nMAILLON 4\ntricher sans attaquer ?\nce que l’on calcule : le minage égoïste\n\n\nÉTUDE DE CAS\nla puissance suit-elle le revenu ?\nce que l’on calcule : l’interdiction chinoise de 2021"
-  },
-  {
-    "objectID": "semaine_04.html#le-schéma-de-la-semaine",
-    "href": "semaine_04.html#le-schéma-de-la-semaine",
-    "title": "Semaine 4 — Sécurité et incitations",
-    "section": "Le schéma de la semaine",
-    "text": "Le schéma de la semaine\nLa formule de Nakamoto : la chance de l'attaquant selon le nombre de confirmations10⁻⁷10⁻⁶10⁻⁵10⁻⁴10⁻³0.010.110246810confirmations attendues (z)chance de rattraper (échelle log)6 blocsattaquant : 10 %à 6 blocs : 0.0002attaquant : 25 %à 6 blocs : 0.0499attaquant : 40 %à 6 blocs : 0.5040La chance baisseexponentiellement avec z,tant que q &lt; 50 %.Calcul exact de la section 11 du White Paper (Nakamoto, 2008), fait par le code de ce site.La formule de la section 11 du White Paper, calculée pour trois tailles d'attaquant."
-  },
-  {
-    "objectID": "semaine_04.html#à-retenir",
-    "href": "semaine_04.html#à-retenir",
-    "title": "Semaine 4 — Sécurité et incitations",
-    "section": "À retenir",
-    "text": "À retenir\n\n\nNakamoto\nUn attaquant minoritaire voit ses chances baisser exponentiellement avec les confirmations.\n\n\nLa libre entrée\n\\(H^\\star=R/c\\) : la dépense des mineurs égale leur revenu.\n\n\nBudish\nUne attaque ne paie pas si \\(V&lt;\\kappa z c_b\\). Le budget baisse avec l’émission.\n\n\nLe minage égoïste\nRentable au-delà d’un tiers, voire d’un quart, de la puissance."
-  },
-  {
-    "objectID": "semaine_04.html#les-figures-de-la-semaine",
-    "href": "semaine_04.html#les-figures-de-la-semaine",
-    "title": "Semaine 4 — Sécurité et incitations",
-    "section": "Les figures de la semaine",
-    "text": "Les figures de la semaine\nTirées du Beamer et du TP, sur les données réelles du cours.\n\n \nMoyennes sur 30 jours, échelle logarithmique, 2016 au 23 mai 2026. Source : Coin Metrics.\n\n\n \nRouge : \\(\\gamma=0\\), au-dessus de la diagonale dès un tiers. Bleu : \\(\\gamma=0.5\\), dès un quart."
-  },
-  {
-    "objectID": "semaine_04.html#les-supports-de-la-semaine",
-    "href": "semaine_04.html#les-supports-de-la-semaine",
-    "title": "Semaine 4 — Sécurité et incitations",
-    "section": "Les supports de la semaine",
-    "text": "Les supports de la semaine\nCours — Chapitre 4 : Sécurité et incitationsCréneau 1, 1 h 30. À préparer : Chapitre 4 ; exercices 3.4 et 3.9.clairsombreaniméTP 4 — Le calcul de Nakamoto, le minage égoïste, le budget de sécuritéCréneau 2, 1 h 30 sur machine, en R ou en Python.clairsombreaniméLe chapitre 4 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 4Du White Paper de Nakamoto à l'économie de la blockchainÀ lire pendant les semaines 2 à 4 : le texte de 2008, section par section ; ses TP en Python prolongent le TP 4.livreclairsombreanimé"
-  },
-  {
-    "objectID": "semaine_04.html#les-séances-complémentaires-de-la-semaine",
-    "href": "semaine_04.html#les-séances-complémentaires-de-la-semaine",
-    "title": "Semaine 4 — Sécurité et incitations",
-    "section": "Les séances complémentaires de la semaine",
-    "text": "Les séances complémentaires de la semaine\nElles prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié.\nLe mémoire « projet d'entreprise » (Startup ou PME) et les quatre projets du M2 EASemaine 3 ou 4 (hors module) : au choixclairsombreanimé\n← bloc 03Bitcoin : pièces, blocs, preuve de travailbloc 05 →Bitcoin est-il une monnaie ?"
-  },
-  {
-    "objectID": "memoires.html",
-    "href": "memoires.html",
-    "title": "Mémoires",
-    "section": "",
-    "text": "Les thèmes de mémoire des trois Master 2 (EQS, EA, FCI), et le parcours du mémoire « projet d’entreprise » (Startup ou PME). Chaque chapitre du manuel propose aussi des sujets de mémoire sur l’Algérie (annexe F)."
-  },
-  {
-    "objectID": "memoires.html#les-quatre-projets-dentreprise-du-m2-ea",
-    "href": "memoires.html#les-quatre-projets-dentreprise-du-m2-ea",
-    "title": "Mémoires",
-    "section": "Les quatre projets d’entreprise du M2 EA",
-    "text": "Les quatre projets d’entreprise du M2 EA\nTraceOlivaL'origine d'un lot d'huile d'olive ou de dattes. Un exportateur doit prouver l'origine et la qualité d'un lot.STARTUP · HUILERIES, CONDITIONNEURS, EXPORTATEURSCarnetAutoLe carnet d'entretien qu'on ne peut pas falsifier. Sur le marché de l'occasion, l'acheteur ne peut vérifier ni le kilométrage ni l'entretien.STARTUP OU PME · GARAGES, ACHETEURS ET VENDEURS DE VÉHICULES D'OCCASIONPreuveDocProuver qu'un document existait à une date. Prouver qu'un contrat, un plan ou une création existait à une date donnée coûte cher et prend du temps (dépôt chez un notaire ou à l'ONDA).STARTUP · PME, BUREAUX D'ÉTUDES, CRÉATEURS, ARCHITECTESVériDiplômeVérifier un diplôme en quelques secondes. Un employeur qui veut vérifier un diplôme écrit à l'établissement et attend des semaines.STARTUP · ÉTABLISSEMENTS DE FORMATION, EMPLOYEURS, AMBASSADES ET ORGANISMES D'ÉQUIVALENCE\nLes quatre projets d’entreprise du M2 EA sont des registres sans jeton : la loi n° 25-10 du 24 juillet 2025 interdit les actifs virtuels, pas les registres."
-  },
-  {
-    "objectID": "memoires.html#les-thèmes",
-    "href": "memoires.html#les-thèmes",
-    "title": "Mémoires",
-    "section": "Les thèmes",
-    "text": "Les thèmes\nThèmes de mémoireLes thèmes adossés aux modules, les projets d'entreprise, la première liste. Semaine 2 ou 3.polycopiéclairsombreanimé"
-  },
-  {
-    "objectID": "memoires.html#le-mémoire-projet-dentreprise",
-    "href": "memoires.html#le-mémoire-projet-dentreprise",
-    "title": "Mémoires",
-    "section": "Le mémoire « projet d’entreprise »",
-    "text": "Le mémoire « projet d’entreprise »\nGuide du mémoire et catalogue des projets EACadre, parcours, ce que la loi permet à un registre, annexe en six axes, BMC, prototype, notation, calendrier. Semaine 3 ou 4.guideclairsombreaniméGabarit Quarto du mémoireDossier autonome à copier : page de garde, partie théorique, annexe, plan financier calculé en R.gabarit (.zip)exemple compilé"
-  },
-  {
-    "objectID": "semaine_08.html",
-    "href": "semaine_08.html",
-    "title": "Semaine 8 — Marchés et données de la chaîne",
-    "section": "",
-    "text": "BLOC08Chapitre 8 du manuelMarchés et données de la chaînehauteursemaine 8 sur 10empreinte1eb98cb7e2b43f456ebc60f5b77a6dd86609df3ac8efb2069a7b5cdf96162bf3précédent9f2a4b62d2ab3496369ffb036749de363f02a0f688c0c10edda19d5ab82e28dbcontenuun cours de 1 h 30, une séance de TP de 1 h 30, 2 séances complémentairesà lirele chapitre 8 du manuel, page 186\nUne seule méthode pour tout le chapitre : un modèle plus riche prévoit-il mieux qu’un modèle simple ?"
-  },
-  {
-    "objectID": "semaine_08.html#les-quatre-maillons-du-chapitre",
-    "href": "semaine_08.html#les-quatre-maillons-du-chapitre",
-    "title": "Semaine 8 — Marchés et données de la chaîne",
-    "section": "Les quatre maillons du chapitre",
-    "text": "Les quatre maillons du chapitre\n\n\nMAILLON 1\nle rendement se prévoit-il ?\nl’outil : l’autocorrélation\n\n\nMAILLON 2\net la volatilité ?\nl’outil : la moyenne exponentielle\n\n\nMAILLON 3\ncombien perdre un mauvais jour ?\nl’outil : la VaR et la perte au-delà\n\n\nMAILLON 4\nque disent les adresses ?\nl’outil : une corrélation décalée\n\n\nÉTUDE DE CAS\nsimple contre riche\nl’outil : 1 604 jours hors échantillon"
-  },
-  {
-    "objectID": "semaine_08.html#le-schéma-de-la-semaine",
-    "href": "semaine_08.html#le-schéma-de-la-semaine",
-    "title": "Semaine 8 — Marchés et données de la chaîne",
-    "section": "Le schéma de la semaine",
-    "text": "Le schéma de la semaine\nLa valeur à risque : la perte d'un mauvais jour sur cent−10 %−5 %0 %+5 %+10 %rendement d'un jour (schéma : une loi à queues épaisses)loupe : la queue gaucheVaR à 1 % : −6.8 %perte au-delà : −10.4 % (tirets)VaRLa VaRun jour sur cent, on perdau moins ce montantLa perte au-delàla moyenne des pertesde ce jour sur centLe jugela prévision faite la veille,jugée hors échantillonSchéma : la loi est choisie pour l'illustration ; les VaR estimées sur le bitcoin sont dans le chapitre 8 et le TP 8.La valeur à risque et la perte au-delà, sur une loi à queues épaisses (schéma)."
-  },
-  {
-    "objectID": "semaine_08.html#à-retenir",
-    "href": "semaine_08.html#à-retenir",
-    "title": "Semaine 8 — Marchés et données de la chaîne",
-    "section": "À retenir",
-    "text": "À retenir\n\n\nL’efficience\nAutocorrélation faible ; le juge est la prévision hors échantillon.\n\n\nLa volatilité\n\\(0.94\\,\\hat\\sigma^2_t+0.06\\,r_t^2\\) ; elle se prévoit.\n\n\nLe risque\nVaR : le seuil ; ES : la moyenne au-delà. La loi normale sous-estime.\n\n\nLa chaîne\nDes adresses, pas des personnes. L’activité suit le prix."
-  },
-  {
-    "objectID": "semaine_08.html#la-figure-de-la-semaine",
-    "href": "semaine_08.html#la-figure-de-la-semaine",
-    "title": "Semaine 8 — Marchés et données de la chaîne",
-    "section": "La figure de la semaine",
-    "text": "La figure de la semaine\nTirées du Beamer, sur les données réelles du cours.\n\n \nRendements (points) et VaR à 1 % prévue la veille, par simulation historique filtrée (trait). Source : Coin Metrics."
-  },
-  {
-    "objectID": "semaine_08.html#les-supports-de-la-semaine",
-    "href": "semaine_08.html#les-supports-de-la-semaine",
-    "title": "Semaine 8 — Marchés et données de la chaîne",
-    "section": "Les supports de la semaine",
-    "text": "Les supports de la semaine\nCours — Chapitre 8 : Marchés et données de la chaîneCréneau 1, 1 h 30. À préparer : Chapitre 8 ; économétrie, séance 2.clairsombreaniméTP 8 — GARCH, VaR et VAR sur Coin MetricsCréneau 2, 1 h 30 sur machine, en R ou en Python.clairsombreaniméLe chapitre 8 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 8"
-  },
-  {
-    "objectID": "semaine_08.html#les-séances-complémentaires-de-la-semaine",
-    "href": "semaine_08.html#les-séances-complémentaires-de-la-semaine",
-    "title": "Semaine 8 — Marchés et données de la chaîne",
-    "section": "Les séances complémentaires de la semaine",
-    "text": "Les séances complémentaires de la semaine\nElles prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié.\nSolidity, chapitre 4 : sécurité et coûtSemaine 8clairsombreaniméÉconométrie, séance 3 : dynamiques jointesSemaine 8clairsombreanimé\n← bloc 07DeFi, stablecoins, tokenisationbloc 09 →Applications : information, plateformes, adoption"
-  },
-  {
-    "objectID": "semaine_07.html",
-    "href": "semaine_07.html",
-    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
-    "section": "",
-    "text": "BLOC07Chapitre 7 du manuelDeFi, stablecoins, tokenisationhauteursemaine 7 sur 10empreinte9f2a4b62d2ab3496369ffb036749de363f02a0f688c0c10edda19d5ab82e28dbprécédent49c6f055ac160cc19b4425a2d3afa4ec0869310ecda36fb87c4a610f2b800f76contenuun cours de 1 h 30, une séance de TP de 1 h 30, 2 séances complémentairesà lirele chapitre 7 du manuel, page 160\nLa finance décentralisée (DeFi) assemble des contrats intelligents comme des briques (Schär, 2021). Chaque brique retrouve un vieux problème de la finance."
-  },
-  {
-    "objectID": "semaine_07.html#les-quatre-maillons-du-chapitre",
-    "href": "semaine_07.html#les-quatre-maillons-du-chapitre",
-    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
-    "section": "Les quatre maillons du chapitre",
-    "text": "Les quatre maillons du chapitre\n\n\nMAILLON 1\néchanger sans carnet d’ordres\nle vieux problème : la liquidité\n\n\nMAILLON 2\nfournir la liquidité\nle vieux problème : l’information\n\n\nMAILLON 3\nprêter sans connaître\nle vieux problème : la garantie\n\n\nMAILLON 4\nles stablecoins\nle vieux problème : la ruée\n\n\nÉTUDE DE CAS\nun fournisseur de liquidité\nle vieux problème : 2023–2026, sur prix réels"
-  },
-  {
-    "objectID": "semaine_07.html#le-schéma-de-la-semaine",
-    "href": "semaine_07.html#le-schéma-de-la-semaine",
-    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
-    "section": "Le schéma de la semaine",
-    "text": "Le schéma de la semaine\nLe teneur de marché automatique : x · y = k4812162048121620réserve de jetons Xréserve de jetons YA (10, 10)B (12.5, 8)Δx = 2.5Δy = −2tangente en A : pente −1x · y = 100Le prix affichéy/x = 1 jeton Y par jeton XVendre 2.5 jetons Xrapporte 2 jetons YLe prix obtenu2 ÷ 2.5 = 0.8Le glissement20 %, ≈ Δx/x quand Δx est petitLa liquiditéplus k est grand, moins on glisseAucun carnet d'ordres : le contrat garde le produit des deux réserves constant (frais mis à part).Un échange sur un teneur de marché automatique : le prix glisse le long de la courbe."
-  },
-  {
-    "objectID": "semaine_07.html#à-retenir",
-    "href": "semaine_07.html#à-retenir",
-    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
-    "section": "À retenir",
-    "text": "À retenir\n\n\nÉchanger\n\\(x\\cdot y=k\\) ; prix \\(y/x\\) ; glissement \\(\\approx\\Delta x/x\\).\n\n\nFournir la liquidité\n\\(\\text{PI}(r)=2\\sqrt r/(1+r)-1\\) ; coût \\(\\approx\\sigma^2/8\\) par an.\n\n\nPrêter\nSur-garantie ; facteur de santé \\(CP\\lambda/D\\) ; cascades.\n\n\nLes stablecoins\nUne dette à vue ; seuil de ruée = part liquide des réserves."
-  },
-  {
-    "objectID": "semaine_07.html#les-figures-de-la-semaine",
-    "href": "semaine_07.html#les-figures-de-la-semaine",
-    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
-    "section": "Les figures de la semaine",
-    "text": "Les figures de la semaine\nTirées du Beamer et du TP, sur les données réelles du cours.\n\n \nValeur des 10 000 dollars déposés, 1er janvier 2023 au 23 mai 2026. Source : Coin Metrics.\n\n\n \nLa courbe est symétrique sur l’échelle logarithmique : diviser le prix par 2 coûte autant que le multiplier par 2 (\\(-5.7\\) %)."
-  },
-  {
-    "objectID": "semaine_07.html#les-supports-de-la-semaine",
-    "href": "semaine_07.html#les-supports-de-la-semaine",
-    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
-    "section": "Les supports de la semaine",
-    "text": "Les supports de la semaine\nCours — Chapitre 7 : DeFi, stablecoins, tokenisationCréneau 1, 1 h 30. À préparer : Chapitre 7 ; Solidity, chapitre 3.clairsombreaniméTP 7 — Teneur de marché, perte impermanente, mars 2023Créneau 2, 1 h 30 sur machine, en R ou en Python.clairsombreaniméLe chapitre 7 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 7"
-  },
-  {
-    "objectID": "semaine_07.html#les-séances-complémentaires-de-la-semaine",
-    "href": "semaine_07.html#les-séances-complémentaires-de-la-semaine",
-    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
-    "section": "Les séances complémentaires de la semaine",
-    "text": "Les séances complémentaires de la semaine\nElles prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié.\nSolidity, chapitre 3 : des contrats économiques (séquestre, enchère, vote)Semaine 7clairsombreaniméÉconométrie, séance 2 : volatilité et risqueSemaine 7clairsombreanimé\n← bloc 06Ethereum : contrats, gaz, preuve d'enjeubloc 08 →Marchés et données de la chaîne"
-  },
-  {
-    "objectID": "semaine_01.html",
-    "href": "semaine_01.html",
-    "title": "Semaine 1 — Payer et coordonner sans tiers de confiance",
-    "section": "",
-    "text": "BLOC01Chapitre 1 du manuelPayer et coordonner sans tiers de confiancehauteursemaine 1 sur 10empreinte36fa5a42c3fe62646b36959440ceac98383e6f3dd1bb64a79d6f0ab87dfcb85dprécédentf6844cd5ebbfdcbd462f055a346f7208f40bfe7cbe5d64c70c13b1d2c8ca5656contenuun cours de 1 h 30, une séance de TP de 1 h 30à lirele chapitre 1 du manuel, page 8\nUne blockchain permet à des personnes qui ne se font pas confiance de tenir un registre commun, sans le confier à l’une d’elles. L’économiste demande : quel coût baisse-t-elle, pour qui, et à quel prix ?"
-  },
-  {
-    "objectID": "semaine_01.html#le-schéma-de-la-semaine",
-    "href": "semaine_01.html#le-schéma-de-la-semaine",
-    "title": "Semaine 1 — Payer et coordonner sans tiers de confiance",
-    "section": "Le schéma de la semaine",
-    "text": "Le schéma de la semaine\nFaut-il une blockchain ? Trois questions, dans l'ordrePlusieurs acteursécrivent-ils ?Un tiers acceptablepar tous ?Les écrivainssont-ils connus ?ouinonnonouiouinonUne base de donnéessignée par l'auteurex. : le ministère signe les diplômesLe tiers suffitpas besoin de chaîneex. : une banque, un notaireChaîne à permissiondes membres connusex. : 40 coopératives d'huile d'oliveChaîne sans permissionouverte à tousex. : paiements entre inconnusUne blockchain n'apporte quelque chose que si plusieurs acteurs écrivent, ne se font pas confiance,et qu'aucun tiers n'est acceptable par tous (Wüst et Gervais, 2018).Les trois questions du chapitre 1, dans l'ordre, et les trois projets de la séance."
-  },
-  {
-    "objectID": "semaine_01.html#à-retenir",
-    "href": "semaine_01.html#à-retenir",
-    "title": "Semaine 1 — Payer et coordonner sans tiers de confiance",
-    "section": "À retenir",
-    "text": "À retenir\n\n\nLe coût de la confiance\nUn échange a lieu si \\(V&gt;c_v+c_r+c_0\\). Le surplus croît comme le carré de la baisse de \\(c_v\\).\n\n\nLa double dépense\nIl faut un ordre commun des paiements, choisi par consensus.\n\n\nLa décentralisation\nNakamoto : combien d’acteurs pour dépasser 50 %. HHI : somme des carrés des parts.\n\n\nLa pertinence\nPlusieurs écrivains, pas de confiance, pas de tiers : sinon, une base de données suffit."
-  },
-  {
-    "objectID": "semaine_01.html#la-figure-de-la-semaine",
-    "href": "semaine_01.html#la-figure-de-la-semaine",
-    "title": "Semaine 1 — Payer et coordonner sans tiers de confiance",
-    "section": "La figure de la semaine",
-    "text": "La figure de la semaine\nTirées du Beamer, sur les données réelles du cours.\n\n \nLes dix premiers groupes, semaine qui précède le 27 septembre 2026. Source : mempool.space."
-  },
-  {
-    "objectID": "semaine_01.html#les-supports-de-la-semaine",
-    "href": "semaine_01.html#les-supports-de-la-semaine",
-    "title": "Semaine 1 — Payer et coordonner sans tiers de confiance",
-    "section": "Les supports de la semaine",
-    "text": "Les supports de la semaine\nIntroduction au coursLes 20 premières minutes du créneau 1 : le cours, ses outils, son cadre légal.clairsombreaniméCours — Chapitre 1 : Payer et coordonner sans tiers de confianceCréneau 1, 1 h 30. À préparer : Les guides d'installation.clairsombreaniméTP 1 — Registre, double dépense, décentralisationCréneau 2, 1 h 30 sur machine, en R ou en Python. À préparer : Chapitre 1 du manuel.clairsombreaniméLe chapitre 1 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 1\n← la chaîneLe parcours en dix blocsbloc 02 →La cryptographie sans peur"
-  },
-  {
-    "objectID": "semaine_10.html",
-    "href": "semaine_10.html",
-    "title": "Semaine 10 — Régulation, monnaies de banque centrale, Algérie",
-    "section": "",
-    "text": "BLOC10Chapitre 10 du manuelRégulation, monnaies de banque centrale, Algériehauteursemaine 10 sur 10empreintee0d380598399a9c8c9c283592103bfb8b24e293362913af63f740727678433afprécédent9fd3026291eff152ebfb1e51fa58a538c16f5ce605eeebcbf8d6739391b9fa17contenuun cours de 1 h 30, une séance de TP de 1 h 30, 1 séance complémentaireà lirele chapitre 10 du manuel, page 234\nTrois réponses coexistent : encadrer (Europe, États-Unis, bientôt le Maroc), interdire (Chine, Algérie), concurrencer par une monnaie de banque centrale. Situation au 30 novembre 2026 : chaque affirmation sur le droit porte sa date."
-  },
-  {
-    "objectID": "semaine_10.html#le-schéma-de-la-semaine",
-    "href": "semaine_10.html#le-schéma-de-la-semaine",
-    "title": "Semaine 10 — Régulation, monnaies de banque centrale, Algérie",
-    "section": "Le schéma de la semaine",
-    "text": "Le schéma de la semaine\nInterdire, encadrer, concurrencer : quatre cadres juridiques (situation au 30 novembre 2026)InterdireEncadrerConcurrencerAlgérieloi n° 25-10 du 24 juillet 2025 :interdit d'émettre, d'acheter,de vendre, de détenir,d'utiliser, de minerChineinterdictionUnion européenneMiCA, applicable depuis le30 décembre 2024 : agrément,réserves des stablecoinsÉtats-Unisloi GENIUS du 18 juillet 2025sur les stablecoins ; CLARITYa échoué au Sénat (15 sept. 2026)Marocavant-projet n° 42.25, publiéle 31 octobre 2025 : agréments,sans cours légalBanques centralesémettre une monnaie numériquede banque centrale (MNBC) ;elle réussit par l'usageDissuasion = probabilité × sanction. Une interdiction rend l'activité discrète, donc difficile à mesurer.Trois réponses au même phénomène ; chaque affirmation sur le droit porte sa date."
-  },
-  {
-    "objectID": "semaine_10.html#à-retenir",
-    "href": "semaine_10.html#à-retenir",
-    "title": "Semaine 10 — Régulation, monnaies de banque centrale, Algérie",
-    "section": "À retenir",
-    "text": "À retenir\n\n\nRisques et normes\nMême activité, même règle. Bâle : un euro de capital par euro de bitcoin.\n\n\nEncadrer ou interdire\nDissuasion = probabilité \\(\\times\\) sanction. L’interdiction rend l’activité discrète inobservable.\n\n\nStablecoins et MNBC\nLe seigneuriage part à l’émetteur. Une MNBC réussit par l’usage.\n\n\nL’Algérie\nLe moteur de la demande de dollars est l’écart de change."
-  },
-  {
-    "objectID": "semaine_10.html#les-supports-de-la-semaine",
-    "href": "semaine_10.html#les-supports-de-la-semaine",
-    "title": "Semaine 10 — Régulation, monnaies de banque centrale, Algérie",
-    "section": "Les supports de la semaine",
-    "text": "Les supports de la semaine\nCours — Chapitre 10 : Régulation, monnaies de banque centrale, AlgérieCréneau 1, 1 h 30. À préparer : Chapitre 10 ; économétrie, séance 4.clairsombreaniméTP 10 — Étude d'événements, placebo, projetsCréneau 2, 1 h 30 sur machine, en R ou en Python. À préparer : Cinq minutes sur son projet de mémoire.clairsombreaniméLe chapitre 10 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 10"
-  },
-  {
-    "objectID": "semaine_10.html#les-séances-complémentaires-de-la-semaine",
-    "href": "semaine_10.html#les-séances-complémentaires-de-la-semaine",
-    "title": "Semaine 10 — Régulation, monnaies de banque centrale, Algérie",
-    "section": "Les séances complémentaires de la semaine",
-    "text": "Les séances complémentaires de la semaine\nElles prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié.\nÉconométrie, séance 4 : événements et causalitéSemaine 10clairsombreanimé\n← bloc 09Applications : information, plateformes, adoptionet ensuite →Le mémoire"
-  },
-  {
-    "objectID": "semaine_09.html",
-    "href": "semaine_09.html",
-    "title": "Semaine 9 — Applications : information, plateformes, adoption",
-    "section": "",
-    "text": "BLOC09Chapitre 9 du manuelApplications : information, plateformes, adoptionhauteursemaine 9 sur 10empreinte9fd3026291eff152ebfb1e51fa58a538c16f5ce605eeebcbf8d6739391b9fa17précédent1eb98cb7e2b43f456ebc60f5b77a6dd86609df3ac8efb2069a7b5cdf96162bf3contenuun cours de 1 h 30, une séance de TP de 1 h 30à lirele chapitre 9 du manuel, page 210\nTrois outils d’économiste suffisent pour répondre."
-  },
-  {
-    "objectID": "semaine_09.html#les-quatre-maillons-du-chapitre",
-    "href": "semaine_09.html#les-quatre-maillons-du-chapitre",
-    "title": "Semaine 9 — Applications : information, plateformes, adoption",
-    "section": "Les quatre maillons du chapitre",
-    "text": "Les quatre maillons du chapitre\n\n\nMAILLON 1\nla valeur de l’information\nce qu’il dit : quand un registre crée de la valeur\n\n\nMAILLON 2\nl’économie des plateformes\nce qu’il dit : pourquoi rassembler est difficile\n\n\nMAILLON 3\nla diffusion des innovations\nce qu’il dit : à quel rythme une technologie s’étend\n\n\nMAILLON 4\nle critère de la numérisation\nce qu’il dit : trier les secteurs\n\n\nÉTUDE DE CAS\nle modèle de Bass sur Bitcoin\nce qu’il dit : combien d’utilisateurs, au bout du compte ?"
-  },
-  {
-    "objectID": "semaine_09.html#le-schéma-de-la-semaine",
-    "href": "semaine_09.html#le-schéma-de-la-semaine",
-    "title": "Semaine 9 — Applications : information, plateformes, adoption",
-    "section": "Le schéma de la semaine",
-    "text": "Le schéma de la semaine\nLe modèle de Bass : la diffusion d'une innovation (p = 0.03, q = 0.38)0 %25 %50 %75 %100 %048121620années depuis le lancementpart du marché potentiel Mpic : t* = ln(q/p)/(p+q) ≈ 6.2 ansadoptants cumulés F(t)nouveaux adoptants (échelle relative)p : l'innovationceux qui adoptent seulsq : l'imitationceux qui suivent les autresM : le plafondcombien, au bout du compte ?Le piègeM s'estime mal avant le picValeurs de p et q de l'exemple du chapitre 9 ; les estimations sur Bitcoin sont dans le chapitre et le TP 9.Le modèle de Bass : innovateurs (p) et imitateurs (q)."
-  },
-  {
-    "objectID": "semaine_09.html#à-retenir",
-    "href": "semaine_09.html#à-retenir",
-    "title": "Semaine 9 — Applications : information, plateformes, adoption",
-    "section": "À retenir",
-    "text": "À retenir\n\n\nL’information\n\\(W(c)=(\\gamma Q-c)^2/(2\\gamma Q)\\). Le registre garde la mesure, il ne la fait pas.\n\n\nLes plateformes\nL’œuf et la poule. Les prix des deux côtés sont liés.\n\n\nLa diffusion\nCourbe en S ; le plafond n’est connu qu’après le pic.\n\n\nLes secteurs\nD’abord la numérisation. La blockchain quand aucun tiers n’est accepté."
-  },
-  {
-    "objectID": "semaine_09.html#la-figure-de-la-semaine",
-    "href": "semaine_09.html#la-figure-de-la-semaine",
-    "title": "Semaine 9 — Applications : information, plateformes, adoption",
-    "section": "La figure de la semaine",
-    "text": "La figure de la semaine\nTirées du Beamer, sur les données réelles du cours.\n\n \nCourbes de Bass estimées sur tout l’échantillon (trait plein) et jusqu’à fin 2020 (tirets). Source : Coin Metrics."
-  },
-  {
-    "objectID": "semaine_09.html#les-supports-de-la-semaine",
-    "href": "semaine_09.html#les-supports-de-la-semaine",
-    "title": "Semaine 9 — Applications : information, plateformes, adoption",
-    "section": "Les supports de la semaine",
-    "text": "Les supports de la semaine\nCours — Chapitre 9 : Applications : information, plateformes, adoptionCréneau 1, 1 h 30. À préparer : Chapitre 9 ; choisir un sujet de mémoire (annexe F).clairsombreaniméTP 9 — Diffusion, vérification, registre de diplômesCréneau 2, 1 h 30 sur machine, en R ou en Python.clairsombreaniméLe chapitre 9 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 9\n← bloc 08Marchés et données de la chaînebloc 10 →Régulation, monnaies de banque centrale, Algérie"
-  },
-  {
-    "objectID": "semaine_06.html",
-    "href": "semaine_06.html",
-    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
-    "section": "",
-    "text": "BLOC06Chapitre 6 du manuelEthereum : contrats, gaz, preuve d'enjeuhauteursemaine 6 sur 10empreinte49c6f055ac160cc19b4425a2d3afa4ec0869310ecda36fb87c4a610f2b800f76précédent1e7dcb4ff1c57750c69d05d4ff93b9c664f4ad35c9327586a3877f89bd8ae8fccontenuun cours de 1 h 30, une séance de TP de 1 h 30, 2 séances complémentairesà lirele chapitre 6 du manuel, page 136"
-  },
-  {
-    "objectID": "semaine_06.html#les-quatre-maillons-du-chapitre",
-    "href": "semaine_06.html#les-quatre-maillons-du-chapitre",
-    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
-    "section": "Les quatre maillons du chapitre",
-    "text": "Les quatre maillons du chapitre\n\n\nMAILLON 1\nque coûte un calcul refait par tous ?\nce que l’on calcule : le gaz d’un contrat réel\n\n\nMAILLON 2\ncomment se fixe le prix du gaz ?\nce que l’on calcule : la règle EIP-1559\n\n\nMAILLON 3\nsécuriser sans électricité ?\nce que l’on calcule : l’émission et le rendement du dépôt\n\n\nMAILLON 4\nle code peut-il remplacer le juge ?\nce que l’on calcule : la perte d’une faille\n\n\nÉTUDE DE CAS\ntrois réformes, 2021–2026\nce que l’on calcule : les frais et l’émission"
-  },
-  {
-    "objectID": "semaine_06.html#le-schéma-de-la-semaine",
-    "href": "semaine_06.html#le-schéma-de-la-semaine",
-    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
-    "section": "Le schéma de la semaine",
-    "text": "Le schéma de la semaine\nLa règle EIP-1559 : le prix de base suit le remplissage des blocs−12.5 %−6.2 %0 %+6.2 %+12.5 %vide0.5cible1.5pleingaz utilisé ÷ gaz ciblevariation du prix de base au bloc suivantbloc vide : −12.5 %bloc plein : +12.5 %Les frais d'une transactiongaz consommé ×(prix de base+ pourboire)Le prix de base est brûlé ;le pourboire va à celuiqui produit le bloc.Prévisible, pas bas.Variation = 12.5 % × (gaz utilisé − cible) ÷ cible : au plus 12.5 % d'un bloc à l'autre.Le prix de base du gaz monte quand les blocs sont pleins, baisse quand ils sont vides."
-  },
-  {
-    "objectID": "semaine_06.html#à-retenir",
-    "href": "semaine_06.html#à-retenir",
-    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
-    "section": "À retenir",
-    "text": "À retenir\n\n\nLe gaz\nFrais = gaz \\(\\times\\) prix du gaz. Écrire en mémoire coûte cher : on le garde pour toujours.\n\n\nEIP-1559\nPrix de base ajusté de 12.5 % au plus, et brûlé. Des frais prévisibles, pas bas.\n\n\nLa preuve d’enjeu\nÉmission \\(166.3\\sqrt S\\) ; équilibre \\(S^*=(166.3/r)^2\\).\n\n\nLe contrat\nEngagement crédible contre rigidité. Oracle. Le code n’est pas le droit."
-  },
-  {
-    "objectID": "semaine_06.html#les-figures-de-la-semaine",
-    "href": "semaine_06.html#les-figures-de-la-semaine",
-    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
-    "section": "Les figures de la semaine",
-    "text": "Les figures de la semaine\nTirées du Beamer et du TP, sur les données réelles du cours.\n\n \nMoyenne mobile sur 30 jours de la part des frais dans le revenu des mineurs. Source : Coin Metrics.\n\n\n \nBleu : demande élastique, le prix rejoint vite 20 gwei. Rouge : demande rigide, il met beaucoup plus de blocs à s’ajuster (Leonardos et al., 2021)."
-  },
-  {
-    "objectID": "semaine_06.html#les-supports-de-la-semaine",
-    "href": "semaine_06.html#les-supports-de-la-semaine",
-    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
-    "section": "Les supports de la semaine",
-    "text": "Les supports de la semaine\nCours — Chapitre 6 : Ethereum : contrats, gaz, preuve d'enjeuCréneau 1, 1 h 30. À préparer : Chapitre 6 ; Solidity, chapitres 1 et 2.clairsombreaniméTP 6 — Un jeton dans Remix, le prix du gazCréneau 2, 1 h 30 sur machine, en R ou en Python. À préparer : Remix ouvert dans le navigateur.clairsombreaniméLe chapitre 6 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 6"
-  },
-  {
-    "objectID": "semaine_06.html#les-séances-complémentaires-de-la-semaine",
-    "href": "semaine_06.html#les-séances-complémentaires-de-la-semaine",
-    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
-    "section": "Les séances complémentaires de la semaine",
-    "text": "Les séances complémentaires de la semaine\nElles prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié.\nSolidity, chapitre 1 : un premier contratSemaine 5 ou 6 : au choixclairsombreaniméSolidity, chapitre 2 : un jeton ERC-20Semaine 6clairsombreanimé\n← bloc 05Bitcoin est-il une monnaie ?bloc 07 →DeFi, stablecoins, tokenisation"
+    "objectID": "parcours.html#la-carte-du-cours",
+    "href": "parcours.html#la-carte-du-cours",
+    "title": "Le parcours en dix blocs",
+    "section": "La carte du cours",
+    "text": "La carte du cours\nLa carte du cours : dix semaines, du problème aux règlesLe problèmeSemaine 1Payer sans tiersLa machineSemaine 2La cryptographieSemaine 3BitcoinSemaine 6EthereumLes incitationsSemaine 4Sécurité, incitationsSemaine 5Une monnaie ?Les marchésSemaine 8Marchés, donnéesSemaine 7DeFi, stablecoinsUsages et règlesSemaine 9ApplicationsSemaine 10Régulation, Algérie\nLe programme du semestre donne les mêmes semaines en tableau, avec les deux créneaux, les durées et la place des séances complémentaires."
   },
   {
     "objectID": "programme.html",
     "href": "programme.html",
     "title": "Programme du semestre",
     "section": "",
-    "text": "Le parcours du semestre, séance par séance : le support à projeter, sa durée, ce qu’il faut préparer. Le module « Économie de la blockchain » en est le fil : dix semaines, chacune avec 1 h 30 de cours et 1 h 30 de TP sur machine. Le cours de Solidity et les séances d’économétrie des crypto-actifs viennent au moment où le manuel en a besoin. Les mémoires se lancent en parallèle, dès les premières semaines.\nHypothèse de calendrier, à adapter à celui de la faculté. Dix semaines, deux créneaux de 1 h 30 par semaine : le cours, puis le TP, en salle machine. Les huit séances complémentaires (Solidity, économétrie) prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié. Les séances Quarto et mémoires s’ajoutent hors module.\nLes Beamer existent en deux thèmes : on projette _clair.pdf (salle éclairée) ou _sombre.pdf. Les chemins partent du dossier blockchain_ea_v01/. Les Beamer propres au M2 EA ont aussi leur présentation animée : 05_animations/&lt;projet&gt;/export/&lt;nom&gt;.html.\n\n\n\n\n\n\n\n\n\n\nÀ faire\nSupport\nDurée\n\n\n\n\nInstaller R 4.6 et RStudio, créer son premier projet\nguide_rstudio.pdf, étapes 1 à 46\n1 h à 1 h 30\n\n\nInstaller Python 3.15.2 et VS Code, créer l’environnement .venv\nguide_vscode.pdf\n1 h à 2 h\n\n\nou installer Python 3.12 et Spyder (voie conda)\nguide_spyder.pdf\n1 h à 2 h\n\n\nLire le livret de remise à niveau, chapitres 1 à 4\napprendre_blockchain.pdf\n1 h\n\n\n\nUn seul des deux langages suffit pour suivre le cours : chaque calcul existe en R et en Python, avec les mêmes nombres. Remix, l’éditeur de Solidity, s’ouvre dans le navigateur : rien à installer.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSem.\nCréneau\nSéance\nSupport\nDurée\nÀ préparer\n\n\n\n\n1\n1\nIntroduction au cours (20 minutes), puis chapitre 1 : payer et coordonner sans tiers de confiance\nbeamer_introduction_clair.pdf ; beamer_chapitre_1_clair.pdf\n1 h 30\nLes guides d’installation\n\n\n1\n2\nTP 1 : registre, double dépense, décentralisation\ntp_semaine_1_clair.pdf\n1 h 30\nChapitre 1 du manuel\n\n\n2\n1\nChapitre 2 : la cryptographie sans peur (empreinte, chaîne, Merkle, signature)\nbeamer_chapitre_2_clair.pdf\n1 h 30\nChapitre 2 ; exercices 1.4 et 1.9\n\n\n2\n2\nTP 2 : empreintes, chaîne, arbre de Merkle\ntp_semaine_2_clair.pdf\n1 h 30\n—\n\n\n3\n1\nChapitre 3 : Bitcoin, pièces, blocs, preuve de travail\nbeamer_chapitre_3_clair.pdf\n1 h 30\nChapitre 3 ; exercice 2.12 (le bloc de genèse)\n\n\n3\n2\nTP 3 : mini-minage, mini-chaîne, bifurcations\ntp_semaine_3_clair.pdf\n1 h 30\n—\n\n\n4\n1\nChapitre 4 : sécurité et incitations (le calcul de Nakamoto, le minage)\nbeamer_chapitre_4_clair.pdf\n1 h 30\nChapitre 4 ; exercices 3.4 et 3.9\n\n\n4\n2\nTP 4 : le calcul de Nakamoto, le minage égoïste, le budget de sécurité\ntp_semaine_4_clair.pdf\n1 h 30\n—\n\n\n5\n1\nChapitre 5 : Bitcoin est-il une monnaie ?\nbeamer_chapitre_5_clair.pdf\n1 h 30\nChapitre 5 ; installer statsmodels\n\n\n5\n2\nTP 5 : Python pour l’économétrie des crypto-actifs\ntp_semaine_5_clair.pdf\n1 h 30\nCours Python, chapitres 5 et 7 (ou R, chapitres 5 et 7)\n\n\n6\n1\nChapitre 6 : Ethereum, contrats, gaz, preuve d’enjeu\nbeamer_chapitre_6_clair.pdf\n1 h 30\nChapitre 6 ; Solidity, chapitres 1 et 2\n\n\n6\n2\nTP 6 : un jeton dans Remix, le prix du gaz\ntp_semaine_6_clair.pdf\n1 h 30\nRemix ouvert dans le navigateur\n\n\n7\n1\nChapitre 7 : DeFi, stablecoins, tokenisation\nbeamer_chapitre_7_clair.pdf\n1 h 30\nChapitre 7 ; Solidity, chapitre 3\n\n\n7\n2\nTP 7 : teneur de marché, perte impermanente, mars 2023\ntp_semaine_7_clair.pdf\n1 h 30\n—\n\n\n8\n1\nChapitre 8 : marchés et données de la chaîne\nbeamer_chapitre_8_clair.pdf\n1 h 30\nChapitre 8 ; économétrie, séance 2\n\n\n8\n2\nTP 8 : GARCH, VaR et VAR sur Coin Metrics\ntp_semaine_8_clair.pdf\n1 h 30\n—\n\n\n9\n1\nChapitre 9 : applications (information, plateformes, adoption)\nbeamer_chapitre_9_clair.pdf\n1 h 30\nChapitre 9 ; choisir un sujet de mémoire (annexe F)\n\n\n9\n2\nTP 9 : diffusion, vérification, registre de diplômes\ntp_semaine_9_clair.pdf\n1 h 30\n—\n\n\n10\n1\nChapitre 10 : régulation, monnaies de banque centrale, Algérie\nbeamer_chapitre_10_clair.pdf\n1 h 30\nChapitre 10 ; économétrie, séance 4\n\n\n10\n2\nTP 10 : étude d’événements, placebo ; présentation des projets\ntp_semaine_10_clair.pdf\n1 h 30\nCinq minutes sur son projet de mémoire\n\n\n\nChaque chapitre du manuel tient en une semaine : le cours pose quatre questions, chacune avec un exemple chiffré à la main ; le TP refait les calculs en R ou en Python, puis les applique aux données réelles (Coin Metrics, mempool.space). Les exercices de chaque chapitre (douze, corrigés en fin de chapitre) se font en TD ou à la maison.\n\n\n\n\n\n\n\n\n\n\n\n\nQuand\nSéance\nSupport\nDurée\n\n\n\n\nSemaine 5\nÉconométrie, séance 1 : faits stylisés et stationnarité\nfaits_stylises_clair.pdf\n1 h 30\n\n\nSemaine 5 ou 6\nSolidity, chapitre 1 : un premier contrat\nsolidity_ch1_premier_contrat_clair.pdf\n1 h 30\n\n\nSemaine 6\nSolidity, chapitre 2 : un jeton ERC-20\nsolidity_ch2_jeton_clair.pdf\n1 h 30\n\n\nSemaine 7\nSolidity, chapitre 3 : des contrats économiques (séquestre, enchère, vote)\nsolidity_ch3_contrats_clair.pdf\n1 h 30\n\n\nSemaine 7\nÉconométrie, séance 2 : volatilité et risque\nvolatilite_risque_clair.pdf\n1 h 30\n\n\nSemaine 8\nSolidity, chapitre 4 : sécurité et coût\nsolidity_ch4_securite_clair.pdf\n1 h 30\n\n\nSemaine 8\nÉconométrie, séance 3 : dynamiques jointes\ndynamiques_jointes_clair.pdf\n1 h 30\n\n\nSemaine 10\nÉconométrie, séance 4 : événements et causalité\nevenements_causalite_clair.pdf\n1 h 30\n\n\n\nLe cours de Solidity prépare le TP 6 : les chapitres 1 et 2 écrivent le jeton que le TP déploie dans Remix. Les chapitres 3 et 4 accompagnent les chapitres 7 et 9 du manuel. Le TP de Solidity solidity_tp.pdf (une cagnotte de quartier : financer un bien public par un contrat) se fait après le chapitre 4, en autonomie.\nLes séances d’économétrie suivent le manuel : la séance 1 prolonge le TP 5 ; les séances 2 et 3 préparent le TP 8 ; la séance 4 prépare le TP 10.\n\n\n\n\n\n\n\n\n\n\n\n\nQuand\nSéance\nSupport\nDurée\n\n\n\n\nSemaine 2\nÉcrire avec Quarto : un rapport PDF et une présentation Beamer, avec R et Python (les trois spécialités)\nguide_rstudio_beamer_clair.pdf, étapes 47 à 61 ; manuel guide_rstudio.pdf, chapitres 9 à 13 ; projet modèle premier_projet/\n1 h 30\n\n\nSemaine 2 ou 3\nChoisir son thème de mémoire (les trois spécialités)\nthemes_memoires_beamer_clair.pdf ; polycopié themes_memoires.pdf\n1 h 30\n\n\nSemaine 3 ou 4\nLe mémoire « projet d’entreprise » (Startup ou PME) et les quatre projets du M2 EA\nguide_projet_entreprise_beamer_clair.pdf ; guide et gabarit\n1 h 30\n\n\n\nLa séance Quarto vient tôt : les comptes rendus de TP, les projets de la semaine 10 et le mémoire s’écrivent ensuite en Quarto. Le guide RStudio est le même pour les Master 2 EQS, EA et FCI.\nLes quatre projets d’entreprise du M2 EA sont des registres sans jeton : la loi n° 25-10 du 24 juillet 2025 interdit les actifs virtuels, pas les registres. Le dépôt auprès de la cellule d’orientation se fait en octobre et novembre (date fixée par l’université), avec l’avis écrit de l’incubateur : la seconde séance doit le précéder.\n\n\n\n\nManuel (manuel_v01.pdf) : la référence de chaque séance de cours ; dix chapitres, douze exercices corrigés par chapitre, des sujets de mémoire sur l’Algérie (annexe F).\n« Du White Paper de Nakamoto à l’économie de la blockchain » (white_paper.pdf et son Beamer) : le texte de 2008, section par section ; à lire pendant les semaines 2 à 4. Ses quatorze TP en Python prolongent les TP 2 à 4.\n« Apprendre la blockchain » (apprendre_blockchain.pdf) : la remise à niveau, avant la semaine 1 ; on y revient quand une brique technique manque.\nCours Solidity (01_langages/solidity/) : le polycopié solidity_polycopie.pdf reprend les quatre chapitres, avec les exercices et leurs corrigés ; chaque contrat y est compilé et exécuté.\nCours R et Python (01_langages/r/, 01_langages/python/) : la remise à niveau, en autonomie. Les chapitres 5 (data.frame, pandas) et 7 (lm, statsmodels) préparent le TP 5. Le TP de 2 h python_tp_2h_clair.pdf est le point de départ de qui n’a jamais écrit de Python.\n« Relation fondamentale » (relation_fondamentale.pdf) : le document de cadrage qui relie l’économétrie, l’apprentissage automatique et le deep learning ; à lire avant la séance 1 d’économétrie.\n\n\n\n\n\n\n\nBloc\nSéances\nHeures\n\n\n\n\nÉconomie de la blockchain : cours\n10\n15 h\n\n\nÉconomie de la blockchain : TP\n10\n15 h\n\n\nSolidity\n4\n6 h\n\n\nÉconométrie des crypto-actifs\n4\n6 h\n\n\nQuarto et mémoires (hors module)\n3\n4 h 30"
+    "text": "Le parcours du semestre, séance par séance : le support à projeter, sa durée, ce qu’il faut préparer. Le module « Économie de la blockchain » en est le fil : dix semaines, chacune avec 1 h 30 de cours et 1 h 30 de TP sur machine. Le cours de Solidity et les séances d’économétrie des crypto-actifs viennent au moment où le manuel en a besoin. Les mémoires se lancent en parallèle, dès les premières semaines.\nHypothèse de calendrier, à adapter à celui de la faculté. Dix semaines, deux créneaux de 1 h 30 par semaine : le cours, puis le TP, en salle machine. Les huit séances complémentaires (Solidity, économétrie) prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié. Les séances Quarto et mémoires s’ajoutent hors module.\nLes Beamer existent en deux thèmes : on projette _clair.pdf (salle éclairée) ou _sombre.pdf. Les Beamer propres au M2 EA ont aussi leur présentation animée : le bouton « animé » des pages de semaine.\n\n\n\n\n\n\n\n\n\n\nÀ faire\nSupport\nDurée\n\n\n\n\nInstaller R 4.6 et RStudio, créer son premier projet\nguide_rstudio.pdf, étapes 1 à 46\n1 h à 1 h 30\n\n\nInstaller Python 3.15.2 et VS Code, créer l’environnement .venv\nguide_vscode.pdf\n1 h à 2 h\n\n\nou installer Python 3.12 et Spyder (voie conda)\nguide_spyder.pdf\n1 h à 2 h\n\n\nLire le livret de remise à niveau, chapitres 1 à 4\napprendre_blockchain.pdf\n1 h\n\n\n\nUn seul des deux langages suffit pour suivre le cours : chaque calcul existe en R et en Python, avec les mêmes nombres. Remix, l’éditeur de Solidity, s’ouvre dans le navigateur : rien à installer.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSem.\nCréneau\nSéance\nSupport\nDurée\nÀ préparer\n\n\n\n\n1\n1\nIntroduction au cours (20 minutes), puis chapitre 1 : payer et coordonner sans tiers de confiance\nbeamer_introduction_clair.pdf ; beamer_chapitre_1_clair.pdf\n1 h 30\nLes guides d’installation\n\n\n1\n2\nTP 1 : registre, double dépense, décentralisation\ntp_semaine_1_clair.pdf\n1 h 30\nChapitre 1 du manuel\n\n\n2\n1\nChapitre 2 : la cryptographie sans peur (empreinte, chaîne, Merkle, signature)\nbeamer_chapitre_2_clair.pdf\n1 h 30\nChapitre 2 ; exercices 1.4 et 1.9\n\n\n2\n2\nTP 2 : empreintes, chaîne, arbre de Merkle\ntp_semaine_2_clair.pdf\n1 h 30\n—\n\n\n3\n1\nChapitre 3 : Bitcoin, pièces, blocs, preuve de travail\nbeamer_chapitre_3_clair.pdf\n1 h 30\nChapitre 3 ; exercice 2.12 (le bloc de genèse)\n\n\n3\n2\nTP 3 : mini-minage, mini-chaîne, bifurcations\ntp_semaine_3_clair.pdf\n1 h 30\n—\n\n\n4\n1\nChapitre 4 : sécurité et incitations (le calcul de Nakamoto, le minage)\nbeamer_chapitre_4_clair.pdf\n1 h 30\nChapitre 4 ; exercices 3.4 et 3.9\n\n\n4\n2\nTP 4 : le calcul de Nakamoto, le minage égoïste, le budget de sécurité\ntp_semaine_4_clair.pdf\n1 h 30\n—\n\n\n5\n1\nChapitre 5 : Bitcoin est-il une monnaie ?\nbeamer_chapitre_5_clair.pdf\n1 h 30\nChapitre 5 ; installer statsmodels\n\n\n5\n2\nTP 5 : Python pour l’économétrie des crypto-actifs\ntp_semaine_5_clair.pdf\n1 h 30\nCours Python, chapitres 5 et 7 (ou R, chapitres 5 et 7)\n\n\n6\n1\nChapitre 6 : Ethereum, contrats, gaz, preuve d’enjeu\nbeamer_chapitre_6_clair.pdf\n1 h 30\nChapitre 6 ; Solidity, chapitres 1 et 2\n\n\n6\n2\nTP 6 : un jeton dans Remix, le prix du gaz\ntp_semaine_6_clair.pdf\n1 h 30\nRemix ouvert dans le navigateur\n\n\n7\n1\nChapitre 7 : DeFi, stablecoins, tokenisation\nbeamer_chapitre_7_clair.pdf\n1 h 30\nChapitre 7 ; Solidity, chapitre 3\n\n\n7\n2\nTP 7 : teneur de marché, perte impermanente, mars 2023\ntp_semaine_7_clair.pdf\n1 h 30\n—\n\n\n8\n1\nChapitre 8 : marchés et données de la chaîne\nbeamer_chapitre_8_clair.pdf\n1 h 30\nChapitre 8 ; économétrie, séance 2\n\n\n8\n2\nTP 8 : GARCH, VaR et VAR sur Coin Metrics\ntp_semaine_8_clair.pdf\n1 h 30\n—\n\n\n9\n1\nChapitre 9 : applications (information, plateformes, adoption)\nbeamer_chapitre_9_clair.pdf\n1 h 30\nChapitre 9 ; choisir un sujet de mémoire (annexe F)\n\n\n9\n2\nTP 9 : diffusion, vérification, registre de diplômes\ntp_semaine_9_clair.pdf\n1 h 30\n—\n\n\n10\n1\nChapitre 10 : régulation, monnaies de banque centrale, Algérie\nbeamer_chapitre_10_clair.pdf\n1 h 30\nChapitre 10 ; économétrie, séance 4\n\n\n10\n2\nTP 10 : étude d’événements, placebo ; présentation des projets\ntp_semaine_10_clair.pdf\n1 h 30\nCinq minutes sur son projet de mémoire\n\n\n\nChaque chapitre du manuel tient en une semaine : le cours pose quatre questions, chacune avec un exemple chiffré à la main ; le TP refait les calculs en R ou en Python, puis les applique aux données réelles (Coin Metrics, mempool.space). Les exercices de chaque chapitre (douze, corrigés en fin de chapitre) se font en TD ou à la maison.\n\n\n\n\n\n\n\n\n\n\n\n\nQuand\nSéance\nSupport\nDurée\n\n\n\n\nSemaine 5\nÉconométrie, séance 1 : faits stylisés et stationnarité\nfaits_stylises_clair.pdf\n1 h 30\n\n\nSemaine 5 ou 6\nSolidity, chapitre 1 : un premier contrat\nsolidity_ch1_premier_contrat_clair.pdf\n1 h 30\n\n\nSemaine 6\nSolidity, chapitre 2 : un jeton ERC-20\nsolidity_ch2_jeton_clair.pdf\n1 h 30\n\n\nSemaine 7\nSolidity, chapitre 3 : des contrats économiques (séquestre, enchère, vote)\nsolidity_ch3_contrats_clair.pdf\n1 h 30\n\n\nSemaine 7\nÉconométrie, séance 2 : volatilité et risque\nvolatilite_risque_clair.pdf\n1 h 30\n\n\nSemaine 8\nSolidity, chapitre 4 : sécurité et coût\nsolidity_ch4_securite_clair.pdf\n1 h 30\n\n\nSemaine 8\nÉconométrie, séance 3 : dynamiques jointes\ndynamiques_jointes_clair.pdf\n1 h 30\n\n\nSemaine 10\nÉconométrie, séance 4 : événements et causalité\nevenements_causalite_clair.pdf\n1 h 30\n\n\n\nLe cours de Solidity prépare le TP 6 : les chapitres 1 et 2 écrivent le jeton que le TP déploie dans Remix. Les chapitres 3 et 4 accompagnent les chapitres 7 et 9 du manuel. Le TP de Solidity solidity_tp.pdf (une cagnotte de quartier : financer un bien public par un contrat) se fait après le chapitre 4, en autonomie.\nLes séances d’économétrie suivent le manuel : la séance 1 prolonge le TP 5 ; les séances 2 et 3 préparent le TP 8 ; la séance 4 prépare le TP 10.\n\n\n\n\n\n\n\n\n\n\n\n\nQuand\nSéance\nSupport\nDurée\n\n\n\n\nSemaine 2\nÉcrire avec Quarto : un rapport PDF et une présentation Beamer, avec R et Python (les trois spécialités)\nguide_rstudio_beamer_clair.pdf, étapes 47 à 61 ; manuel guide_rstudio.pdf, chapitres 9 à 13 ; projet modèle premier_projet/\n1 h 30\n\n\nSemaine 2 ou 3\nChoisir son thème de mémoire (les trois spécialités)\nthemes_memoires_beamer_clair.pdf ; polycopié themes_memoires.pdf\n1 h 30\n\n\nSemaine 3 ou 4\nLe mémoire « projet d’entreprise » (Startup ou PME) et les quatre projets du M2 EA\nguide_projet_entreprise_beamer_clair.pdf ; guide et gabarit\n1 h 30\n\n\n\nLa séance Quarto vient tôt : les comptes rendus de TP, les projets de la semaine 10 et le mémoire s’écrivent ensuite en Quarto. Le guide RStudio est le même pour les Master 2 EQS, EA et FCI.\nLes quatre projets d’entreprise du M2 EA sont des registres sans jeton : la loi n° 25-10 du 24 juillet 2025 interdit les actifs virtuels, pas les registres. Le dépôt auprès de la cellule d’orientation se fait en octobre et novembre (date fixée par l’université), avec l’avis écrit de l’incubateur : la seconde séance doit le précéder.\n\n\n\n\nManuel (manuel_v01.pdf) : la référence de chaque séance de cours ; dix chapitres, douze exercices corrigés par chapitre, des sujets de mémoire sur l’Algérie (annexe F).\n« Du White Paper de Nakamoto à l’économie de la blockchain » (white_paper.pdf et son Beamer) : le texte de 2008, section par section ; à lire pendant les semaines 2 à 4. Ses quatorze TP en Python prolongent les TP 2 à 4.\n« Apprendre la blockchain » (apprendre_blockchain.pdf) : la remise à niveau, avant la semaine 1 ; on y revient quand une brique technique manque.\nCours Solidity (01_langages/solidity/) : le polycopié solidity_polycopie.pdf reprend les quatre chapitres, avec les exercices et leurs corrigés ; chaque contrat y est compilé et exécuté.\nCours R et Python (01_langages/r/, 01_langages/python/) : la remise à niveau, en autonomie. Les chapitres 5 (data.frame, pandas) et 7 (lm, statsmodels) préparent le TP 5. Le TP de 2 h python_tp_2h_clair.pdf est le point de départ de qui n’a jamais écrit de Python.\n« Relation fondamentale » (relation_fondamentale.pdf) : le document de cadrage qui relie l’économétrie, l’apprentissage automatique et le deep learning ; à lire avant la séance 1 d’économétrie.\n\n\n\n\n\n\n\nBloc\nSéances\nHeures\n\n\n\n\nÉconomie de la blockchain : cours\n10\n15 h\n\n\nÉconomie de la blockchain : TP\n10\n15 h\n\n\nSolidity\n4\n6 h\n\n\nÉconométrie des crypto-actifs\n4\n6 h\n\n\nQuarto et mémoires (hors module)\n3\n4 h 30"
   },
   {
     "objectID": "programme.html#avant-la-première-séance-en-autonomie",
@@ -490,65 +168,387 @@
     "text": "Bloc\nSéances\nHeures\n\n\n\n\nÉconomie de la blockchain : cours\n10\n15 h\n\n\nÉconomie de la blockchain : TP\n10\n15 h\n\n\nSolidity\n4\n6 h\n\n\nÉconométrie des crypto-actifs\n4\n6 h\n\n\nQuarto et mémoires (hors module)\n3\n4 h 30"
   },
   {
-    "objectID": "parcours.html",
-    "href": "parcours.html",
-    "title": "Le parcours en dix blocs",
+    "objectID": "semaine_06.html",
+    "href": "semaine_06.html",
+    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
     "section": "",
-    "text": "Dix semaines, dix blocs. Chacun suit le même plan : la question du chapitre, quatre maillons (une idée, un calcul), un schéma, ce qu’il faut retenir, puis les supports : le Beamer du cours, celui du TP, le chapitre du manuel."
+    "text": "BLOC06Chapitre 6 du manuelEthereum : contrats, gaz, preuve d'enjeuhauteursemaine 6 sur 10empreinte49c6f055ac160cc19b4425a2d3afa4ec0869310ecda36fb87c4a610f2b800f76précédent1e7dcb4ff1c57750c69d05d4ff93b9c664f4ad35c9327586a3877f89bd8ae8fccontenuun cours de 1 h 30, une séance de TP de 1 h 30, 2 séances complémentairesà lirele chapitre 6 du manuel, page 136"
   },
   {
-    "objectID": "parcours.html#la-carte-du-cours",
-    "href": "parcours.html#la-carte-du-cours",
-    "title": "Le parcours en dix blocs",
-    "section": "La carte du cours",
-    "text": "La carte du cours\nLa carte du cours : dix semaines, du problème aux règlesLe problèmeSemaine 1Payer sans tiersLa machineSemaine 2La cryptographieSemaine 3BitcoinSemaine 6EthereumLes incitationsSemaine 4Sécurité, incitationsSemaine 5Une monnaie ?Les marchésSemaine 8Marchés, donnéesSemaine 7DeFi, stablecoinsUsages et règlesSemaine 9ApplicationsSemaine 10Régulation, Algérie\nLe programme du semestre donne les mêmes semaines en tableau, avec les deux créneaux, les durées et la place des séances complémentaires."
+    "objectID": "semaine_06.html#les-quatre-maillons-du-chapitre",
+    "href": "semaine_06.html#les-quatre-maillons-du-chapitre",
+    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
+    "section": "Les quatre maillons du chapitre",
+    "text": "Les quatre maillons du chapitre\n\n\nMAILLON 1\nque coûte un calcul refait par tous ?\nce que l’on calcule : le gaz d’un contrat réel\n\n\nMAILLON 2\ncomment se fixe le prix du gaz ?\nce que l’on calcule : la règle EIP-1559\n\n\nMAILLON 3\nsécuriser sans électricité ?\nce que l’on calcule : l’émission et le rendement du dépôt\n\n\nMAILLON 4\nle code peut-il remplacer le juge ?\nce que l’on calcule : la perte d’une faille\n\n\nÉTUDE DE CAS\ntrois réformes, 2021–2026\nce que l’on calcule : les frais et l’émission"
+  },
+  {
+    "objectID": "semaine_06.html#le-schéma-de-la-semaine",
+    "href": "semaine_06.html#le-schéma-de-la-semaine",
+    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
+    "section": "Le schéma de la semaine",
+    "text": "Le schéma de la semaine\nLa règle EIP-1559 : le prix de base suit le remplissage des blocs−12.5 %−6.2 %0 %+6.2 %+12.5 %vide0.5cible1.5pleingaz utilisé ÷ gaz ciblevariation du prix de base au bloc suivantbloc vide : −12.5 %bloc plein : +12.5 %Les frais d'une transactiongaz consommé ×(prix de base+ pourboire)Le prix de base est brûlé ;le pourboire va à celuiqui produit le bloc.Prévisible, pas bas.Variation = 12.5 % × (gaz utilisé − cible) ÷ cible : au plus 12.5 % d'un bloc à l'autre.Le prix de base du gaz monte quand les blocs sont pleins, baisse quand ils sont vides."
+  },
+  {
+    "objectID": "semaine_06.html#à-retenir",
+    "href": "semaine_06.html#à-retenir",
+    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
+    "section": "À retenir",
+    "text": "À retenir\n\n\nLe gaz\nFrais = gaz \\(\\times\\) prix du gaz. Écrire en mémoire coûte cher : on le garde pour toujours.\n\n\nEIP-1559\nPrix de base ajusté de 12.5 % au plus, et brûlé. Des frais prévisibles, pas bas.\n\n\nLa preuve d’enjeu\nÉmission \\(166.3\\sqrt S\\) ; équilibre \\(S^*=(166.3/r)^2\\).\n\n\nLe contrat\nEngagement crédible contre rigidité. Oracle. Le code n’est pas le droit."
+  },
+  {
+    "objectID": "semaine_06.html#les-figures-de-la-semaine",
+    "href": "semaine_06.html#les-figures-de-la-semaine",
+    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
+    "section": "Les figures de la semaine",
+    "text": "Les figures de la semaine\nTirées du Beamer et du TP, sur les données réelles du cours.\n\n \nLes frais par transaction. Moyenne sur 30 jours, échelle log. Traits : EIP-1559, The Merge, blobs. Source : Coin Metrics, situation au 23 mai 2026.\n\n\n \nTP 6, corrigé 3. Bleu : demande élastique, le prix rejoint vite 20 gwei. Rouge : demande rigide, il met beaucoup plus de blocs à s’ajuster (Leonardos et al., 2021)."
+  },
+  {
+    "objectID": "semaine_06.html#les-supports-de-la-semaine",
+    "href": "semaine_06.html#les-supports-de-la-semaine",
+    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
+    "section": "Les supports de la semaine",
+    "text": "Les supports de la semaine\nCours — Chapitre 6 : Ethereum : contrats, gaz, preuve d'enjeuCréneau 1, 1 h 30. À préparer : Chapitre 6 ; Solidity, chapitres 1 et 2.clairsombreaniméTP 6 — Un jeton dans Remix, le prix du gazCréneau 2, 1 h 30 sur machine, en R ou en Python. À préparer : Remix ouvert dans le navigateur.clairsombreaniméLe chapitre 6 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 6"
+  },
+  {
+    "objectID": "semaine_06.html#les-séances-complémentaires-de-la-semaine",
+    "href": "semaine_06.html#les-séances-complémentaires-de-la-semaine",
+    "title": "Semaine 6 — Ethereum : contrats, gaz, preuve d’enjeu",
+    "section": "Les séances complémentaires de la semaine",
+    "text": "Les séances complémentaires de la semaine\nElles prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié.\nSolidity, chapitre 1 : un premier contratSemaine 5 ou 6 : au choixclairsombreaniméSolidity, chapitre 2 : un jeton ERC-20Semaine 6clairsombreanimé\n← bloc 05Bitcoin est-il une monnaie ?bloc 07 →DeFi, stablecoins, tokenisation"
+  },
+  {
+    "objectID": "semaine_09.html",
+    "href": "semaine_09.html",
+    "title": "Semaine 9 — Applications : information, plateformes, adoption",
+    "section": "",
+    "text": "BLOC09Chapitre 9 du manuelApplications : information, plateformes, adoptionhauteursemaine 9 sur 10empreinte9fd3026291eff152ebfb1e51fa58a538c16f5ce605eeebcbf8d6739391b9fa17précédent1eb98cb7e2b43f456ebc60f5b77a6dd86609df3ac8efb2069a7b5cdf96162bf3contenuun cours de 1 h 30, une séance de TP de 1 h 30à lirele chapitre 9 du manuel, page 210\nTrois outils d’économiste suffisent pour répondre."
+  },
+  {
+    "objectID": "semaine_09.html#les-quatre-maillons-du-chapitre",
+    "href": "semaine_09.html#les-quatre-maillons-du-chapitre",
+    "title": "Semaine 9 — Applications : information, plateformes, adoption",
+    "section": "Les quatre maillons du chapitre",
+    "text": "Les quatre maillons du chapitre\n\n\nMAILLON 1\nla valeur de l’information\nce qu’il dit : quand un registre crée de la valeur\n\n\nMAILLON 2\nl’économie des plateformes\nce qu’il dit : pourquoi rassembler est difficile\n\n\nMAILLON 3\nla diffusion des innovations\nce qu’il dit : à quel rythme une technologie s’étend\n\n\nMAILLON 4\nle critère de la numérisation\nce qu’il dit : trier les secteurs\n\n\nÉTUDE DE CAS\nle modèle de Bass sur Bitcoin\nce qu’il dit : combien d’utilisateurs, au bout du compte ?"
+  },
+  {
+    "objectID": "semaine_09.html#le-schéma-de-la-semaine",
+    "href": "semaine_09.html#le-schéma-de-la-semaine",
+    "title": "Semaine 9 — Applications : information, plateformes, adoption",
+    "section": "Le schéma de la semaine",
+    "text": "Le schéma de la semaine\nLe modèle de Bass : la diffusion d'une innovation (p = 0.03, q = 0.38)0 %25 %50 %75 %100 %048121620années depuis le lancementpart du marché potentiel Mpic : t* = ln(q/p)/(p+q) ≈ 6.2 ansadoptants cumulés F(t)nouveaux adoptants (échelle relative)p : l'innovationceux qui adoptent seulsq : l'imitationceux qui suivent les autresM : le plafondcombien, au bout du compte ?Le piègeM s'estime mal avant le picValeurs de p et q de l'exemple du chapitre 9 ; les estimations sur Bitcoin sont dans le chapitre et le TP 9.Le modèle de Bass : innovateurs (p) et imitateurs (q)."
+  },
+  {
+    "objectID": "semaine_09.html#à-retenir",
+    "href": "semaine_09.html#à-retenir",
+    "title": "Semaine 9 — Applications : information, plateformes, adoption",
+    "section": "À retenir",
+    "text": "À retenir\n\n\nL’information\n\\(W(c)=(\\gamma Q-c)^2/(2\\gamma Q)\\). Le registre garde la mesure, il ne la fait pas.\n\n\nLes plateformes\nL’œuf et la poule. Les prix des deux côtés sont liés.\n\n\nLa diffusion\nCourbe en S ; le plafond n’est connu qu’après le pic.\n\n\nLes secteurs\nD’abord la numérisation. La blockchain quand aucun tiers n’est accepté."
+  },
+  {
+    "objectID": "semaine_09.html#la-figure-de-la-semaine",
+    "href": "semaine_09.html#la-figure-de-la-semaine",
+    "title": "Semaine 9 — Applications : information, plateformes, adoption",
+    "section": "La figure de la semaine",
+    "text": "La figure de la semaine\nTirées du Beamer, sur les données réelles du cours.\n\n \nUn plafond qui recule. Courbes de Bass estimées sur tout l’échantillon (trait plein) et jusqu’à fin 2020 (tirets). Source : Coin Metrics."
+  },
+  {
+    "objectID": "semaine_09.html#les-supports-de-la-semaine",
+    "href": "semaine_09.html#les-supports-de-la-semaine",
+    "title": "Semaine 9 — Applications : information, plateformes, adoption",
+    "section": "Les supports de la semaine",
+    "text": "Les supports de la semaine\nCours — Chapitre 9 : Applications : information, plateformes, adoptionCréneau 1, 1 h 30. À préparer : Chapitre 9 ; choisir un sujet de mémoire (annexe F).clairsombreaniméTP 9 — Diffusion, vérification, registre de diplômesCréneau 2, 1 h 30 sur machine, en R ou en Python.clairsombreaniméLe chapitre 9 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 9\n← bloc 08Marchés et données de la chaînebloc 10 →Régulation, monnaies de banque centrale, Algérie"
+  },
+  {
+    "objectID": "semaine_10.html",
+    "href": "semaine_10.html",
+    "title": "Semaine 10 — Régulation, monnaies de banque centrale, Algérie",
+    "section": "",
+    "text": "BLOC10Chapitre 10 du manuelRégulation, monnaies de banque centrale, Algériehauteursemaine 10 sur 10empreintee0d380598399a9c8c9c283592103bfb8b24e293362913af63f740727678433afprécédent9fd3026291eff152ebfb1e51fa58a538c16f5ce605eeebcbf8d6739391b9fa17contenuun cours de 1 h 30, une séance de TP de 1 h 30, 1 séance complémentaireà lirele chapitre 10 du manuel, page 234\nTrois réponses coexistent : encadrer (Europe, États-Unis, bientôt le Maroc), interdire (Chine, Algérie), concurrencer par une monnaie de banque centrale. Situation au 30 novembre 2026 : chaque affirmation sur le droit porte sa date."
+  },
+  {
+    "objectID": "semaine_10.html#le-schéma-de-la-semaine",
+    "href": "semaine_10.html#le-schéma-de-la-semaine",
+    "title": "Semaine 10 — Régulation, monnaies de banque centrale, Algérie",
+    "section": "Le schéma de la semaine",
+    "text": "Le schéma de la semaine\nInterdire, encadrer, concurrencer : quatre cadres juridiques (situation au 30 novembre 2026)InterdireEncadrerConcurrencerAlgérieloi n° 25-10 du 24 juillet 2025 :interdit d'émettre, d'acheter,de vendre, de détenir,d'utiliser, de minerChineinterdictionUnion européenneMiCA, applicable depuis le30 décembre 2024 : agrément,réserves des stablecoinsÉtats-Unisloi GENIUS du 18 juillet 2025sur les stablecoins ; CLARITYa échoué au Sénat (15 sept. 2026)Marocavant-projet n° 42.25, publiéle 31 octobre 2025 : agréments,sans cours légalBanques centralesémettre une monnaie numériquede banque centrale (MNBC) ;elle réussit par l'usageDissuasion = probabilité × sanction. Une interdiction rend l'activité discrète, donc difficile à mesurer.Trois réponses au même phénomène ; chaque affirmation sur le droit porte sa date."
+  },
+  {
+    "objectID": "semaine_10.html#à-retenir",
+    "href": "semaine_10.html#à-retenir",
+    "title": "Semaine 10 — Régulation, monnaies de banque centrale, Algérie",
+    "section": "À retenir",
+    "text": "À retenir\n\n\nRisques et normes\nMême activité, même règle. Bâle : un euro de capital par euro de bitcoin.\n\n\nEncadrer ou interdire\nDissuasion = probabilité \\(\\times\\) sanction. L’interdiction rend l’activité discrète inobservable.\n\n\nStablecoins et MNBC\nLe seigneuriage part à l’émetteur. Une MNBC réussit par l’usage.\n\n\nL’Algérie\nLe moteur de la demande de dollars est l’écart de change."
+  },
+  {
+    "objectID": "semaine_10.html#les-supports-de-la-semaine",
+    "href": "semaine_10.html#les-supports-de-la-semaine",
+    "title": "Semaine 10 — Régulation, monnaies de banque centrale, Algérie",
+    "section": "Les supports de la semaine",
+    "text": "Les supports de la semaine\nCours — Chapitre 10 : Régulation, monnaies de banque centrale, AlgérieCréneau 1, 1 h 30. À préparer : Chapitre 10 ; économétrie, séance 4.clairsombreaniméTP 10 — Étude d'événements, placebo, projetsCréneau 2, 1 h 30 sur machine, en R ou en Python. À préparer : Cinq minutes sur son projet de mémoire.clairsombreaniméLe chapitre 10 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 10"
+  },
+  {
+    "objectID": "semaine_10.html#les-séances-complémentaires-de-la-semaine",
+    "href": "semaine_10.html#les-séances-complémentaires-de-la-semaine",
+    "title": "Semaine 10 — Régulation, monnaies de banque centrale, Algérie",
+    "section": "Les séances complémentaires de la semaine",
+    "text": "Les séances complémentaires de la semaine\nElles prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié.\nÉconométrie, séance 4 : événements et causalitéSemaine 10clairsombreanimé\n← bloc 09Applications : information, plateformes, adoptionet ensuite →Le mémoire"
+  },
+  {
+    "objectID": "semaine_01.html",
+    "href": "semaine_01.html",
+    "title": "Semaine 1 — Payer et coordonner sans tiers de confiance",
+    "section": "",
+    "text": "BLOC01Chapitre 1 du manuelPayer et coordonner sans tiers de confiancehauteursemaine 1 sur 10empreinte36fa5a42c3fe62646b36959440ceac98383e6f3dd1bb64a79d6f0ab87dfcb85dprécédentf6844cd5ebbfdcbd462f055a346f7208f40bfe7cbe5d64c70c13b1d2c8ca5656contenuun cours de 1 h 30, une séance de TP de 1 h 30à lirele chapitre 1 du manuel, page 8\nUne blockchain permet à des personnes qui ne se font pas confiance de tenir un registre commun, sans le confier à l’une d’elles. L’économiste demande : quel coût baisse-t-elle, pour qui, et à quel prix ?"
+  },
+  {
+    "objectID": "semaine_01.html#le-schéma-de-la-semaine",
+    "href": "semaine_01.html#le-schéma-de-la-semaine",
+    "title": "Semaine 1 — Payer et coordonner sans tiers de confiance",
+    "section": "Le schéma de la semaine",
+    "text": "Le schéma de la semaine\nFaut-il une blockchain ? Trois questions, dans l'ordrePlusieurs acteursécrivent-ils ?Un tiers acceptablepar tous ?Les écrivainssont-ils connus ?ouinonnonouiouinonUne base de donnéessignée par l'auteurex. : le ministère signe les diplômesLe tiers suffitpas besoin de chaîneex. : une banque, un notaireChaîne à permissiondes membres connusex. : 40 coopératives d'huile d'oliveChaîne sans permissionouverte à tousex. : paiements entre inconnusUne blockchain n'apporte quelque chose que si plusieurs acteurs écrivent, ne se font pas confiance,et qu'aucun tiers n'est acceptable par tous (Wüst et Gervais, 2018).Les trois questions du chapitre 1, dans l'ordre, et les trois projets de la séance."
+  },
+  {
+    "objectID": "semaine_01.html#à-retenir",
+    "href": "semaine_01.html#à-retenir",
+    "title": "Semaine 1 — Payer et coordonner sans tiers de confiance",
+    "section": "À retenir",
+    "text": "À retenir\n\n\nLe coût de la confiance\nUn échange a lieu si \\(V&gt;c_v+c_r+c_0\\). Le surplus croît comme le carré de la baisse de \\(c_v\\).\n\n\nLa double dépense\nIl faut un ordre commun des paiements, choisi par consensus.\n\n\nLa décentralisation\nNakamoto : combien d’acteurs pour dépasser 50 %. HHI : somme des carrés des parts.\n\n\nLa pertinence\nPlusieurs écrivains, pas de confiance, pas de tiers : sinon, une base de données suffit."
+  },
+  {
+    "objectID": "semaine_01.html#la-figure-de-la-semaine",
+    "href": "semaine_01.html#la-figure-de-la-semaine",
+    "title": "Semaine 1 — Payer et coordonner sans tiers de confiance",
+    "section": "La figure de la semaine",
+    "text": "La figure de la semaine\nTirées du Beamer, sur les données réelles du cours.\n\n \nLes parts des groupes de mineurs. Les dix premiers groupes, semaine qui précède le 27 septembre 2026. Source : mempool.space."
+  },
+  {
+    "objectID": "semaine_01.html#les-supports-de-la-semaine",
+    "href": "semaine_01.html#les-supports-de-la-semaine",
+    "title": "Semaine 1 — Payer et coordonner sans tiers de confiance",
+    "section": "Les supports de la semaine",
+    "text": "Les supports de la semaine\nIntroduction au coursLes 20 premières minutes du créneau 1 : le cours, ses outils, son cadre légal.clairsombreaniméCours — Chapitre 1 : Payer et coordonner sans tiers de confianceCréneau 1, 1 h 30. À préparer : Les guides d'installation.clairsombreaniméTP 1 — Registre, double dépense, décentralisationCréneau 2, 1 h 30 sur machine, en R ou en Python. À préparer : Chapitre 1 du manuel.clairsombreaniméLe chapitre 1 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 1\n← la chaîneLe parcours en dix blocsbloc 02 →La cryptographie sans peur"
+  },
+  {
+    "objectID": "semaine_07.html",
+    "href": "semaine_07.html",
+    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
+    "section": "",
+    "text": "BLOC07Chapitre 7 du manuelDeFi, stablecoins, tokenisationhauteursemaine 7 sur 10empreinte9f2a4b62d2ab3496369ffb036749de363f02a0f688c0c10edda19d5ab82e28dbprécédent49c6f055ac160cc19b4425a2d3afa4ec0869310ecda36fb87c4a610f2b800f76contenuun cours de 1 h 30, une séance de TP de 1 h 30, 2 séances complémentairesà lirele chapitre 7 du manuel, page 160\nLa finance décentralisée (DeFi) assemble des contrats intelligents comme des briques (Schär, 2021). Chaque brique retrouve un vieux problème de la finance."
+  },
+  {
+    "objectID": "semaine_07.html#les-quatre-maillons-du-chapitre",
+    "href": "semaine_07.html#les-quatre-maillons-du-chapitre",
+    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
+    "section": "Les quatre maillons du chapitre",
+    "text": "Les quatre maillons du chapitre\n\n\nMAILLON 1\néchanger sans carnet d’ordres\nle vieux problème : la liquidité\n\n\nMAILLON 2\nfournir la liquidité\nle vieux problème : l’information\n\n\nMAILLON 3\nprêter sans connaître\nle vieux problème : la garantie\n\n\nMAILLON 4\nles stablecoins\nle vieux problème : la ruée\n\n\nÉTUDE DE CAS\nun fournisseur de liquidité\nle vieux problème : 2023–2026, sur prix réels"
+  },
+  {
+    "objectID": "semaine_07.html#le-schéma-de-la-semaine",
+    "href": "semaine_07.html#le-schéma-de-la-semaine",
+    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
+    "section": "Le schéma de la semaine",
+    "text": "Le schéma de la semaine\nLe teneur de marché automatique : x · y = k4812162048121620réserve de jetons Xréserve de jetons YA (10, 10)B (12.5, 8)Δx = 2.5Δy = −2tangente en A : pente −1x · y = 100Le prix affichéy/x = 1 jeton Y par jeton XVendre 2.5 jetons Xrapporte 2 jetons YLe prix obtenu2 ÷ 2.5 = 0.8Le glissement20 %, ≈ Δx/x quand Δx est petitLa liquiditéplus k est grand, moins on glisseAucun carnet d'ordres : le contrat garde le produit des deux réserves constant (frais mis à part).Un échange sur un teneur de marché automatique : le prix glisse le long de la courbe."
+  },
+  {
+    "objectID": "semaine_07.html#à-retenir",
+    "href": "semaine_07.html#à-retenir",
+    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
+    "section": "À retenir",
+    "text": "À retenir\n\n\nÉchanger\n\\(x\\cdot y=k\\) ; prix \\(y/x\\) ; glissement \\(\\approx\\Delta x/x\\).\n\n\nFournir la liquidité\n\\(\\text{PI}(r)=2\\sqrt r/(1+r)-1\\) ; coût \\(\\approx\\sigma^2/8\\) par an.\n\n\nPrêter\nSur-garantie ; facteur de santé \\(CP\\lambda/D\\) ; cascades.\n\n\nLes stablecoins\nUne dette à vue ; seuil de ruée = part liquide des réserves."
+  },
+  {
+    "objectID": "semaine_07.html#les-figures-de-la-semaine",
+    "href": "semaine_07.html#les-figures-de-la-semaine",
+    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
+    "section": "Les figures de la semaine",
+    "text": "Les figures de la semaine\nTirées du Beamer et du TP, sur les données réelles du cours.\n\n \nLe pool contre la détention. Valeur des 10 000 dollars déposés, 1er janvier 2023 au 23 mai 2026. Source : Coin Metrics.\n\n\n \nTP 7, corrigé 2. La courbe est symétrique sur l’échelle logarithmique : diviser le prix par 2 coûte autant que le multiplier par 2 (\\(-5.7\\) %)."
+  },
+  {
+    "objectID": "semaine_07.html#les-supports-de-la-semaine",
+    "href": "semaine_07.html#les-supports-de-la-semaine",
+    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
+    "section": "Les supports de la semaine",
+    "text": "Les supports de la semaine\nCours — Chapitre 7 : DeFi, stablecoins, tokenisationCréneau 1, 1 h 30. À préparer : Chapitre 7 ; Solidity, chapitre 3.clairsombreaniméTP 7 — Teneur de marché, perte impermanente, mars 2023Créneau 2, 1 h 30 sur machine, en R ou en Python.clairsombreaniméLe chapitre 7 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 7"
+  },
+  {
+    "objectID": "semaine_07.html#les-séances-complémentaires-de-la-semaine",
+    "href": "semaine_07.html#les-séances-complémentaires-de-la-semaine",
+    "title": "Semaine 7 — DeFi, stablecoins, tokenisation",
+    "section": "Les séances complémentaires de la semaine",
+    "text": "Les séances complémentaires de la semaine\nElles prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié.\nSolidity, chapitre 3 : des contrats économiques (séquestre, enchère, vote)Semaine 7clairsombreaniméÉconométrie, séance 2 : volatilité et risqueSemaine 7clairsombreanimé\n← bloc 06Ethereum : contrats, gaz, preuve d'enjeubloc 08 →Marchés et données de la chaîne"
+  },
+  {
+    "objectID": "semaine_08.html",
+    "href": "semaine_08.html",
+    "title": "Semaine 8 — Marchés et données de la chaîne",
+    "section": "",
+    "text": "BLOC08Chapitre 8 du manuelMarchés et données de la chaînehauteursemaine 8 sur 10empreinte1eb98cb7e2b43f456ebc60f5b77a6dd86609df3ac8efb2069a7b5cdf96162bf3précédent9f2a4b62d2ab3496369ffb036749de363f02a0f688c0c10edda19d5ab82e28dbcontenuun cours de 1 h 30, une séance de TP de 1 h 30, 2 séances complémentairesà lirele chapitre 8 du manuel, page 186\nUne seule méthode pour tout le chapitre : un modèle plus riche prévoit-il mieux qu’un modèle simple ?"
+  },
+  {
+    "objectID": "semaine_08.html#les-quatre-maillons-du-chapitre",
+    "href": "semaine_08.html#les-quatre-maillons-du-chapitre",
+    "title": "Semaine 8 — Marchés et données de la chaîne",
+    "section": "Les quatre maillons du chapitre",
+    "text": "Les quatre maillons du chapitre\n\n\nMAILLON 1\nle rendement se prévoit-il ?\nl’outil : l’autocorrélation\n\n\nMAILLON 2\net la volatilité ?\nl’outil : la moyenne exponentielle\n\n\nMAILLON 3\ncombien perdre un mauvais jour ?\nl’outil : la VaR et la perte au-delà\n\n\nMAILLON 4\nque disent les adresses ?\nl’outil : une corrélation décalée\n\n\nÉTUDE DE CAS\nsimple contre riche\nl’outil : 1 604 jours hors échantillon"
+  },
+  {
+    "objectID": "semaine_08.html#le-schéma-de-la-semaine",
+    "href": "semaine_08.html#le-schéma-de-la-semaine",
+    "title": "Semaine 8 — Marchés et données de la chaîne",
+    "section": "Le schéma de la semaine",
+    "text": "Le schéma de la semaine\nLa valeur à risque : la perte d'un mauvais jour sur cent−10 %−5 %0 %+5 %+10 %rendement d'un jour (schéma : une loi à queues épaisses)loupe : la queue gaucheVaR à 1 % : −6.8 %perte au-delà : −10.4 % (tirets)VaRLa VaRun jour sur cent, on perdau moins ce montantLa perte au-delàla moyenne des pertesde ce jour sur centLe jugela prévision faite la veille,jugée hors échantillonSchéma : la loi est choisie pour l'illustration ; les VaR estimées sur le bitcoin sont dans le chapitre 8 et le TP 8.La valeur à risque et la perte au-delà, sur une loi à queues épaisses (schéma)."
+  },
+  {
+    "objectID": "semaine_08.html#à-retenir",
+    "href": "semaine_08.html#à-retenir",
+    "title": "Semaine 8 — Marchés et données de la chaîne",
+    "section": "À retenir",
+    "text": "À retenir\n\n\nL’efficience\nAutocorrélation faible ; le juge est la prévision hors échantillon.\n\n\nLa volatilité\n\\(0.94\\,\\hat\\sigma^2_t+0.06\\,r_t^2\\) ; elle se prévoit.\n\n\nLe risque\nVaR : le seuil ; ES : la moyenne au-delà. La loi normale sous-estime.\n\n\nLa chaîne\nDes adresses, pas des personnes. L’activité suit le prix."
+  },
+  {
+    "objectID": "semaine_08.html#la-figure-de-la-semaine",
+    "href": "semaine_08.html#la-figure-de-la-semaine",
+    "title": "Semaine 8 — Marchés et données de la chaîne",
+    "section": "La figure de la semaine",
+    "text": "La figure de la semaine\nTirées du Beamer, sur les données réelles du cours.\n\n \nLa VaR prévue, jour par jour. Rendements (points) et VaR à 1 % prévue la veille, par simulation historique filtrée (trait). Source : Coin Metrics."
+  },
+  {
+    "objectID": "semaine_08.html#les-supports-de-la-semaine",
+    "href": "semaine_08.html#les-supports-de-la-semaine",
+    "title": "Semaine 8 — Marchés et données de la chaîne",
+    "section": "Les supports de la semaine",
+    "text": "Les supports de la semaine\nCours — Chapitre 8 : Marchés et données de la chaîneCréneau 1, 1 h 30. À préparer : Chapitre 8 ; économétrie, séance 2.clairsombreaniméTP 8 — GARCH, VaR et VAR sur Coin MetricsCréneau 2, 1 h 30 sur machine, en R ou en Python.clairsombreaniméLe chapitre 8 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 8"
+  },
+  {
+    "objectID": "semaine_08.html#les-séances-complémentaires-de-la-semaine",
+    "href": "semaine_08.html#les-séances-complémentaires-de-la-semaine",
+    "title": "Semaine 8 — Marchés et données de la chaîne",
+    "section": "Les séances complémentaires de la semaine",
+    "text": "Les séances complémentaires de la semaine\nElles prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié.\nSolidity, chapitre 4 : sécurité et coûtSemaine 8clairsombreaniméÉconométrie, séance 3 : dynamiques jointesSemaine 8clairsombreanimé\n← bloc 07DeFi, stablecoins, tokenisationbloc 09 →Applications : information, plateformes, adoption"
+  },
+  {
+    "objectID": "memoires.html",
+    "href": "memoires.html",
+    "title": "Mémoires",
+    "section": "",
+    "text": "Les thèmes de mémoire des trois Master 2 (EQS, EA, FCI), et le parcours du mémoire « projet d’entreprise » (Startup ou PME). Chaque chapitre du manuel propose aussi des sujets de mémoire sur l’Algérie (annexe F)."
+  },
+  {
+    "objectID": "memoires.html#les-quatre-projets-dentreprise-du-m2-ea",
+    "href": "memoires.html#les-quatre-projets-dentreprise-du-m2-ea",
+    "title": "Mémoires",
+    "section": "Les quatre projets d’entreprise du M2 EA",
+    "text": "Les quatre projets d’entreprise du M2 EA\nTraceOlivaL'origine d'un lot d'huile d'olive ou de dattes. Un exportateur doit prouver l'origine et la qualité d'un lot.STARTUP · HUILERIES, CONDITIONNEURS, EXPORTATEURSCarnetAutoLe carnet d'entretien qu'on ne peut pas falsifier. Sur le marché de l'occasion, l'acheteur ne peut vérifier ni le kilométrage ni l'entretien.STARTUP OU PME · GARAGES, ACHETEURS ET VENDEURS DE VÉHICULES D'OCCASIONPreuveDocProuver qu'un document existait à une date. Prouver qu'un contrat, un plan ou une création existait à une date donnée coûte cher et prend du temps (dépôt chez un notaire ou à l'ONDA).STARTUP · PME, BUREAUX D'ÉTUDES, CRÉATEURS, ARCHITECTESVériDiplômeVérifier un diplôme en quelques secondes. Un employeur qui veut vérifier un diplôme écrit à l'établissement et attend des semaines.STARTUP · ÉTABLISSEMENTS DE FORMATION, EMPLOYEURS, AMBASSADES ET ORGANISMES D'ÉQUIVALENCE\nLes quatre projets d’entreprise du M2 EA sont des registres sans jeton : la loi n° 25-10 du 24 juillet 2025 interdit les actifs virtuels, pas les registres."
+  },
+  {
+    "objectID": "memoires.html#les-thèmes",
+    "href": "memoires.html#les-thèmes",
+    "title": "Mémoires",
+    "section": "Les thèmes",
+    "text": "Les thèmes\nThèmes de mémoireLes thèmes adossés aux modules, les projets d'entreprise, la première liste. Semaine 2 ou 3.polycopiéclairsombreanimé"
+  },
+  {
+    "objectID": "memoires.html#le-mémoire-projet-dentreprise",
+    "href": "memoires.html#le-mémoire-projet-dentreprise",
+    "title": "Mémoires",
+    "section": "Le mémoire « projet d’entreprise »",
+    "text": "Le mémoire « projet d’entreprise »\nGuide du mémoire et catalogue des projets EACadre, parcours, ce que la loi permet à un registre, annexe en six axes, BMC, prototype, notation, calendrier. Semaine 3 ou 4.guideclairsombreaniméGabarit Quarto du mémoireDossier autonome à copier : page de garde, partie théorique, annexe, plan financier calculé en R.gabarit (.zip)exemple compilé"
+  },
+  {
+    "objectID": "semaine_04.html",
+    "href": "semaine_04.html",
+    "title": "Semaine 4 — Sécurité et incitations",
+    "section": "",
+    "text": "BLOC04Chapitre 4 du manuelSécurité et incitationshauteursemaine 4 sur 10empreintef287b60ddadd4f75cb76ff931c2a39aa20664eed18e554063258e1c216892875précédent458fddb0fa9bbbbbf3481c9c4acc08e68534d0e1c25b29613de915bdc1ab16eacontenuun cours de 1 h 30, une séance de TP de 1 h 30, 1 séance complémentaireà lirele chapitre 4 du manuel, page 86\nLa réponse n’est pas une loi. C’est un calcul de coûts et de gains."
+  },
+  {
+    "objectID": "semaine_04.html#les-quatre-maillons-du-chapitre",
+    "href": "semaine_04.html#les-quatre-maillons-du-chapitre",
+    "title": "Semaine 4 — Sécurité et incitations",
+    "section": "Les quatre maillons du chapitre",
+    "text": "Les quatre maillons du chapitre\n\n\nMAILLON 1\ncombien de confirmations ?\nce que l’on calcule : la probabilité de Nakamoto\n\n\nMAILLON 2\ncombien de mineurs ?\nce que l’on calcule : l’équilibre de libre entrée\n\n\nMAILLON 3\ncombien coûte une attaque ?\nce que l’on calcule : le budget de sécurité\n\n\nMAILLON 4\ntricher sans attaquer ?\nce que l’on calcule : le minage égoïste\n\n\nÉTUDE DE CAS\nla puissance suit-elle le revenu ?\nce que l’on calcule : l’interdiction chinoise de 2021"
+  },
+  {
+    "objectID": "semaine_04.html#le-schéma-de-la-semaine",
+    "href": "semaine_04.html#le-schéma-de-la-semaine",
+    "title": "Semaine 4 — Sécurité et incitations",
+    "section": "Le schéma de la semaine",
+    "text": "Le schéma de la semaine\nLa formule de Nakamoto : la chance de l'attaquant selon le nombre de confirmations10⁻⁷10⁻⁶10⁻⁵10⁻⁴10⁻³0.010.110246810confirmations attendues (z)chance de rattraper (échelle log)6 blocsattaquant : 10 %à 6 blocs : 0.0002attaquant : 25 %à 6 blocs : 0.0499attaquant : 40 %à 6 blocs : 0.5040La chance baisseexponentiellement avec z,tant que q &lt; 50 %.Calcul exact de la section 11 du White Paper (Nakamoto, 2008), fait par le code de ce site.La formule de la section 11 du White Paper, calculée pour trois tailles d'attaquant."
+  },
+  {
+    "objectID": "semaine_04.html#à-retenir",
+    "href": "semaine_04.html#à-retenir",
+    "title": "Semaine 4 — Sécurité et incitations",
+    "section": "À retenir",
+    "text": "À retenir\n\n\nNakamoto\nUn attaquant minoritaire voit ses chances baisser exponentiellement avec les confirmations.\n\n\nLa libre entrée\n\\(H^\\star=R/c\\) : la dépense des mineurs égale leur revenu.\n\n\nBudish\nUne attaque ne paie pas si \\(V&lt;\\kappa z c_b\\). Le budget baisse avec l’émission.\n\n\nLe minage égoïste\nRentable au-delà d’un tiers, voire d’un quart, de la puissance."
+  },
+  {
+    "objectID": "semaine_04.html#les-figures-de-la-semaine",
+    "href": "semaine_04.html#les-figures-de-la-semaine",
+    "title": "Semaine 4 — Sécurité et incitations",
+    "section": "Les figures de la semaine",
+    "text": "Les figures de la semaine\nTirées du Beamer et du TP, sur les données réelles du cours.\n\n \nLa puissance et le revenu. Moyennes sur 30 jours, échelle logarithmique, 2016 au 23 mai 2026. Source : Coin Metrics.\n\n\n \nTP 4, corrigé 3. Rouge : \\(\\gamma=0\\), au-dessus de la diagonale dès un tiers. Bleu : \\(\\gamma=0.5\\), dès un quart."
+  },
+  {
+    "objectID": "semaine_04.html#les-supports-de-la-semaine",
+    "href": "semaine_04.html#les-supports-de-la-semaine",
+    "title": "Semaine 4 — Sécurité et incitations",
+    "section": "Les supports de la semaine",
+    "text": "Les supports de la semaine\nCours — Chapitre 4 : Sécurité et incitationsCréneau 1, 1 h 30. À préparer : Chapitre 4 ; exercices 3.4 et 3.9.clairsombreaniméTP 4 — Le calcul de Nakamoto, le minage égoïste, le budget de sécuritéCréneau 2, 1 h 30 sur machine, en R ou en Python.clairsombreaniméLe chapitre 4 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 4Du White Paper de Nakamoto à l'économie de la blockchainÀ lire pendant les semaines 2 à 4 : le texte de 2008, section par section ; ses TP en Python prolongent le TP 4.livreclairsombreanimé"
+  },
+  {
+    "objectID": "semaine_04.html#les-séances-complémentaires-de-la-semaine",
+    "href": "semaine_04.html#les-séances-complémentaires-de-la-semaine",
+    "title": "Semaine 4 — Sécurité et incitations",
+    "section": "Les séances complémentaires de la semaine",
+    "text": "Les séances complémentaires de la semaine\nElles prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié.\nLe mémoire « projet d'entreprise » (Startup ou PME) et les quatre projets du M2 EASemaine 3 ou 4 (hors module) : au choixclairsombreanimé\n← bloc 03Bitcoin : pièces, blocs, preuve de travailbloc 05 →Bitcoin est-il une monnaie ?"
   },
   {
     "objectID": "semaine_03.html",
     "href": "semaine_03.html",
-    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
+    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
     "section": "",
     "text": "BLOC03Chapitre 3 du manuelBitcoin : pièces, blocs, preuve de travailhauteursemaine 3 sur 10empreinte458fddb0fa9bbbbbf3481c9c4acc08e68534d0e1c25b29613de915bdc1ab16eaprécédent2124e5436cb1802593135b29b293d94dc3aedec342510a692e00952c52544ca1contenuun cours de 1 h 30, une séance de TP de 1 h 30, 2 séances complémentairesà lirele chapitre 3 du manuel, page 60\nCe chapitre ouvre la machine. Quatre pièces, chacune avec un calcul simple."
   },
   {
     "objectID": "semaine_03.html#les-quatre-maillons-du-chapitre",
     "href": "semaine_03.html#les-quatre-maillons-du-chapitre",
-    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
+    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
     "section": "Les quatre maillons du chapitre",
     "text": "Les quatre maillons du chapitre\n\n\nMAILLON 1\nles pièces non dépensées\nce que l’on calcule : les frais d’une transaction\n\n\nMAILLON 2\nla preuve de travail\nce que l’on calcule : le nombre d’essais, l’attente\n\n\nMAILLON 3\nla chaîne la plus lourde\nce que l’on calcule : qui gagne une bifurcation\n\n\nMAILLON 4\nle marché des frais\nce que l’on calcule : le prix de la place dans un bloc\n\n\nÉTUDE DE CAS\nle revenu des mineurs\nce que l’on calcule : la part des frais, 2016–2026"
   },
   {
     "objectID": "semaine_03.html#le-schéma-de-la-semaine",
     "href": "semaine_03.html#le-schéma-de-la-semaine",
-    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
+    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
     "section": "Le schéma de la semaine",
     "text": "Le schéma de la semaine\nLa preuve de travail : changer le nonce jusqu'à passer sous la cibleEn-tête : 80 octetsversionprécédentracine de MerklehorodatageciblenonceSHA-256appliqué deux foisempreinte&lt; cible ?ouipubliérécompensenonnonce + 1, et l'on recommencek zéros hexadécimaux en tête :16k essais en moyenne ; une attentede 10 minutes, sans mémoire.Le minage : une loterie dont chaque billet est un nonce."
   },
   {
     "objectID": "semaine_03.html#à-retenir",
     "href": "semaine_03.html#à-retenir",
-    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
+    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
     "section": "À retenir",
     "text": "À retenir\n\n\nLes pièces\nPas de comptes : des UTXO, dépensées en entier. Frais = entrées moins sorties.\n\n\nLa preuve de travail\nUne loterie : \\(16^k\\) essais pour \\(k\\) zéros. Attente exponentielle, 10 minutes, sans mémoire.\n\n\nLa chaîne la plus lourde\nUne bifurcation se résout vite : \\(p^2/(p^2+(1-p)^2)\\) avec deux blocs d’avance.\n\n\nLe marché des frais\nTri par sat/vB ; le prix est celui de la dernière transaction admise."
   },
   {
     "objectID": "semaine_03.html#la-figure-de-la-semaine",
     "href": "semaine_03.html#la-figure-de-la-semaine",
-    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
+    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
     "section": "La figure de la semaine",
-    "text": "La figure de la semaine\nTirées du Beamer, sur les données réelles du cours.\n\n \nMoyenne mobile sur 30 jours de la part des frais dans le revenu des mineurs. Source : Coin Metrics."
+    "text": "La figure de la semaine\nTirées du Beamer, sur les données réelles du cours.\n\n \nLa part des frais, jour par jour. Moyenne mobile sur 30 jours de la part des frais dans le revenu des mineurs. Source : Coin Metrics."
   },
   {
     "objectID": "semaine_03.html#les-supports-de-la-semaine",
     "href": "semaine_03.html#les-supports-de-la-semaine",
-    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
+    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
     "section": "Les supports de la semaine",
     "text": "Les supports de la semaine\nCours — Chapitre 3 : Bitcoin : pièces, blocs, preuve de travailCréneau 1, 1 h 30. À préparer : Chapitre 3 ; exercice 2.12 (le bloc de genèse).clairsombreaniméTP 3 — Mini-minage, mini-chaîne, bifurcationsCréneau 2, 1 h 30 sur machine, en R ou en Python.clairsombreaniméLe chapitre 3 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 3Du White Paper de Nakamoto à l'économie de la blockchainÀ lire pendant les semaines 2 à 4 : le texte de 2008, section par section ; ses TP en Python prolongent le TP 3.livreclairsombreanimé"
   },
   {
     "objectID": "semaine_03.html#les-séances-complémentaires-de-la-semaine",
     "href": "semaine_03.html#les-séances-complémentaires-de-la-semaine",
-    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
+    "title": "Semaine 3 — Bitcoin : pièces, blocs, preuve de travail",
     "section": "Les séances complémentaires de la semaine",
     "text": "Les séances complémentaires de la semaine\nElles prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié.\nChoisir son thème de mémoire (les trois spécialités)Semaine 2 ou 3 (hors module) : au choixclairsombreaniméLe mémoire « projet d'entreprise » (Startup ou PME) et les quatre projets du M2 EASemaine 3 ou 4 (hors module) : au choixclairsombreanimé\n← bloc 02La cryptographie sans peurbloc 04 →Sécurité et incitations"
   },
@@ -583,49 +583,49 @@
   {
     "objectID": "semaine_05.html",
     "href": "semaine_05.html",
-    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
+    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
     "section": "",
     "text": "BLOC05Chapitre 5 du manuelBitcoin est-il une monnaie ?hauteursemaine 5 sur 10empreinte1e7dcb4ff1c57750c69d05d4ff93b9c664f4ad35c9327586a3877f89bd8ae8fcprécédentf287b60ddadd4f75cb76ff931c2a39aa20664eed18e554063258e1c216892875contenuun cours de 1 h 30, une séance de TP de 1 h 30, 2 séances complémentairesà lirele chapitre 5 du manuel, page 112\nNakamoto parlait de « monnaie électronique ». Quinze ans plus tard, on achète surtout le bitcoin pour le garder."
   },
   {
     "objectID": "semaine_05.html#les-quatre-maillons-du-chapitre",
     "href": "semaine_05.html#les-quatre-maillons-du-chapitre",
-    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
+    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
     "section": "Les quatre maillons du chapitre",
     "text": "Les quatre maillons du chapitre\n\n\nMAILLON 1\npayer, compter, épargner ?\nce que l’on calcule : une volatilité sur 30 jours\n\n\nMAILLON 2\npourquoi 21 millions ?\nce que l’on calcule : une série géométrique\n\n\nMAILLON 3\nque vaut un actif sans revenu ?\nce que l’on calcule : l’équation des échanges\n\n\nMAILLON 4\nbitcoin, ether, stablecoins ?\nce que l’on calcule : rendement, risque, corrélation\n\n\nÉTUDE DE CAS\nune réserve de valeur ?\nce que l’on calcule : les grandes baisses"
   },
   {
     "objectID": "semaine_05.html#le-schéma-de-la-semaine",
     "href": "semaine_05.html#le-schéma-de-la-semaine",
-    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
+    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
     "section": "Le schéma de la semaine",
     "text": "Le schéma de la semaine\nLa monnaie : trois fonctions, et une offre programmée de 21 millionspayercompterépargneril faut un pouvoird'achat stablele bitcoin : 20 % par moisde variation typique0 M5 M10 M15 M21 M0420 000840 0001 260 0001 680 0002 100 000hauteur de blocbitcoins émis502512.56.253.125récompense par bloc (BTC), divisée par deux tous les 210 000 blocsplafond : 21 millionsLes trois fonctions de la monnaie, et l'offre de Bitcoin : 50 bitcoins par bloc, divisés par deux tous les 210 000 blocs."
   },
   {
     "objectID": "semaine_05.html#à-retenir",
     "href": "semaine_05.html#à-retenir",
-    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
+    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
     "section": "À retenir",
     "text": "À retenir\n\n\nLes trois fonctions\nPayer, compter, épargner : il faut un pouvoir d’achat stable. Bitcoin : 20 % par mois.\n\n\nL’offre programmée\n50 BTC, divisé par deux tous les 210 000 blocs : 21 millions. Offre fixe, prix instable.\n\n\nLa valeur\n\\(P=T/(MV)\\). Sans revenu : plusieurs équilibres, dont zéro.\n\n\nLes crypto-actifs\nBitcoin et ether très corrélés. Un stablecoin est une dette de son émetteur."
   },
   {
     "objectID": "semaine_05.html#les-figures-de-la-semaine",
     "href": "semaine_05.html#les-figures-de-la-semaine",
-    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
+    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
     "section": "Les figures de la semaine",
-    "text": "Les figures de la semaine\nTirées du Beamer et du TP, sur les données réelles du cours.\n\n \n2014 au 23 mai 2026. Source : Coin Metrics.\n\n\n \n@@SORTIE decrire@@"
+    "text": "Les figures de la semaine\nTirées du Beamer et du TP, sur les données réelles du cours.\n\n \nLa perte depuis le plus haut. 2014 au 23 mai 2026. Source : Coin Metrics.\n\n\n \nTP 5, corrigé 2. Pour une loi normale : asymétrie 0, aplatissement 0. Ici, une asymétrie négative et des queues épaisses : les chutes extrêmes sont fréquentes (Cont, 2001)."
   },
   {
     "objectID": "semaine_05.html#les-supports-de-la-semaine",
     "href": "semaine_05.html#les-supports-de-la-semaine",
-    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
+    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
     "section": "Les supports de la semaine",
     "text": "Les supports de la semaine\nCours — Chapitre 5 : Bitcoin est-il une monnaie ?Créneau 1, 1 h 30. À préparer : Chapitre 5 ; installer statsmodels.clairsombreaniméTP 5 — Python pour l'économétrie des crypto-actifsCréneau 2, 1 h 30 sur machine, en R ou en Python. À préparer : Cours Python, chapitres 5 et 7 (ou R, chapitres 5 et 7).clairsombreaniméLe chapitre 5 du manuelLe texte complet, les douze exercices corrigés, les sujets de mémoire du chapitre.manuel, chapitre 5"
   },
   {
     "objectID": "semaine_05.html#les-séances-complémentaires-de-la-semaine",
     "href": "semaine_05.html#les-séances-complémentaires-de-la-semaine",
-    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
+    "title": "Semaine 5 — Bitcoin est-il une monnaie ?",
     "section": "Les séances complémentaires de la semaine",
     "text": "Les séances complémentaires de la semaine\nElles prennent un troisième créneau quand l’emploi du temps le permet ; sinon, elles se font en autonomie, avec le Beamer et le polycopié.\nÉconométrie, séance 1 : faits stylisés et stationnaritéSemaine 5clairsombreaniméSolidity, chapitre 1 : un premier contratSemaine 5 ou 6 : au choixclairsombreanimé\n← bloc 04Sécurité et incitationsbloc 06 →Ethereum : contrats, gaz, preuve d'enjeu"
   },
@@ -655,7 +655,7 @@
     "href": "semaine_02.html#la-figure-de-la-semaine",
     "title": "Semaine 2 — La cryptographie sans peur",
     "section": "La figure de la semaine",
-    "text": "La figure de la semaine\nTirées du Beamer, sur les données réelles du cours."
+    "text": "La figure de la semaine\nTirées du Beamer, sur les données réelles du cours.\n\n \nEffet avalanche : les 256 bits de SHA-256(Bonjour) et SHA-256(bonjour) comparés un à un (rouge : bit différent). Une seule majuscule change 134 bits."
   },
   {
     "objectID": "semaine_02.html#les-supports-de-la-semaine",

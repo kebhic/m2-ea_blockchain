@@ -117,6 +117,7 @@
 <!-- <script src="index.js"></script> -->
 <script>
       Reveal.initialize({
+        scrollActivationWidth: null,
         // The "normal" size of the presentation, aspect ratio will
         // be preserved when the presentation is scaled to fit different
         // resolutions. Can be specified using percentage units.
@@ -401,7 +402,7 @@ html, body { touch-action: manipulation; -webkit-tap-highlight-color: transparen
 .l-aide kbd { display: inline-block; min-width: 24px; padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06);
   font: 500 12px ui-monospace, Menlo, monospace; text-align: center; color: #FFFFFF; }
 @media (max-width: 560px) { .l-aide .l-col { grid-template-columns: 1fr; } }
-.l-toast { position: fixed; z-index: 65; left: 50%; bottom: 130px; transform: translateX(-50%); background: #0B1F4B; color: var(--l-texte); border: 1px solid var(--l-or);
+.l-toast { position: fixed; z-index: 65; left: 50%; bottom: 130px; transform: translateX(-50%); width: max-content; max-width: min(92vw, 520px); background: #0B1F4B; color: var(--l-texte); border: 1px solid var(--l-or);
   border-radius: 12px; padding: 10px 14px; font-size: 15px; display: flex; gap: 12px; align-items: center; max-width: 92vw; box-shadow: 0 10px 30px rgba(0,0,0,.4);
   opacity: 0; pointer-events: none; transition: opacity .3s; }
 .l-toast.ouvert { opacity: 1; pointer-events: auto; }
@@ -415,7 +416,13 @@ html, body { touch-action: manipulation; -webkit-tap-highlight-color: transparen
 .l-tourner .actions { display: flex; flex-direction: column; gap: 8px; }
 .l-tourner button { width: 100%; background: var(--l-or) !important; color: #0B1F4B !important; font-weight: 600; font-size: 15px; }
 .l-tourner button.discret { background: transparent !important; color: var(--l-att) !important; }
+.l-court { display: none; }
+.l-toast span { flex: 1; min-width: 0; }
 @media (max-width: 400px) { #l-vitesse { display: none !important; } }
+@media (max-width: 520px) {
+  .l-long { display: none; } .l-court { display: inline; }
+  #lecteur .l-bas button { min-width: 40px; padding: 0; } #l-suiv { min-width: 56px !important; }
+  .l-ligne { gap: 2px; } .l-barre { padding-left: 8px; padding-right: 8px; } .l-compteur { padding: 0 2px; } }
 @media (max-width: 640px) { .l-masque-etroit { display: none !important; } #lecteur button { min-width: 42px; } .l-compteur { font-size: 12px; } }
 @media (max-height: 420px) { .l-titres .l-deck { display: none; } .l-barre { padding-top: 4px; padding-bottom: 4px; } #lecteur button { height: 38px; } }
 @media (prefers-reduced-motion: reduce) { #l-suiv.appel, .l-tourner .tel { animation: none; } }
@@ -527,7 +534,8 @@ html, body { touch-action: manipulation; -webkit-tap-highlight-color: transparen
   function maj() {
     var i = Reveal.getIndices().h, e = E[i] || ['', '', 1, 1], d = numDiapo(i);
     $('l-diapo').textContent = e[0];
-    $('l-compteur').innerHTML = 'diapo <b>' + (d + 1) + '</b>/' + diapos.length + (e[3] > 1 ? ' · étape <b>' + e[2] + '</b>/' + e[3] : '');
+    $('l-compteur').innerHTML = '<span class="l-long">diapo <b>' + (d + 1) + '</b>/' + diapos.length + (e[3] > 1 ? ' · étape <b>' + e[2] + '</b>/' + e[3] : '') + '</span>'
+      + '<span class="l-court"><b>' + (d + 1) + '</b>/' + diapos.length + (e[3] > 1 ? ' · ' + e[2] + '/' + e[3] : '') + '</span>';
     var x = N > 1 ? 100 * i / (N - 1) : 100;
     $('l-fait').style.width = x + '%'; $('l-curseur').style.left = x + '%';
     liens.forEach(function (a, k) { a.classList.toggle('ici', k === d); });
@@ -643,9 +651,9 @@ html, body { touch-action: manipulation; -webkit-tap-highlight-color: transparen
   window.matchMedia('(orientation: portrait)').addEventListener && window.matchMedia('(orientation: portrait)').addEventListener('change', verifierOrientation);
 
   function demarrer() {
+    var vu = parseInt(memo.get(L.cle), 10), h = location.hash;      // lire la dernière étape vue AVANT de noter l'étape actuelle
     Reveal.on('slidechanged', maj);
     maj(); montrer(); verifierOrientation();
-    var vu = parseInt(memo.get(L.cle), 10), h = location.hash;
     var accueil = function () {
       if (vu > 0 && vu < N) toast('Vous étiez à la diapositive ' + (numDiapo(vu) + 1) + '.', 'Reprendre', function () { Reveal.slide(vu); }, 9000);
       else if (!memo.get('lecteur:accueil')) { memo.set('lecteur:accueil', '1');

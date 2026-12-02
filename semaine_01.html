@@ -42,9 +42,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7c967887cb2fde6514971aee28bb2bd0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c65b76153215aa50631eb504c2963bfc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-c339d6c7be0b7b4be36c2762050c2375.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-c65b76153215aa50631eb504c2963bfc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a7f56f7f24f15c8c5a7f5fe17db04a25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-1af1525779ea6d896dc2c0a468aa3ece.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a7f56f7f24f15c8c5a7f5fe17db04a25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -73,8 +73,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script src="assets/mathjax/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -104,6 +103,19 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Semaine 1 — Payer et coordonner sans tiers de confiance">
+<meta property="og:description" content="Bloc 01 · cours et TP · chapitre 1 du manuel">
+<meta property="og:image" content="https://kebhic.github.io/m2-ea_blockchain/assets/carte_partage.png">
+<meta property="og:site_name" content="Économie de la blockchain">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Semaine 1 — Payer et coordonner sans tiers de confiance">
+<meta name="twitter:description" content="Bloc 01 · cours et TP · chapitre 1 du manuel">
+<meta name="twitter:image" content="https://kebhic.github.io/m2-ea_blockchain/assets/carte_partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
 </head>
 
 <body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -471,8 +483,8 @@ window.Quarto = {
 <h2 data-anchor-id="la-figure-de-la-semaine">La figure de la semaine</h2>
 <p>Tirées du Beamer, sur les données réelles du cours.</p>
 <div class="bc-schema bc-figure">
-<p><img src="figures/beamer_chapitre_1_fig-pools_clair.png" class="light-content img-fluid" alt="Les dix premiers groupes, semaine qui précède le 27 septembre 2026. Source&nbsp;: mempool.space."> <img src="figures/beamer_chapitre_1_fig-pools_sombre.png" class="dark-content img-fluid" alt="Les dix premiers groupes, semaine qui précède le 27 septembre 2026. Source&nbsp;: mempool.space."></p>
-<p><span class="bc-legende">Les dix premiers groupes, semaine qui précède le 27 septembre 2026. Source&nbsp;: mempool.space.</span></p>
+<p><img src="figures/beamer_chapitre_1_fig-pools_clair.png" class="light-content img-fluid" alt="**Les parts des groupes de mineurs.** Les dix premiers groupes, semaine qui précède le 27 septembre 2026. Source&nbsp;: mempool.space."> <img src="figures/beamer_chapitre_1_fig-pools_sombre.png" class="dark-content img-fluid" alt="**Les parts des groupes de mineurs.** Les dix premiers groupes, semaine qui précède le 27 septembre 2026. Source&nbsp;: mempool.space."></p>
+<p><span class="bc-legende"><strong>Les parts des groupes de mineurs.</strong> Les dix premiers groupes, semaine qui précède le 27 septembre 2026. Source&nbsp;: mempool.space.</span></p>
 </div>
 </section>
 <section id="les-supports-de-la-semaine" class="level2">
@@ -484,6 +496,26 @@ window.Quarto = {
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
+<script>
+/* Scripts communs du site (inclus par _quarto.yml) :
+   1. les groupes [data-href] des schémas (la carte du cours) se comportent comme des liens ;
+   2. sur petit écran, les tableaux du programme et du lexique deviennent des cartes : chaque cellule
+      reçoit le nom de sa colonne (data-label), que la feuille de style affiche. */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-href]').forEach(function (g) {
+    var aller = function () { window.location.href = g.getAttribute('data-href'); };
+    g.addEventListener('click', aller);
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); aller(); } });
+  });
+  document.querySelectorAll('.programme table, .bc-lexique table').forEach(function (t) {
+    var noms = Array.prototype.map.call(t.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    t.querySelectorAll('tbody tr').forEach(function (tr) {
+      Array.prototype.forEach.call(tr.children, function (td, i) { if (noms[i]) td.setAttribute('data-label', noms[i]); });
+    });
+    t.classList.add('bc-cartes-mobile');
+  });
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -563,7 +595,7 @@ window.Quarto = {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kebhic\.github\.io\/m2-ea_blockchain\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
